@@ -9,7 +9,7 @@
 | `test/cli.test.ts:111-129`             | `cliCmdInProcess`（带 `sub` 参数、`asCliFailure` 包装、未知命令指路）                        |
 | `test/report.test.ts:47-59`            | `cliCmdInProcess` 第二份（写死 astrology、普通 Error 包装），注释自称「与 cli.test.ts 同款」 |
 | `test/lib/run.ts:136`                  | `ZIWEI_NO_CACHE=1` 的唯一设置点（npm test 全链注入）                                         |
-| `scripts/cli/chart/chart-cache.ts:235` | 缓存绕过判定（`opts.noCache                                                                  |     | process.env.ZIWEI_NO_CACHE`） |
+| `scripts/cli/chart/chart-cache.ts:235` | 缓存绕过判定（`opts.noCache` 或 `process.env.ZIWEI_NO_CACHE`） |
 | `test/chart-cache.test.ts:92-100`      | 唯一给自己摘变量的测试文件（自防先例）                                                       |
 
 ## 问题 A（file:line 实据）：进程内直调 harness 抄了两份，误差包装已分叉

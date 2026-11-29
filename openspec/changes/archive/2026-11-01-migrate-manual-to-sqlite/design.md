@@ -84,7 +84,8 @@ SQLite 的自由度（隐式 rowid、freelist、页分配）都会破坏同输�
 
 `corpus/data/manual/index.ts` 保留 `loadTopicOracle(topic)` 签名（消费端零改动），实现改为：
 模块级懒初始化的 `DatabaseSync`（readonly 单例）+ 三条参数绑定查询（lines / patterns / sihua）
-+ 一个组装函数把行流重建为 `OracleStar`。**不引入** Repository/DAO 类——`node:sqlite` 的
+
+- 一个组装函数把行流重建为 `OracleStar`。**不引入** Repository/DAO 类——`node:sqlite` 的
 同步 API 已经够薄，再封一层是「删掉会少写几行」答不出的抽象。
 
 组装函数是「库结构 → `OracleStar`」的唯一映射点（复杂度集中而非搬家：TS 形态下

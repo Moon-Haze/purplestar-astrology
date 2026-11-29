@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD036 -->
 # Design · 魁钺贵人表键域漂移修复 + 守卫登记
 
 ## Context

@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD041 -->
 ## MODIFIED Requirements
 
 ### Requirement: 注释指针有效性守卫

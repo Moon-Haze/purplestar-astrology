@@ -16,6 +16,7 @@
 | 本机 Android SDK | `/home/swix/Android/Sdk` | 绝对路径，仅环境事实类文档（路线 B 系列）保留，属**外部依赖**不是仓库产物 |
 
 **约定**：
+
 1. 文档内引用仓库内产物，一律用**仓库根相对路径**（`.wmtj-re/...` / `docs/apk-reverse/...` / `apk/...`），不要写 `/home/swix/Code/TypeScriptProjects/purplestar-astrology/...` 绝对路径。
 2. 引用同目录文档可写裸文件名（如 `report.md`），但要确保该名字在全集里唯一；跨目录一律带相对路径。
 3. Android 设备路径（`/data/local/tmp/frida-server`）和设备环境变量不是仓库路径，按原样写。
@@ -54,6 +55,7 @@
 | `.wmtj-re/as-src/scripts/` | — | — | **空/残缺副本**（`9367K.as` 为 0 字节，全目录仅 73 文件），不要再引用 |
 
 **关键结论**：
+
 - `as-deobf` 与 `as-src2`/`out` 是**同一份源码的两种反混淆程度**，不是不同版本——方法号相同、逻辑相同，只是行号和中间变量写法不同；
 - `as-src2` ≡ `out`（字节相同），`as-deobf` 是去混淆增强版；
 - `as-src/` 是废副本，**所有文档不得再引用它**。

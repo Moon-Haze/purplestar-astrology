@@ -6,6 +6,7 @@
 > 写作视角：**过程 / 流程优先**，每个阶段只给「输入 → 查什么表 → 落到哪个方法号」，不贴成段源码。
 
 > **延伸阅读（本报告之后的深入取证）**：
+>
 > - `jwstr-embedded-data.md` —— `JWSTR_*` base64 解压出的全部数据：城市经纬度表（含 4 字符坐标编码算法）、时区表、UI HTML/许可协议/隐私政策、StageWebView 桥接、XLSX 论断库。
 > - `js-calendar-engine.md` —— 2.2 节 JS 历法引擎的逐层展开：时间地基、四柱、节气朔望、置闰、`getParam` 接口，附符号偏移表与本仓口径对拍。
 > - `native-analysis.md` —— native 层的深入 triage（A–H 八节）：坐实 libCore.so 是 AIR 运行时、全 APK 仅 5 个 ELF、native 无业务代码，回答「要不要反编译 native」。
@@ -24,7 +25,7 @@ APK 的 `classes.dex` / `classes2.dex` 共约 9700 个类，全部是 Adobe AIR 
 
 按语义名（`paipan` / 排盘 / `main`）搜索只会命中包路径 `import com.ziwei001.paipan.object.*`，是死路。有效做法是先用数字 ID 区间抽方法定义，建「方法号 → 行号」索引，再反查关键安星方法的**调用点**：
 
-```
+```text
 9367K.as 第 1249–1346 行：
   1249 2536K()      1254 2537K()      1255 2539K()     1256 2540K(年干,月支序号)
   1307 2543K()      1308 2547K(时支)  1309 2549K(年支系左辅右弼索引)
@@ -55,7 +56,7 @@ APK 的 `classes.dex` / `classes2.dex` 共约 9700 个类，全部是 Adobe AIR 
 - AS3 侧能直接看到换算动作：`WenMoTianJiK9389K.as:390–393` 用 `Date.UTC(...) − Date.UTC(1900,0,31)` 除以 86400000 求日序，`:408` 再逐日回比目标日期；`WenMoTianJiK9384K.as:16,18` 与 `9387K.as:171`、`9377K.as:13,96` 的 `JWSTR_CHS/JWSTR_CHT` 超大 base64 串是随包历法/字符数据，配 `WenMoTianJiK96A0K/96B0K/96C0K/96C3K` 解码；`WenMoTianJiK9402K.as:1592` 的 `msg_pp_liuyue_day_notexist`（农历日期不存在）也证明农历判定在 AS3 层。
 - 全树 980 个 `.as` 文件中 `createExtensionContext` / `ExtensionContext.getExtension` 零命中，唯一的 `ExternalInterface` 在 `flash/Lib.as` 是浏览器 JS 桥——AS3 排盘代码没有调用任何紫微 native 扩展。
 
-因此公历→农历、干支四柱、节气、真太阳时、夏令时这些换算由 SWF 内置的**内嵌 WebView JS 历法引擎**完成（详见 2.2），native 层只提供 Adobe AIR 运行时。_year_ 换算完成后，年干字段如 `WenMoTianJiK92CA4K.1378K` 直接被后续所有排盘方法读取。
+因此公历→农历、干支四柱、节气、真太阳时、夏令时这些换算由 SWF 内置的**内嵌 WebView JS 历法引擎**完成（详见 2.2），native 层只提供 Adobe AIR 运行时。*year* 换算完成后，年干字段如 `WenMoTianJiK92CA4K.1378K` 直接被后续所有排盘方法读取。
 
 从语言包 ASA 配置可确认 APK 的历法口径开关：
 
@@ -99,7 +100,7 @@ APK 的 `classes.dex` / `classes2.dex` 共约 9700 个类，全部是 Adobe AIR 
 
 输入：月支序号 `3271K`、时支序号 `1359688K[7]`。公式：
 
-```
+```text
 命宫 = 月支 − 时支 + 3   （月支 ≥ 时支时）
      = 月支 − 时支 + 15  （月支 < 时支时）
      结果 ≤0 加 12，>12 减 12
@@ -214,7 +215,7 @@ APK 的 `classes.dex` / `classes2.dex` 共约 9700 个类，全部是 Adobe AIR 
 
 先调 `2471K()` 得到数组 `_loc1_ = [起运宫序, 大限数]`（可能是 `[命宫序, 12]`），然后生成 12 段大限段对象 `WenMoTianJiK9363K`（每段 10 年）。核心公式在 2882–2883 行：
 
-```
+```text
 大限段 k 的起止岁数 = 起运宫序 + 10 × (k − 1)   …   起运宫序 + 10 × k − 1
 ```
 

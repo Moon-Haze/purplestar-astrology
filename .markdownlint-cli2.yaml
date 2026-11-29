@@ -1,0 +1,15 @@
+# markdownlint-cli2 专有设置
+# 规则本体在 .markdownlint.json（纯 JSON，供各类 markdownlint 工具共用）；
+# 本文件只决定「检查哪些文件」，不改规则。extends 保证从子目录用 --config
+# 指向本文件时仍能拿到规则集。
+
+config:
+    extends: ".markdownlint.json"
+
+ignores:
+    - "node_modules/**"
+    - "dist/**"
+    - ".wmtj-re/**"
+    - ".history/**"
+    - ".script_test/**"
+    - ".dsh/**"

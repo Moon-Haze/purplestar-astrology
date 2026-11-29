@@ -26,7 +26,7 @@
 
 ### 2.1 KVM 的三层矛盾
 
-```
+```text
 CPU 标志:        svm（有硬件虚拟化）
 内核模块:        kvm_amd 270336 / kvm 1601536  ← 已加载
 /etc/group kvm:  kvm:x:991:libvirt-qemu,qemu,swix  ← 你在组里
@@ -40,7 +40,7 @@ mountinfo /dev:  会话内是 tmpfs(0:146) 覆盖了宿主 devtmpfs(0:9)
 
 ### 2.2 Android 工具链（observed，比旧文档丰富得多）
 
-```
+```text
 adb:              /usr/bin/adb（版本见下）
 emulator:         /home/swix/Android/Sdk/emulator/emulator
 SDK 根目录:       /home/swix/Android/Sdk（含 cmdline-tools / platform-tools / build-tools / system-images）
@@ -64,15 +64,19 @@ Frida:            CLI 无；python frida 模块 17.28.1 + frida_tools 已装（�
 前提：一台 Android 手机，开 USB 调试。
 
 1. 手机 USB 连到机器，**在 DSH 会话外用普通终端**执行（会话里 `/dev/bus/usb` 不存在，看不到 USB 设备）：
+
    ```bash
    adb devices                      # 应看到设备 serial
    adb install apk/WMTJ-Pro64-2.5.26.apk
    ```
+
 2. `frida-server` 推送到手机并启动（需 root 或 Frida Gadget；AIR 应用非脱壳场景通常可挂）：
+
    ```bash
    adb push frida-server /data/local/tmp/ && adb shell 'chmod +x /data/local/tmp/frida-server && /data/local/tmp/frida-server &'
    frida -U -f com.xxx.wmtj -l hook.js     # 在会话外终端跑
    ```
+
 3. hook 点（按价值排序）：
    - **最高价值**：WebView 里的 `AirBridge.evoke(json)` 或 JS 的 `getParam` 返回值——直接拿到历法输出，跟路线 A 对拍；
    - 安星流程：hook AS3 落宫 API `92CD6K(slot,亮度)`（需先定位 SWF 里的 MethodInfo，见 `shensha-methods.md`）；
@@ -83,10 +87,12 @@ Frida:            CLI 无；python frida 模块 17.28.1 + frida_tools 已装（�
 APK 只有 arm64 so，所以**只有 arm64 guest 才能原生加载这些 so**。
 
 1. 在**会话外的普通终端**（能看到 `/dev/kvm` 且有 kvm 组）启动现有 `wmtj` AVD：
+
    ```bash
    export ANDROID_SDK_ROOT=/home/swix/Android/Sdk
    $ANDROID_SDK_ROOT/emulator/emulator -avd wmtj -no-snapshot -memory 2048 &
    ```
+
    - 注：x86_64 主机跑 arm64 guest 走 QEMU TCG 软件模拟，KVM **帮不上忙**（KVM 只加速同架构 guest）；启动会明显慢（分钟级），但能跑。
 2. 装 APK + 起 Frida（同 B1 步骤 2–3，把 `-U` 换成 `-D emulator-5554` 或让 adb 自动选唯一设备）。
 3. 如果嫌慢：可以用 `wmtj34` x86_64 AVD 试装，看 AIR 是否能通过 ARM 翻译跑起来（`observed` 未知，需实测），但 `libCore.so` 是 arm64 AIR 运行时，大概率 `INSTALL_FAILED_NO_MATCHING_ABIS`。

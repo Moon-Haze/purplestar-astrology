@@ -62,8 +62,7 @@
 ## 验证义务
 
 **纯重构档**：先取基线（`--topic` 全部主题输出 + `--report` 全量输出），改动后与基线
-**逐字节 diff=0**；三件套（`npm run typecheck` + `node scripts/purple-star.ts selftest`
-+ `ZIWEI_NO_CACHE=1 npm test`）全绿；npm test 分层项数与基线一致（内核层项数不得变动，
+**逐字节 diff=0**；三件套（`npm run typecheck` + `node scripts/purple-star.ts selftest` + `ZIWEI_NO_CACHE=1 npm test`）全绿；npm test 分层项数与基线一致（内核层项数不得变动，
 内容层不新增断言）。
 
 ## 被否决的备选方案

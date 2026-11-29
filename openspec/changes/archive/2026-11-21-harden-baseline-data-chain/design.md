@@ -83,5 +83,4 @@ db/dataset（1950–2026）的 chart 就是**本仓内核自己的输出**。证
 
 ## Migration Plan
 
-
 顺序依赖：指纹登记先行（1.1–1.3）→ 范围正式化（2.1–2.3，含 fixtures 重导）→ 普查基线（3.1–3.2）→ 集成验收（4.x）。回滚 = revert 单个 commit；fixtures 重导前旧 fixtures 在 git 历史中随时可回。

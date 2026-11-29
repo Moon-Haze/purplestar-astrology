@@ -195,7 +195,7 @@ objection explore -g com.example.app
 
 ### 4.3 材料归档
 
-```
+```text
 reverse/<app名>/
 ├── extracted/           # APK 直接解压产出
 ├── apktool/             # Apktool 反编译产出

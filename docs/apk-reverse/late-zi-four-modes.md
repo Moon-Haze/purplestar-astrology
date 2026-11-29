@@ -66,7 +66,7 @@
 
 这两个字段在 AS3 里的默认值（observed，`.wmtj-re/as-src2/scripts/WenMoTianJiK9373K/WenMoTianJiK9K88K.as:198`、`:200`）：
 
-```
+```text
 private var WenMoTianJiK3516K:String = "2";
 private var WenMoTianJiK3517K:String = "1";
 ```
@@ -86,7 +86,7 @@ private var WenMoTianJiK3517K:String = "1";
 
 `ARR2X2` 定义在同文件 `:28`，四个占位符经 P-code 静态初始化解明文后是（observed）：
 
-```
+```text
 ARR2X2 = ["", "11", "21", "12", "22"]
 ```
 
@@ -127,7 +127,7 @@ ARR2X2 = ["", "11", "21", "12", "22"]
 
 ### 分支一：紫微盘换日（AS3 `:6698`，P-code 95AAK.pcode:22261-22267）
 
-```
+```text
 if (3301K >= 23 && 3317K == "2") { ... }
 ```
 
@@ -135,7 +135,7 @@ if (3301K >= 23 && 3317K == "2") { ... }
 
 ### 分支二：八字四柱换日（AS3 `:6805`，P-code 95AAK.pcode:22587-22652）
 
-```
+```text
 if (3301K >= 23 && 3317K == "1") {
     // 把八字月柱、时柱序号回退
     1359688K[4] = 回退(1359688K[4]);

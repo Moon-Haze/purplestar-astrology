@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD041 -->
 ## ADDED Requirements
 
 ### Requirement: 内核无运行时流派旋钮

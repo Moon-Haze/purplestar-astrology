@@ -8,6 +8,7 @@
 首现序取决于样本行返回次序。DuckDB 无 `ORDER BY` 时不保证次序 → 每次重导顺序不同 → 字节漂移。
 
 修复：在三类查询补确定性排序键——
+
 - `collectTopic`：`ORDER BY sample_id`（sample_id 唯一，确定全序）。
 - `collectCombo`：`ORDER BY 1, 2, 3 DESC` → 计数并列时按辅星名（`2`）tiebreak，频率表顺序稳定。
 - `auditGeju`：`ORDER BY sample_id LIMIT 2000`，抽样确定。
@@ -27,6 +28,7 @@
 ## Decision 3 — 提交范围最小化
 
 仅 `tools/db/export-manual.ts` 一处（三处 SQL 字符串加 ORDER BY）。不碰：
+
 - `db/dataset`（权威来源，只读；其陈旧问题留待重建）
 - `docs/manual/`、`scripts/corpus/data/manual/`（回退、不退化提交）
 - 内核源码与测试（导出工具不在运行链路，回归不受影响）

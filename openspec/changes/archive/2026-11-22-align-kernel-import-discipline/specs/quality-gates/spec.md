@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD041 -->
 ## ADDED Requirements
 
 ### Requirement: 内核相对路径 import 纪律

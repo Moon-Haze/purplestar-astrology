@@ -26,10 +26,10 @@
 > 改一次即三处同步，不会出现「build 写到 A、query 读 B」这类只在下游才暴露的漂移。
 >
 > 命令行只给一个目录（--out=DIR），名字全部固定：
->   <DIR>/ziwei.duckdb                 库文件（inline 与 dataset 的构建载体）
->   <DIR>/dataset/                     分发 parquet 目录（仅 --mode=dataset）
->   <DIR>/ziwei.duckdb.dict.jsonl      行字典副本（见 dictPathFor）
->   <DIR>/ziwei.duckdb.progress.json   构建进度（断点续跑）
+> `<DIR>`/ziwei.duckdb                 库文件（inline 与 dataset 的构建载体）
+> `<DIR>`/dataset/                     分发 parquet 目录（仅 --mode=dataset）
+> `<DIR>`/ziwei.duckdb.dict.jsonl      行字典副本（见 dictPathFor）
+> `<DIR>`/ziwei.duckdb.progress.json   构建进度（断点续跑）
 >
 > 路径参数契约（与 cli/host/out.ts 的 --out 同款）：拒收含 `..` 段的**原始**路径，
 > 绝对路径与子目录不受影响，相对位置的跳转一律用绝对路径表达。校验必须写在
@@ -48,11 +48,11 @@
 ## 四、`sample-id.ts`：SQL 侧样本 id 公式（⚠️ 三个实测陷阱）
 
 > ⚠️ 源字段名是 `hour`（ziwei-interp 分片的导出口径），**语义是时辰索引 0–11**、
->    不是钟点 —— 曾误改成本仓内部命名 timeIndex，导致 read_json 永远取 NULL、
->    palaces.sample_id 全数违约。
+> 不是钟点 —— 曾误改成本仓内部命名 timeIndex，导致 read_json 永远取 NULL、
+> palaces.sample_id 全数违约。
 >
 > ⚠️ day 容器必须与日历口径配套：solar（真实公历）若用 30 容器，31 日会与次月 1 号
->    撞 id（(m-1)*30+30 = m*30+0）。
+> 撞 id（(m-1)*30+30 = m*30+0）。
 >
 > 必须把 year 显式转 BIGINT：read_json 的 columns 把 year/month/day/hour 声明为 SMALLINT，
 > 而 DuckDB 会把「能容纳于 SMALLINT 的字面量」下推为 SMALLINT，使整式在 INT16 内求值 ——

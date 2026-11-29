@@ -140,6 +140,7 @@
 **包结构**：`catalog.xml` 1538B、`META-INF/ANE/extension.xml` 1651B、`META-INF/ANE/Android-ARM64/platform.xml` 319B、两份 `library.swf` 各 1756B（SHA-256 相同 `0173bba7…f76845`，与 catalog 声明的 digest 一致）、styles 454B；extension.xml 声明 `nativeLibrary=classes.jar`，但包内没有落盘 jar（Java 类已并入 `classes2.dex`）。`file` 识别 library.swf 为 `Macromedia Flash data (compressed) version 36`（CWS）。
 
 **声明文件**（observed）：
+
 - `extension.xml`：`id=com.myflashlab.air.extensions.dependency.overrideAir`、`versionNumber=6.2.0`、copyright 2019 MyFlashLabs.com；Android-ARM64/ARM/x86 三平台的 initializer/finalizer 都是 `com.myflashlab.dependency.overrideAir.MyExtension`；iPhone-ARM 用 `libexOverrideNative.a`。
 - `catalog.xml`：AS3 类 `com/myflashlab/air/extensions/dependency/OverrideAir`，依赖 `flash.desktop:NativeApplication`、`flash.events:InvokeEvent/StatusEvent`、`flash.external:ExtensionContext`、`flash.system:Capabilities`、`flash.utils:getDefinitionByName`。
 - `platform.xml`：只声明 `packagedResources`——一个透明主题 styles（`Theme.Transparent`：windowIsTranslucent=true、背景透明、无标题、floating），像是为隐式 Activity 用的透明壳。
@@ -147,6 +148,7 @@
 **library.swf 解压后的 AS3 侧**（observed）：符号含 `OverrideAir`、`VERSION 6.1.11`（注意与 extension.xml 的 `6.2.0` 不一致）、`initForInternalUse`、`applyToOverrides`、`applyToAneLab`、`enableDebugger`、`isSupported`、`executeOnANEs`、`checkOverride_`、`onOsEvent`、字符串 `"OverrideAir.os = "`、以及 `Capabilities.manufacturer/cpuArchitecture`、`createExtensionContext`、`status/addEventListener`、`dispatchEvent(TRACE)`、`dummyCall`。可见它读 OS/CPU 能力，创建 ExtensionContext，能被外部要求「应用到 overrides / 应用到 ANE Lab / 启用调试器」。
 
 **Java 侧（classes2.dex）**（observed）：`com.myflashlab.dependency.overrideAir.*` 共 26 个类（`AirCommand`、`AirCommand$1`、`AirCommand$commands`、`BuildConfig`、`MainActivity`、`MyContext`、`MyExtension`、`R*`），另有 `com.myflashlab.Conversions`。反编译要点：
+
 - `MyExtension.initialize()` 建 `MyContext`、置 `MYFLASHLAB_DEBUGGER=false`；`createContext()` 返回 `MyContext`。
 - `MyContext.getFunctions()` 只注册一个 FRE 函数键 `"command"` → `new AirCommand`。
 - `AirCommand.call()` 取字符串命令后 switch 分派：①读 manifest meta-data `com.myflashlabs.aneLab.id`，经 `decode()`（首尾交错重排 + Base64 URL_SAFE 解码 + UTF-8）得到 JSON 授权信息；②`addANE(id,version)` 把 ANE id/版本追加到数组；③`enableDebugger(boolean)` 开调试开关。

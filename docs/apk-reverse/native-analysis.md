@@ -13,12 +13,14 @@
 **想验证什么**：这个 21MB 的大库到底是 AIR 运行时还是历法库？它是什么版本、用什么编译的？里面有没有 WebView/浏览器引擎？
 
 **用什么工具/命令**：
+
 - `binary_session({})` 先看本机有哪些可用引擎。
 - `strings .wmtj-re/extracted/lib/arm64-v8a/libCore.so | grep -i` 找版本串、工具链串、浏览器痕迹。
 - `readelf -Ws ... | grep -oE 'Java_[A-Za-z0-9_]+'` 统计 JNI 导出分包。
 - `inspect_elf_notes` 读 `.note.android.ident`；`readelf -d ... | grep NEEDED` 看动态依赖。
 
 **看到什么**：
+
 - **版本**：observed —— strings 里有 4 处自报 UA `Mozilla/5.0 (Android; U; en) AppleWebKit/533.19.4 (KHTML, like Gecko) AdobeAIR/51.3`；另有版本 token `51.3.2.2` / `51.3.2` / `51.0` / `51.1` / `51.2`。可确认运行时 **AIR 51.3**（UA 自报，observed）；精确到 SDK build 号 unknown。
 - **工具链**：observed —— ELF notes（Evidence `ev_24541a83b2823ceac248550a823968c6c249f9eafa610127557299ba1b20e2e9`）给出 `android_api=21`、`ndk_version=r16b`、`ndk_build_number=4479499`；strings 命中 `Android clang version 5.0.300080 (based on LLVM 5.0.300080)`。编译时间线 unknown（无 build date 字符串）。
 - **AIR 能力分包**：observed —— 135 个 `Java_` 导出按前缀分组：`Java_com_adobe_air_AIRWindowSurfaceView`(30)、`_fre_FREObject`(13)、`_fre_FREBitmapData`(10)、`_fre_FREContext`(9)、`_air_Entrypoints`(8)、`_air_AndroidWebView`(7)、`_air_AndroidActivityWrapper`(7)、`_air_AndroidStageText`(6)、`_fre_FREByteArray`(5)、`_air_AndroidInputConnection`(5)、`_air_FREArray`(4)、`_air_customHandler`(4)、`_air_AIRStage3DSurfaceView`(4)、`_air_CameraUI`(3)、`_air_AndroidCamera`(3)、`_flashruntime_air`(2)、`_air_OrientationManager`(2)、`_air_location`(2)、`_air_AndroidMediaManager`(2)、`_air_AndroidInputManager`(2)、以及各 1 个的 `_flashruntime_shared`/`_air_utils`/`_air_telephony`/`_air_gestures`/`_air_AndroidNetworkDetector`。全是窗口、FRE 扩展 API、运行时入口、StageText、Stage3D、相机、定位、媒体、手势、网络检测等 **AIR 平台层**，无一个业务符号。动态依赖 8 个（observed）：`libz` / `libGLESv2` / `libEGL` / `libdl` / `libc` / `libm` / `liblog` / `libjnigraphics`——典型的图形运行时依赖，不是历法计算库该有的样子。
@@ -60,11 +62,13 @@
 **想验证什么**：stripped 库还有多少函数信息可用？有没有构造器暴露运行时初始化线索？本机反编译引擎能不能用？
 
 **用什么工具/命令**：
+
 - `binary_session({})` 探针：observed —— analysis_provider_candidates 全不可用：**ghidra** `not_configured`（需 `GHIDRA_INSTALL_DIR`）、**hopper** `executable_missing`（`/opt/hopper/bin/Hopper` 缺失）、**ida** `not_configured`、kuna `not_configured`。因此**出不了伪代码**（unknown，非库本身问题）。
 - `inspect_elf_unwind_ranges`（Evidence `ev_ab95e7d5b50e2d3b0fea7058de8ebb3dae265778429cc5078135f15cc658441f`）。首次调用 `limit=10` 触发资源错误：`ELF unwind FDE count exceeds the selected max_ranges budget of 8192`，按提示把 `max_ranges=65536` 后成功。
 - `inspect_native_initializers`（Evidence `ev_4f455ec2b879fb40798d3a1a733fea3ef9a4b362db174a79260d1acf4f62dd54`）。
 
 **看到什么**：
+
 - `.eh_frame` 存在（offset 17948808，1780384B），`.eh_frame_hdr` 存在，`fde_count=49695`，与表项数一致（agreement=agree）；`.debug_frame` 缺失。覆盖统计：带符号名的 FDE 仅 **1493**，不带符号名 **48202**（约 97% 无符号）——stripped 后 `.eh_frame` 只能给出代码范围，绝大部分无法命名。
 - `inspect_native_initializers`：共 **29 个** `init_array` 槽（全部 `DT_INIT_ARRAY`），值都落在 `.text`（如 slot `0x13d0f58` → value `0x29bde8`），解析方式 relative_addend，**symbol 全为 null**（stripped 无法命名）。
 
@@ -79,6 +83,7 @@
 **用什么工具/命令**：对每个库跑 `file`、`sha256sum`、`readelf -Ws ... | grep -oE 'Java_[A-Za-z0-9_]+' | sort | uniq -c`、`strings ... | grep -iE 'ziwei|lunar|calendar|jieqi|ganzhi|doushu|umeng|iconv|zbar|rootbeer'`。目录：`.wmtj-re/extracted/lib/arm64-v8a/`。
 
 **看到什么（逐库）**：
+
 - **libysshared.so** — 334376B，SHA-256 `c808e1895a5f62573b902c9039aff1a8c66f24d323d6a75255890197e1ba63e1`，aarch64，BuildID `156b1b724b047e834a9d3b5e1543743ba892ee46`，Android 21 / NDK r16，not stripped。动态 FUNC 59 个，未见标准 `Java_` 前缀导出；产品串未直接命中。角色判定：友盟统计（依据前置结论 + 体积与形态）。
 - **libiconv.so** — 939480B，SHA-256 `3b520d38c7f12353097e9238d4380838d79c5653b396165a42dec1b56f03a894`，aarch64，stripped。FUNC 34 个，无 `Java_` 分组；strings 命中 `libiconv_open` / `libiconv` / `libiconv_close` / `libiconv_open_into` / `libiconvctl` / `libiconvlist` / `iconv_canonicalize`。角色判定：字符编码转换库。
 - **libzbarjni.so** — 181800B，SHA-256 `520910c8469bfcbb676cd831fdb2104773e5eb0a79195ae1da50eaed7bafac8f`，aarch64，stripped。FUNC 231 个；`Java_` 分组 `Java_net_sourceforge_zbar_Image`(20) / `_Symbol`(15) / `_ImageScanner`(8) / `_SymbolSet`(4)，strings 大量 `zbar_*`。角色判定：zbar 二维码解码，配合 `com.distriqt.Scanner` ANE 的 `zbar.jar`。
@@ -93,12 +98,14 @@
 **想验证什么**：除了 `lib/arm64-v8a/`，APK 里有没有隐藏的 so、ANE 原生二进制、或以别的文件名伪装的 ELF？
 
 **用什么工具/命令**：
+
 - `unzip -qq apk/WMTJ-Pro64-2.5.26.apk -d .wmtj-re/tmp/elfscan` 全量解包（共 2417 个文件 / 61079031B）。
 - `unzip -l ... | grep -oE 'lib/[a-zA-Z0-9_-]+/' | sort -u` 看 ABI 目录。
 - python3 遍历所有解包文件读前 4 字节是否等于 `b'\x7fELF'`（用 python 而非 shell 命令替换，避免 NUL 字节告警与漏判）。
 - 枚举 `unzip -l` 中 `.so`/`.dex`/`.bin`/`.aar` 条目。
 
 **看到什么**：
+
 - ABI 目录**只有一个**：`lib/arm64-v8a/`（observed），没有 armeabi-v7a/x86 等。
 - 全 APK 的 ELF 魔数扫描**只命中 5 个**文件，正是 `lib/arm64-v8a/` 下那 5 个 so（observed）。
 - 全 APK 的 `.so`/`.dex`/`.bin`/`.aar` 条目共 7 个：`classes.dex`、`classes2.dex` + 上述 5 个 so（observed）。
@@ -115,6 +122,7 @@
 **用什么工具/命令**：`inspect_apk_signature`（detail=summary），父 Evidence `ev_26cb960218899753ff59fd7962d94365ec958a792ef857a0d53cd7d01b01562d`，视图 `ev_157526a40c459a1aa72236c80608d32793bbab7949c95fb3e9f19538be5baa8b`。
 
 **看到什么（observed）**：
+
 - 签名方案：**v1 present（1 signer）+ v2 present（1 signer）**；v3 / v3.1 均 absent；最强方案 v2；无 source stamp、无 rotation lineage。
 - v1 与 v2 两个 signer 的证书 SHA-256 **相同**：`f8ae938f3077117812babbe849132c05be15ebe30de58e56e3f4e543bc3f8849`。
 - 自洽性：`schemes_agree_on_signer=true`、`v1_signers_match_block_signers=true`、`self_consistent=true`、`v1_only=false`。未解释字节 4B。
@@ -128,10 +136,12 @@
 **想验证什么**：AppEntry 怎么把 AIR 拉起来？有没有自定义 Application 或带紫微业务暗示的 Java 组件？
 
 **用什么工具/命令**：
+
 - `inspect_android_package`（summary）尝试 → **工具不可用**（provider_unavailable：JADX MCP JAR 缺失，需 0.7.1、SHA-256 `6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75`，设 `REA_JADX_MCP_JAR`）；`decode_android_resources` / `inspect_android_class` 等同理。如实记录，改用 shell 兜底。
 - python3 + androguard 4.1.4（导入路径 `androguard.core.apk.APK` / `androguard.core.dex.DEX`，非旧版 `androguard.core.bytecodes.dvm`）直接解 manifest 与 DEX 类表。
 
 **看到什么**：
+
 - **manifest**（observed）：`package=air.com.ziwei001.zwmobilepro`，`versionName=2.5.26`，`versionCode=2005026`，`minSdk=19`，`targetSdk=29`，`maxSdk` 无；应用名「文墨天机」；主 Activity `air.com.ziwei001.zwmobilepro.AppEntry`。
 - **application 标签**：`android:name="androidx.multidex.MultiDexApplication"` —— **不是自定义 Application**（observed）；`allowBackup=false`、`hardwareAccelerated=true`、`usesCleartextTraffic=true`、`requestLegacyExternalStorage=true`、`appComponentFactory=androidx.core.app.CoreComponentFactory`。
 - **组件**：10 个 activity（`AppEntry` + 9 个来自 com.distriqt.* / com.doitflash.fileBrowser 的 ANE 辅助 Activity）；services 空；2 个 receiver（application startup / alarm）、2 个 provider（`com.adobe.air.CameraUIProvider`、share 的 `ShareFileProvider`）——全是 AIR/ANE 平台组件，无紫微业务组件。
@@ -162,6 +172,7 @@
 **native 层对「排盘逻辑」还有未挖的价值吗？——没有（就现有证据链而言）。**
 
 论证链（全部 observed，除标注处）：
+
 1. `libCore.so` 是 AIR 51.3 官方运行时，导出全是 Adobe 平台 API，业务符号零命中（A 节）。
 2. 另外 4 个 so 各有明确第三方身份，与 ANE 一一对应，业务词零命中（D 节）。
 3. 全 APK 只有 5 个 ELF，无隐藏 ABI / 无 ANE 原生二进制（E 节）。

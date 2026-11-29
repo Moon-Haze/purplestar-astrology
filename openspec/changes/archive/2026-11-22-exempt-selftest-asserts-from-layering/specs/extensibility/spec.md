@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD041 -->
 ## MODIFIED Requirements
 
 ### Requirement: 内核与内容严格分层（ADR-003）

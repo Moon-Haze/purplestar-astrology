@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD036 -->
 # Design
 
 ## Context

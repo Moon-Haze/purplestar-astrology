@@ -60,8 +60,7 @@ interface 面没跟着缩**。现状三层各讲一个故事：
 ## 验证义务
 
 属**行为修正 + 文案批改**，不涉排盘内核与依赖变更；但 CLI 输出契约有意变化（help 变短、
-新增报错路径），按三件套申报：`npm run typecheck` + `node scripts/purple-star.ts selftest`
-+ `ZIWEI_NO_CACHE=1 npm test` 全绿。预期输出变化（非回归）：
+新增报错路径），按三件套申报：`npm run typecheck` + `node scripts/purple-star.ts selftest` + `ZIWEI_NO_CACHE=1 npm test` 全绿。预期输出变化（非回归）：
 
 - `knowledge --help`：NAME 行「四域合一」→「三域合一」；oracle 段整段消失；OPTIONS 节
   不再列 `--topic`。
