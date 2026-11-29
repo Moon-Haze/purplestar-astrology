@@ -36,7 +36,16 @@ const samples = readFileSync(resolve(HERE, "fixtures/charts.jsonl"), "utf8")
 	.map(line => JSON.parse(line) as BaselineSample);
 
 const { generateChart } = await loadAlgorithm();
-const { PALACE_NAMES_ORDER, IZTRO_TO_PROJECT_PALACE, SI_HUA_TABLE, STEMS } = await loadData();
+const {
+	PALACE_NAMES_ORDER,
+	IZTRO_TO_PROJECT_PALACE,
+	SI_HUA_TABLE,
+	TIANKUI_TABLE,
+	STEMS,
+	SI_HUA_VARIANTS,
+	KUI_YUE_VARIANTS,
+	CHANG_SHENG_TABLES,
+} = await loadData();
 const { detectPatterns, GEJU_NAME_ALIASES } = await loadPatterns();
 // 古籍内核在根 `scripts/corpus/`，`@/corpus` 别名可达（与其他内核同一口径）。
 // 用到的只是**古籍文本**（格局名词频排版不变量），与排盘内核无关。
@@ -966,6 +975,46 @@ describe("排盘结构不变量", () => {
 						`${s.name}@${p.name} 的三档应与细档「${s.brightnessRaw}」塌缩一致`
 					);
 				}
+			}
+		});
+	});
+
+	describe("文墨 2.5.26 变体数据（静态资产，默认档须对齐现行口径）", () => {
+		// 变体表从 APK 逆向抄录，与本仓既有口径是两份独立数据；默认档逐格对齐
+		// SI_HUA_TABLE / TIANKUI_TABLE，钉住「抄录无误 + 默认档即本行口径」这一事实。
+		it("四化六干默认档逐格对齐 SI_HUA_TABLE", () => {
+			for (const [k, variants] of Object.entries(SI_HUA_VARIANTS)) {
+				const row = SI_HUA_TABLE[Number(k)];
+				assert.ok(row, `天干 ${k} 应有本仓四化口径`);
+				assert.deepEqual(variants[0], row, `天干 ${STEMS[Number(k)]} 四化默认档应对齐现行口径`);
+			}
+			// 乙丙丁己无变体表（恒走单一口径），变体表只收录有可选档的六干
+			assert.equal(Object.keys(SI_HUA_VARIANTS).length, 6);
+		});
+
+		it("魁钺第 1 套除辛位外对齐 TIANKUI_TABLE，辛位保留 APK 版本差异", () => {
+			const arr1 = KUI_YUE_VARIANTS[0];
+			for (let stem = 0; stem < 10; stem++) {
+				if (stem === 7) {
+					continue;
+				}
+				assert.deepEqual(arr1[stem], TIANKUI_TABLE[stem], `天干 ${stem} 魁钺第 1 套应对齐`);
+			}
+			// 辛位：本仓 [午,寅]=[6,2]，APK 第 1 套 [寅,午]=[2,6]，是真版本差异
+			assert.deepEqual(arr1[7], [2, 6]);
+			assert.equal(KUI_YUE_VARIANTS.length, 4, "魁钺应有 4 套候选表");
+		});
+
+		it("长生六组表结构正确（0/1 占位空，2-6 各 12 支，组 5 同组 2）", () => {
+			assert.equal(CHANG_SHENG_TABLES.length, 7);
+			assert.deepEqual(CHANG_SHENG_TABLES[0], [[], []]);
+			assert.deepEqual(CHANG_SHENG_TABLES[1], [[], []]);
+			assert.deepEqual(CHANG_SHENG_TABLES[5], CHANG_SHENG_TABLES[2], "组 5 应与组 2 同");
+			for (let i = 2; i < 7; i++) {
+				const [顺, 逆] = CHANG_SHENG_TABLES[i];
+				assert.equal(顺.length, 12, `长生组 ${i} 顺行应 12 支`);
+				assert.equal(逆.length, 12, `长生组 ${i} 逆行应 12 支`);
+				assert.equal(new Set(顺).size, 12, `长生组 ${i} 顺行应覆盖全部 12 支`);
 			}
 		});
 	});

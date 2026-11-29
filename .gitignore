@@ -57,3 +57,9 @@ workflows/
 .zcode/config.json
 .memory/
 .dsh/
+apk/
+.wmtj-re/
+logs/
+tmp/
+androguard.db
+__pycache__/

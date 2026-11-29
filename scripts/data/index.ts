@@ -26,3 +26,13 @@ export {
 	type BrightnessSchool,
 	type SbTable,
 } from "../data/wenmo-tables";
+
+// 文墨 2.5.26 可配置变体数据（静态资产；供复现文墨排盘时按配置项选档）
+export {
+	SI_HUA_VARIANTS,
+	KUI_YUE_VARIANTS,
+	CHANG_SHENG_TABLES,
+	type SiHuaVariant,
+	type KuiYuePair,
+	type ChangShengPair,
+} from "../data/wenmo-variants";
