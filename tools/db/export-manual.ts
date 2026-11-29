@@ -13,7 +13,7 @@
  * 漂移探针（--check，npm run manual:check）：生成物与「当前内核表 + 当前导出工具」
  * 的一致性守卫 —— 内核或工具改了而生成物未重导时非零退出报警（差异文件清单 + 每文件
  * 前 5 处差异行；盘上多出的孤儿生成物同样算漂移）。缺 db/dataset 或 DuckDB 依赖时
- * 显式 ⏭ 跳过（零退出，跳过必须可见），不进 npm test 日常回归（重导对拍耗时数十秒）。
+ * 显式 SKIP 跳过（零退出，跳过必须可见），不进 npm test 日常回归（重导对拍耗时数十秒）。
  *
  * 宫名口径：库内列值与 `./data` 散表同为紧凑口径（不带「宫」字、「仆役」），
  * 内核侧 `Palace.name` 是项目口径（带「宫」字）—— 本工具内的 `compactPalaceKey`
@@ -133,7 +133,7 @@ async function exportCombo(conn: DuckDBConnection): Promise<void> {
 		"# 主星 × 辅煞 同宫频率全表",
 		"",
 		"> 674,976 设计样本 × 12 宫 = 8,099,712 宫次；辅煞口径 = 六吉 + 禄存天马（lucky_stars）",
-		"> + 六煞（擎羊陀罗火星铃星地空地劫，sha_stars）。单元格 = 同宫样本盘数。",
+		"> 另：六煞（擎羊陀罗火星铃星地空地劫，sha_stars）。单元格 = 同宫样本盘数。",
 		"> 用途：主辅煞组合断语矩阵的**口径与完备性基线** —— 表中每个组合在库内都有",
 		"> 万级样本文本兜底，矩阵条目无冷门。生成：`npx tsx tools/db/export-manual.ts combo`。",
 		"",
@@ -151,19 +151,19 @@ async function exportCombo(conn: DuckDBConnection): Promise<void> {
 }
 
 /**
- * 格局名目对拍：db 渲染集（⭐ 行）vs patterns 现库（多样本实测产出全集）。
+ * 格局名目对拍：db 渲染集（星标行）vs patterns 现库（多样本实测产出全集）。
  *
  * @param conn - 已连接的 DuckDB
  * @returns 无返回值；对拍结论打印到 stdout
  */
 async function auditGeju(conn: DuckDBConnection): Promise<void> {
-	// db 侧：⭐ 行 → 名目
+	// db 侧：星标行（历史 topic 库格式）→ 名目；用码点构造，源码不落 emoji
 	const sql = `WITH l AS (${STORAGE_TOPIC_KEYS.map(k => `SELECT unnest(string_split(${k}, chr(10))) AS line FROM topics`).join(" UNION ALL ")})
-SELECT DISTINCT line FROM l WHERE line LIKE '⭐%'`;
+SELECT DISTINCT line FROM l WHERE line LIKE chr(11088) || '%'`;
 	const rows = (await (await conn.run(sql)).getRowObjectsJS()) as Array<{ line: string }>;
 	const dbNameToLine = new Map<string, string>();
 	for (const r of rows) {
-		const m = r.line.match(/⭐ \*\*(.+?)\*\*/);
+		const m = r.line.match(/\u2b50 \*\*(.+?)\*\*/);
 		if (m) {
 			dbNameToLine.set(m[1], r.line);
 		}
@@ -227,7 +227,7 @@ SELECT DISTINCT line FROM l WHERE line LIKE '⭐%'`;
 		"# 格局名目对拍（db 渲染集 vs patterns 现库）",
 		"",
 		`> 对拍样本：patterns 侧抽样 ${ok.toLocaleString("en-US")} 盘实测 \`detectPatterns\` 全名目；`,
-		"> db 侧为 51.84 万盘 topic 输出实际渲染过的 ⭐ 行。归一规则：去「格」后缀与括号注记，",
+		"> db 侧为 51.84 万盘 topic 输出实际渲染过的星标行。归一规则：去「格」后缀与括号注记，",
 		"> 「守命」按 `GEJU_NAME_ALIASES` 的古籍词频裁决统一为「入命」。",
 		"> 生成：`npx tsx tools/db/export-manual.ts geju`。",
 		"",
@@ -251,7 +251,7 @@ SELECT DISTINCT line FROM l WHERE line LIKE '⭐%'`;
 		"",
 		...dbUnmatched.sort().map(n => `- ${n}`),
 	];
-	emit(join(OUT_DIR, "geju-audit.md"), md.join("\n") + "\n");
+	emit(join(OUT_DIR, "geju-audit.md"), md.filter((line, i) => line !== "" || md[i - 1] !== "").join("\n").trimEnd() + "\n");
 	console.error(
 		`geju-audit.md：现库 ${patNames.length} 名目，db ${dbNameToLine.size} 名目，差集 ${patUnmatched.length}/${dbUnmatched.length}`
 	);
@@ -309,14 +309,14 @@ function compareArtifacts(): number {
 	}
 	if (drift.length > 0) {
 		console.error(
-			`✘ 生成物漂移 ${drift.length} 处 —— 内核表或导出工具改了、产物未重导（改内核后重建库再重导）：`
+			`NG 生成物漂移 ${drift.length} 处 —— 内核表或导出工具改了、产物未重导（改内核后重建库再重导）：`
 		);
 		for (const d of drift) {
 			console.error(`  ${d}`);
 		}
 		return 1;
 	}
-	console.error(`✔ 生成物与当前内核表 / 导出工具一致（${collected.size} 个文件逐字对拍）`);
+	console.error(`OK 生成物与当前内核表 / 导出工具一致（${collected.size} 个文件逐字对拍）`);
 	return 0;
 }
 
@@ -327,15 +327,15 @@ async function main() {
 	if (CHECK_MODE) {
 		const target = resolveQueryTarget(join(SKILL_ROOT, "db"));
 		if (target.kind === "none") {
-			// 环境缺失不是缺陷：显式 ⏭ 且零退出 —— 跳过必须可见，不得静默绿。
-			console.error("⏭ 跳过生成物漂移探针：既无库也无 dataset（本机未建库时探针不适用）");
+			// 环境缺失不是缺陷：显式 SKIP 且零退出 —— 跳过必须可见，不得静默绿。
+			console.error("SKIP 跳过生成物漂移探针：既无库也无 dataset（本机未建库时探针不适用）");
 			return;
 		}
 		let db: typeof import("./db");
 		try {
 			db = await import("./db");
 		} catch {
-			console.error("⏭ 跳过生成物漂移探针：DuckDB 依赖不可用（npm install 后可启用）");
+			console.error("SKIP 跳过生成物漂移探针：DuckDB 依赖不可用（npm install 后可启用）");
 			return;
 		}
 		try {
@@ -354,7 +354,7 @@ async function main() {
 			// 生成阶段的失败是「环境不可用」（如 duckdb 中间物引用的 parquet 已移走、
 			// 依赖残缺），不是漂移证据 —— 探针未执行必须显式说清，不得报红也不得静默绿。
 			console.error(
-				`⏭ 跳过生成物漂移探针：重导未完成（${e instanceof Error ? e.message.split("\n")[0] : String(e)}）—— 探针未执行，这不是绿`
+				`SKIP 跳过生成物漂移探针：重导未完成（${e instanceof Error ? e.message.split("\n")[0] : String(e)}）—— 探针未执行，这不是绿`
 			);
 			return;
 		}

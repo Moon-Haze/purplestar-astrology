@@ -12,7 +12,7 @@ export interface Assertion {
 	name: string;
 	/** 补充：detail/错误 */
 	detail: string;
-	/** 「依赖文件不在分发包内」则跳过：记 pass、⏭ 示未跑。 */
+	/** 「依赖文件不在分发包内」则跳过：记 pass、以 SKIP 标示未跑。 */
 	skipped?: boolean;
 }
 
@@ -91,7 +91,7 @@ export function eq(actual: unknown, expected: unknown, msg = ""): void {
 export type OkFn = (name: string, fn: () => unknown, opts?: { skip?: string }) => void;
 
 /**
- * 各组独立收集（工厂）。@remarks `ok` 抛错记失败不阻断；`opts.skip` 唯一跳过，⏭ 可见防恒真。
+ * 各组独立收集（工厂）。@remarks `ok` 抛错记失败不阻断；`opts.skip` 唯一跳过，SKIP 可见防恒真。
  * @returns `results` 与 `ok`。
  */
 export function createHarness(): {
@@ -126,7 +126,7 @@ export function createHarness(): {
 export function skipUnlessRepo(ctx: { root: string }, why: string): string | undefined {
 	const repoOnly = resolve(ctx.root, "..", "AGENTS.md");
 	if (!existsSync(repoOnly)) {
-		return `⏭ ${why}（分发包不含仓库级文档）`;
+		return `SKIP ${why}（分发包不含仓库级文档）`;
 	}
 	return undefined;
 }

@@ -239,11 +239,11 @@ function report(
 	console.log("");
 
 	if (s.dirty === 0) {
-		console.log("✔ 白名单之外零差异。");
+		console.log("OK 白名单之外零差异。");
 		return;
 	}
 
-	console.log(`✖ 出现 ${s.buckets.size} 种白名单之外的差异：\n`);
+	console.log(`NG 出现 ${s.buckets.size} 种白名单之外的差异：\n`);
 	const sorted = [...s.buckets].sort((a, b) => b[1].count - a[1].count);
 	for (const [path, b] of sorted) {
 		console.log(

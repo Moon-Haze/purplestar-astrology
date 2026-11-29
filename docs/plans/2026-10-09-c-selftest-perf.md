@@ -228,4 +228,4 @@ async function loadCore(): Promise<{ COMMANDS: CommandsModule["COMMANDS"] }> {
 - [ ] `node scripts/purple-star.ts selftest` 全绿；`time` 记录新耗时写入 selftest-performance 文档复核记录。
 - [ ] `npm test` 全绿；`npm run typecheck` 通过。
 - [ ] 提交：`git add scripts/cli/selftest-kit.ts scripts/cli/selftest.ts scripts/classics/selftest-asserts.ts scripts/synastry/selftest-asserts.ts scripts/cli/command-meta.ts scripts/cli/commands.ts scripts/cli/help.ts scripts/purple-star.ts && git commit -m "perf(selftest): 断言改进程内直调仅留 3 冒烟（方案 A 续）；help 懒加载不拉 iztro（方案 B）"`
-- [ ] 更新 `docs/doubao/selftest-performance.md`：方案 A 续 ✅（记录实测耗时）、方案 B ✅；修正「6 个子进程」的口径为实际调用点数（30 → 3）。
+- [ ] 更新 `docs/doubao/selftest-performance.md`：方案 A 续 OK（记录实测耗时）、方案 B OK；修正「6 个子进程」的口径为实际调用点数（30 → 3）。

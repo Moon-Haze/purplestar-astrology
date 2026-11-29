@@ -358,7 +358,7 @@ async function main(): Promise<void> {
 	);
 	console.log("");
 	console.log(
-		violations.length ? "✘ 有违例。" : "✔ 零违例（自洽性通过；这证明排得自洽，不证明排得对）。"
+		violations.length ? "NG 有违例。" : "OK 零违例（自洽性通过；这证明排得自洽，不证明排得对）。"
 	);
 	process.exit(violations.length ? 1 : 0);
 }

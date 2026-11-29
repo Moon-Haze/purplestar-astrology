@@ -74,7 +74,7 @@ async function main(): Promise<void> {
 			const day = DAYS[s];
 			const raw = await fetchSample({ year, month, day, timeIndex, gender });
 			if (!raw) {
-				console.warn(`  ⚠ ${year}-${month}-${day} 时${timeIndex} ${gender}：样本缺失`);
+				console.warn(`  WARN ${year}-${month}-${day} 时${timeIndex} ${gender}：样本缺失`);
 				continue;
 			}
 			stats.months.add(month);
@@ -104,7 +104,7 @@ async function main(): Promise<void> {
 			raw = await fetchSample({ year, month: 12, day: 30, timeIndex: 0, gender: "male" });
 		}
 		if (!raw) {
-			console.warn(`  ⚠ ${year} 槽位 4：样本缺失`);
+			console.warn(`  WARN ${year} 槽位 4：样本缺失`);
 			continue;
 		}
 		stats.months.add(raw.birthInfo.month);
@@ -136,7 +136,7 @@ async function main(): Promise<void> {
 	}
 	if (diverged.length) {
 		console.error(
-			`\n✖ 抽样中已有 ${diverged.length}/${samples.length} 条与当前内核不一致，拒绝写盘。\n` +
+			`\nNG 抽样中已有 ${diverged.length}/${samples.length} 条与当前内核不一致，拒绝写盘。\n` +
 				`  基准是上一次固化的本仓内核行为；本仓内核可能已变。\n\n` +
 				`  处理：\n` +
 				`    · 若确为预期的版本行为变化 → 先在 test/lib/compare.ts 的 KNOWN_DIVERGENCES\n` +
@@ -203,7 +203,7 @@ async function main(): Promise<void> {
 		`  覆盖：${m}/12 月 · ${h}/12 时辰 · ${stats.genders.size}/2 性别 · ${stats.wuxing.size}/5 五行局 · ${stats.leapYears.length} 个闰月年`
 	);
 	if (m < 12 || h < 12) {
-		console.warn("  ⚠ 月或时辰覆盖不全，检查槽位轮转公式");
+		console.warn("  WARN 月或时辰覆盖不全，检查槽位轮转公式");
 	}
 
 	closeSource();

@@ -31,7 +31,7 @@
 ## 4. manual 重导 + 收尾
 
 - [ ] 4.1 manual 快照重导（走重导管线，bc21b4d 先例），重导前后各跑一次引文守卫（判据：`npm test` 引文守卫绿；重导 diff 独立提交）
-  - ⛔ **环境阻塞**：重导需先重建样本库（`tools/db/build-duckdb.ts` 依赖 `samples-out/` 518k 样本语料，本机不存在；`exportCode` 从 db 读预计算文本，库文本仍是旧口径）。影响面：`knowledge --source oracle` 检索输出的 sanFang 文本带旧口径宫名（「在迁移：」形，love.ts 全文 0 处展开形），属内容分叉不 break 功能（检索键是主题 × 星名，未变）。待用户决策：补语料重建重导，或接受分叉留待语料可用时
+  - STOP **环境阻塞**：重导需先重建样本库（`tools/db/build-duckdb.ts` 依赖 `samples-out/` 518k 样本语料，本机不存在；`exportCode` 从 db 读预计算文本，库文本仍是旧口径）。影响面：`knowledge --source oracle` 检索输出的 sanFang 文本带旧口径宫名（「在迁移：」形，love.ts 全文 0 处展开形），属内容分叉不 break 功能（检索键是主题 × 星名，未变）。待用户决策：补语料重建重导，或接受分叉留待语料可用时
 - [x] 4.2 样例文档重生成（`npm run cli-samples -- --out docs/cli-samples.md`）+ 五闸门收尾：typecheck / selftest / npm test / lint / format（判据：五闸门全绿，lint 除既有 preserve-caught-error 警告外零新增）
   - 实测：cli-samples 63/63（覆盖守卫过）；typecheck 0 错、selftest 159/159、npm test 605/605、lint 0 errors（9 条既有警告）、format 干净
 

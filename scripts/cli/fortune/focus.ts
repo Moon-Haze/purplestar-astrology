@@ -47,7 +47,7 @@ export function focusSection(chart: ZiweiChart, focusRaw: string, liuNianYear: n
 		out.push(`  命宫 —— 命主星：${chart.mingZhu}`);
 	}
 	if (target.isBodyPalace) {
-		out.push(`  ⭐ 此宫为身宫 —— 身主星：${chart.shenZhu}`);
+		out.push(`  [身宫] 此宫为身宫 —— 身主星：${chart.shenZhu}`);
 	}
 	out.push("");
 

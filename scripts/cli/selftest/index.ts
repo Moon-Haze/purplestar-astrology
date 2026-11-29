@@ -173,9 +173,9 @@ export async function cmdSelftest(ctx: CliContext): Promise<string> {
 		"",
 	];
 	for (const r of results) {
-		// 跳过项**前置 ⏭**：记 pass 但断言**没跑**，与「跑过且通过」是两回事
+		// 跳过项**前置 SKIP**：记 pass 但断言**没跑**，与「跑过且通过」是两回事
 		// —— 不标出来就是恒真守卫伪装成通过（最坏假绿，见 docs/code/cli-selftest.md）。
-		const mark = r.skipped ? "⏭" : r.pass ? "✅" : "❌";
+		const mark = r.skipped ? "SKIP" : r.pass ? "OK" : "NG";
 		out.push(`${mark} ${r.name}${r.detail ? `\n     ${r.detail}` : ""}`);
 	}
 	if (failed) {

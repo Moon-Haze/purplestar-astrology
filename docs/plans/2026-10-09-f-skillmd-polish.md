@@ -83,4 +83,4 @@
 - [ ] `node scripts/purple-star.ts selftest` 全绿（旗标断言重点盯）。
 - [ ] `node scripts/purple-star.ts help` 输出与 SKILL.md 命令速查对拍一致。
 - [ ] 提交：`git add SKILL.md && git commit -m "docs(skill): 其他已知事实拆四小标题(R1)、拼音别名收敛 options.md(R2)、知识源优先 CLI 命令(R3)"`
-- [ ] 更新 `docs/doubao/skillmd-review.md` R1/R2/R3 状态 ✅（R4 保持「不做」并注明理由）。
+- [ ] 更新 `docs/doubao/skillmd-review.md` R1/R2/R3 状态 OK（R4 保持「不做」并注明理由）。

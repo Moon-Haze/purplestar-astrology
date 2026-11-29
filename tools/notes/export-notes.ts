@@ -345,7 +345,7 @@ function exportBooks(books: Array<Book & { dir: string; label: string }>): void 
 		mkdirSync(join(OUT, book.dir), { recursive: true });
 		book.chapters.forEach((ch, i) => {
 			const paras = ch.paragraphs
-				.map(p => `> ${p.text}${p.niNote ? `\n>\n> 🗒 倪师注：${p.niNote}` : ""}`)
+				.map(p => `> ${p.text}${p.niNote ? `\n>\n> NOTE 倪师注：${p.niNote}` : ""}`)
 				.join("\n\n");
 			const content = [
 				frontmatter([

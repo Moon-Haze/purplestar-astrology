@@ -93,4 +93,4 @@
 
 - [ ] `node scripts/purple-star.ts selftest` 全绿。
 - [ ] 提交：`git add scripts/cli/astrology.ts scripts/cli/fortune.ts package.json && git commit -m "refactor: 流年地支与大限三方名一次计算复用(P1)；删数据路线 npm scripts(F6)"`
-- [ ] 更新 `docs/doubao/functional-review.md` P1 状态 ✅、`docs/doubao/skill-functional-review.md` F6 状态 ✅。
+- [ ] 更新 `docs/doubao/functional-review.md` P1 状态 OK、`docs/doubao/skill-functional-review.md` F6 状态 OK。

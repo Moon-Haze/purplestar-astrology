@@ -254,7 +254,7 @@ async function main(): Promise<void> {
 	for (const { year, month } of shards) {
 		const file = shardPath(year, month);
 		if (!existsSync(file)) {
-			console.error(`  ⚠ 分片缺失：${file}`);
+			console.error(`  WARN 分片缺失：${file}`);
 			skippedShards++;
 			continue;
 		}
@@ -347,13 +347,13 @@ async function main(): Promise<void> {
 
 	console.log(`\n${RULE}`);
 	console.log(
-		`  检查条数  : ${checked}${checked >= LIMIT ? "   ⚠ 受 --limit 截断，本次并未核验全部" : ""}`
+		`  检查条数  : ${checked}${checked >= LIMIT ? "   WARN 受 --limit 截断，本次并未核验全部" : ""}`
 	);
 	console.log(`  逐字节一致: ${identical}`);
 	console.log(`  有差异    : ${failures.length}`);
 	if (skippedShards > 0) {
 		console.log(
-			`  未检查分片: ${skippedShards}   ⚠ 这些分片未被核验，上面的「一致/差异」不含它们`
+			`  未检查分片: ${skippedShards}   WARN 这些分片未被核验，上面的「一致/差异」不含它们`
 		);
 	}
 	console.log(RULE);

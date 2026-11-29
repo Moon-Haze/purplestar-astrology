@@ -106,4 +106,4 @@
 - [ ] `node scripts/purple-star.ts selftest` 全绿（项数 +1，报告自报）。
 - [ ] `npm test` 全绿。
 - [ ] 提交：`git add scripts/cli/fortune.ts scripts/cli/astrology.ts scripts/cli/birth-info.ts scripts/cli/selftest.ts && git commit -m "fix(cli): 四柱同口径合并一行(O3)、面板后补空行(O6)、缺项校验顺序日期→时辰→性别(P3)"`
-- [ ] 更新 `docs/doubao/cli-usability-review.md` 中 O3/O6/P3 状态标记为 ✅。
+- [ ] 更新 `docs/doubao/cli-usability-review.md` 中 O3/O6/P3 状态标记为 OK。

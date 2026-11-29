@@ -377,7 +377,7 @@ if (isDirectRun) {
 	try {
 		threshold = readThresholdFromSpec();
 	} catch (e) {
-		console.error(`✖ ${(e as Error).message}`);
+		console.error(`NG ${(e as Error).message}`);
 		process.exit(2);
 	}
 	const handwritten = files.length;
@@ -409,7 +409,7 @@ if (isDirectRun) {
 	}
 	if (regressions.length) {
 		console.log(
-			`✖ ${regressions.length} 个文件由达标改超标（回归）——本次改动须收敛占比，不得把 ≤${threshold}% 的文件改过线`
+			`NG ${regressions.length} 个文件由达标改超标（回归）——本次改动须收敛占比，不得把 ≤${threshold}% 的文件改过线`
 		);
 		process.exit(1);
 	}

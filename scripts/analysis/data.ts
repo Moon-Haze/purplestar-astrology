@@ -2826,19 +2826,19 @@ export interface AnalysisOptions {
 // 「依赖：无」是条被人依赖的约束（可独立成型、可单测），为一张映射表破例不值当。
 // 收归过程见 docs/code/analysis.md。
 
-/** 四化字 → 展示用色点符号表。本模块私有，对外只经 {@link mutagenSymbol}。 */
+/** 四化字 → 展示用颜色词表。本模块私有，对外只经 {@link mutagenSymbol}。 */
 const SIHUA_SYMBOL: Record<string, string> = {
-	禄: "🟢",
-	权: "🔵",
-	科: "🟡",
-	忌: "🔴",
+	禄: "green",
+	权: "blue",
+	科: "yellow",
+	忌: "red",
 };
 
 /**
  * 取四化字的展示用色点符号。
  *
  * @param mutagen - 四化字（`禄` / `权` / `科` / `忌`）
- * @returns 对应的色点；**未知四化字回退到化忌的 🔴**
+ * @returns 对应的颜色词；**未知四化字回退到化忌的 red**
  *
  * @remarks
  * 收归本模块前，这张映射在 `./index` 里是**四份副本、两种写法**：两处 `Record` 字面量
@@ -2849,7 +2849,7 @@ const SIHUA_SYMBOL: Record<string, string> = {
  * 另一类是解构出来的 `string`。裸表若标 `Record<Mutagen, string>`，后者索引不过编译；若标
  * `Record<string, string>`，前者的拼写错误又没人拦。函数把类型收在这一处。
  *
- * 兜底取 🔴 是**收紧**：原先三元链那两处正是此行为，而 `Record` 那两处对未知字给出
+ * 兜底取 red 是**收紧**：原先三元链那两处正是此行为，而 `Record` 那两处对未知字给出
  * `undefined`，会被模板串渲染成字面量 "undefined"。
  */
 export function mutagenSymbol(mutagen: string): string {

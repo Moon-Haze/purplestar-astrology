@@ -4,7 +4,7 @@
  */
 // ── npm test 的入口：包一层 node --test，头尾各加一块汇总 ──
 //
-// 为什么需要它：node:test 原生输出只有逐项 ✔ 与末尾 8 行计数 —— 日志「长」而「薄」，
+// 为什么需要它：node:test 原生输出只有逐项 OK 与末尾 8 行计数 —— 日志「长」而「薄」，
 // 存档到 log/ 回看时缺上下文（何时、什么环境、什么版本）。本入口做三件事：
 //   1. 头部环境块：时间 / Node / git / 引擎版本 / 内核根 / 基准覆盖维度 / 筛选
 //   2. 中间原样透传：node --test 的 spec 输出直连终端，一行不动
@@ -218,6 +218,11 @@ const LAYERS = [
 			"引文守卫：按流派分派（每校扫各自 citationRoots）",
 		],
 	},
+	{
+		label: "层 8 emoji 守卫",
+		file: "emoji.test.ts",
+		suites: ["emoji 守卫元测试", "全仓 emoji 扫描"],
+	},
 ] as const;
 
 // ── 跑：spec → stdout 照旧，聚合事件流 → 临时文件 ──
@@ -390,7 +395,7 @@ console.log(
 // 对账：分层合计应等于 node:test 全局 summary。不等说明聚合漏了事件（新增测试文件
 // 未登记 LAYERS 等）——第五轮 Speculative #3 拍板解除（2026-11-22）：全量回归下
 // **硬失败**，脱钩从人眼告警升级为闸门；手动透传 --test-name-pattern 过滤跑时未映射
-// 属合法形态，保持 ⚠ 告警。
+// 属合法形态，保持 WARN 告警。
 // suites 名与 describe 标题脱钩的检测已由 repo 层断言覆盖（「LAYERS 的 suites 与
 // 各文件顶层 describe/test 标题逐字对应」）；describe 自由分组不要求全登记为设计
 // 边界。suites 名脱钩维持守卫的三方案曾评估并否决（留档）：静态扫描 describe 脆
@@ -405,9 +410,9 @@ if (globalSummary && globalSummary.total !== total) {
 		`分层合计 ${total} ≠ node:test 官方总计 ${globalSummary.total}` +
 		`（test/ 下有未映射到层的文件？describe 标题与 LAYERS suites 名脱钩？）`;
 	if (manualFilter) {
-		console.log(`  ⚠ ${msg}（过滤跑：合法差异，仅告警）`);
+		console.log(`  WARN ${msg}（过滤跑：合法差异，仅告警）`);
 	} else {
-		console.error(`\n✖ 对账失败：${msg}`);
+		console.error(`\nNG 对账失败：${msg}`);
 		process.exitCode = 1;
 	}
 }

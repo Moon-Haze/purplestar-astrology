@@ -29,7 +29,7 @@ import { detectGeJu, selectBranches, selectGender, starBadge } from "./lookups";
 export interface OverviewMaterial {
 	/** 命盘关键定制（topic_mods 亮度/四化双键注入），仅核心主题（含 personality）非空 */
 	mods: string[];
-	/** 格局行（`⭐ **名**：描述`），仅 overview / personality 主题非空 */
+	/** 格局行（`[格局] **名**：描述`），仅 overview / personality 主题非空 */
 	geju: string[];
 	/** 星曜深层特质（summary），仅核心 5 主题（不含 personality）非空 */
 	summary: string | undefined;
@@ -116,7 +116,7 @@ export function buildOverviewMaterial(ctx: AnalysisContext): OverviewMaterial {
 
 	// 格局识别（仅 overview / personality 展示）
 	const gejuDetected = topic === "overview" || topic === "personality" ? detectGeJu(chart) : [];
-	const geju = gejuDetected.map(gj => `⭐ **${gj.name}**：${gj.description}`);
+	const geju = gejuDetected.map(gj => `[格局] **${gj.name}**：${gj.description}`);
 
 	// 静态白话总论（summary，核心 5 主题；personality 跳过避免与 overview 雷同）
 	const summary = SUMMARY_TOPICS.has(topic) ? profile.summary?.[gender]?.[summaryKey] : undefined;

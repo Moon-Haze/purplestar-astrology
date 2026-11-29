@@ -19,8 +19,8 @@
 ## 2. 接入 review 面
 
 - [x] 2.1 在 `tools/review-gate.ts` 的 `mechanical()` 内调用 `checkLongComments`（传入本次变更里
-      属于 `scripts/`/`tools/` 且非 `test/`、非删除的文件**完整路径**），把命中转为 `🔴` 级
-      finding（阻断退出码；原拟 💭 与本条判据「退出码 ≠ 0」及 proposal 验证义务矛盾，
+      属于 `scripts/`/`tools/` 且非 `test/`、非删除的文件**完整路径**），把命中转为 `BLOCK` 级
+      finding（阻断退出码；原拟 NOTE 与本条判据「退出码 ≠ 0」及 proposal 验证义务矛盾，
       实现期按多数证据改为阻断级）：
       标题「新增/改动文件含 >10 行连续注释」，where 列 `file:起始行`，why 指向 code-style spec 与
       「外置到 `docs/code/`」的处置。

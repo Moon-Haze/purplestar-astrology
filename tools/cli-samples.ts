@@ -22,7 +22,7 @@
 //
 // 退出码：0 = 全部样例的退出码符合预期；1 = 有意外（命令意外失败 / 错误样例
 // 意外成功）。意外不代表文档不生成 —— markdown 照常输出，意外条目在文末
-// 「汇总」节列明细并标 ⚠。
+// 「汇总」节列明细并标 WARN。
 //
 // 执行走 dispatch seam（评审候选 5）：help 拦截 / 查表 / parseArgs / 错误前缀
 // 「错误：」与 CLI 宿主（purple-star.ts main）同一实现 —— 此前 44 行内联分发
@@ -708,9 +708,9 @@ async function main(): Promise<void> {
 	};
 
 	// ── 样例输入文件自检：样例表引用的 tools/samples/ 文件必须在场（缺了会让对应
-	// 样例以 ENOENT 意外失败，文档里只剩 ⚠ 却看不出原因）。它们刻意不入库（仅本地
+	// 样例以 ENOENT 意外失败，文档里只剩 WARN 却看不出原因）。它们刻意不入库（仅本地
 	// 存在，同 docs/cli-samples.md 的口径），丢了按指引重建 —— 宁可启动时明确指路，
-	// 也不产出一份带糊涂 ⚠ 的文档。检查对象从样例表**实际引用**里派生（--charts 的
+	// 也不产出一份带糊涂 WARN 的文档。检查对象从样例表**实际引用**里派生（--charts 的
 	// 值是逗号拼接的两个路径，须拆开），删样例不误报。
 	const referenced = new Set<string>();
 	for (const s of SAMPLES) {
@@ -724,7 +724,7 @@ async function main(): Promise<void> {
 	}
 	const missing = [...referenced].filter(f => !existsSync(resolve(SKILL_ROOT, f)));
 	if (missing.length) {
-		console.error(`✘ 缺少样例输入文件：${missing.join("、")}`);
+		console.error(`NG 缺少样例输入文件：${missing.join("、")}`);
 		console.error("  它们仅本地存在（不入库），在仓库根执行以下命令重建：");
 		console.error("    mkdir -p tools/samples");
 		console.error(
@@ -759,7 +759,7 @@ async function main(): Promise<void> {
 	}
 	const uncovered = [...declaredParams].filter(name => !coveredParams.has(name));
 	if (uncovered.length) {
-		console.error(`✘ 以下声明参数在 SAMPLES 里没有样例（文档将静默缺节）：`);
+		console.error(`NG 以下声明参数在 SAMPLES 里没有样例（文档将静默缺节）：`);
 		for (const name of uncovered) {
 			console.error(`    ${name}`);
 		}
@@ -840,7 +840,7 @@ async function main(): Promise<void> {
 		emit(``);
 		const verdict = ok
 			? `退出码 **${exitCode}**`
-			: `退出码 **${exitCode}** ⚠ ${s.expectFail ? "错误样例意外成功" : "意外失败"}`;
+			: `退出码 **${exitCode}** WARN ${s.expectFail ? "错误样例意外成功" : "意外失败"}`;
 		emit(`${verdict}　耗时 ${(ms / 1000).toFixed(2)}s`);
 		emit(``);
 		const body = stdout.replace(/\n$/, "");
@@ -874,7 +874,7 @@ async function main(): Promise<void> {
 		`- 样例 ${SAMPLES.length} 条，退出码符合预期 ${SAMPLES.length - unexpected}/${SAMPLES.length}，总耗时 ${(totalMs / 1000).toFixed(1)}s`
 	);
 	if (unexpectedTitles.length) {
-		emit(`- ⚠ 意外 ${unexpectedTitles.length} 条：`);
+		emit(`- WARN 意外 ${unexpectedTitles.length} 条：`);
 		for (const t of unexpectedTitles) {
 			emit(`  - ${t}`);
 		}
@@ -895,8 +895,8 @@ async function main(): Promise<void> {
 	}
 	console.error(
 		unexpected
-			? `✘ ${unexpected} 条样例退出码不符合预期（明细见文档「汇总」节）`
-			: `✔ ${SAMPLES.length} 条样例全部符合预期`
+			? `NG ${unexpected} 条样例退出码不符合预期（明细见文档「汇总」节）`
+			: `OK ${SAMPLES.length} 条样例全部符合预期`
 	);
 	process.exit(unexpected ? 1 : 0);
 }

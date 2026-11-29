@@ -18,7 +18,7 @@
 
 - **收益**：新增/改动文件里的超长注释在 review 面被拦下，规范真正可执行；存量零扰动。
 - **代价**：`tools/code-style/` 新增一个文件 + `review-gate` 多一处调用 + `package.json` 多一条
-  script；review 报告多一类 💭/🟡 finding（量级很小，只针对违规文件）。
+  script；review 报告多一类提示级 finding（量级很小，只针对违规文件）。
 
 ## 为何接 review-gate 而非独立跑
 

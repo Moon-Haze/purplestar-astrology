@@ -83,7 +83,7 @@ async function main(): Promise<void> {
 		await openSource();
 	} catch (err) {
 		if (err instanceof SourceError) {
-			console.error(`⏭ SKIP：中档回归未执行——${err.message}`);
+			console.error(`SKIP SKIP：中档回归未执行——${err.message}`);
 			process.exit(1);
 		}
 		throw err;
@@ -112,7 +112,7 @@ async function main(): Promise<void> {
 	}
 	if (!fixture || !viaParquet) {
 		console.error(
-			`✖ 交叉核对失败：fixtures 全部 ${fixtureSamples.length} 条在 db/dataset 中都不存在——` +
+			`NG 交叉核对失败：fixtures 全部 ${fixtureSamples.length} 条在 db/dataset 中都不存在——` +
 				`基准与数据集彻底脱钩（数据集年份范围或内容被换过？），请先用 verify-source.ts 查清`
 		);
 		process.exit(1);
@@ -122,7 +122,7 @@ async function main(): Promise<void> {
 	}).filter(d => !d.whitelisted);
 	if (cross.length) {
 		console.error(
-			`✖ 交叉核对失败：同一条样本，中档管线（parquet 取样）与层 1（fixtures）结论不一致——\n` +
+			`NG 交叉核对失败：同一条样本，中档管线（parquet 取样）与层 1（fixtures）结论不一致——\n` +
 				formatDiffs(cross, 10)
 		);
 		process.exit(1);
@@ -188,7 +188,7 @@ async function main(): Promise<void> {
 	);
 
 	if (failures.length) {
-		console.error(`\n✖ ${failures.length} 条与 db/dataset 基准不符（白名单外）：`);
+		console.error(`\nNG ${failures.length} 条与 db/dataset 基准不符（白名单外）：`);
 		for (const f of failures.slice(0, 10)) {
 			console.error(`  ${f}`);
 		}
@@ -198,7 +198,7 @@ async function main(): Promise<void> {
 		process.exit(1);
 	}
 	if (picked < 1) {
-		console.error("✖ 抽样为 0 条（stride 大于样本总数？）——检查 --n 与数据集");
+		console.error("NG 抽样为 0 条（stride 大于样本总数？）——检查 --n 与数据集");
 		process.exit(1);
 	}
 }

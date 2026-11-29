@@ -58,6 +58,7 @@ import { ALL_SKILLS, CHART_LIKE, SOURCE_SKILL, skillDir } from "./lib/skills.ts"
 import { makeResolveHook } from "../scripts/boot-hooks.ts";
 // kit 是叶子模块（运行时只依赖 node: 内置，`../args` 是被擦除的类型导入），可静态引入。
 import { skipUnlessRepo } from "../scripts/cli/selftest/kit.ts";
+import { applyCogenerationDowngrade, type CogenerationFinding } from "../tools/review-gate.ts";
 
 /** 仓库根 —— 本文件在 `<仓库根>/test/` 下，故退一级。 */
 const SKILL_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -174,7 +175,7 @@ describe("仓库自洽（登记一致性 / skill 自包含 / 骨架接线）", (
 		// 闭合只用 \]（不带 ,）——单元素数组 `["X"] }` 的 ] 后是 }，闭合含 , 会让
 		// lazy 扩张吞掉后续条目（首版实测 16 条漏 4）。
 		const entries = [...layerBlock.matchAll(/file: "([^"]+)",\s*suites: \[([\s\S]*?)\]/g)];
-		assert.equal(entries.length, 16, `LAYERS 段抽取异常：仅 ${entries.length} 条`);
+		assert.equal(entries.length, 17, `LAYERS 段抽取异常：仅 ${entries.length} 条`);
 		for (const [, file, suitesSrc] of entries) {
 			const suites = [...suitesSrc.matchAll(/[`"]([^`"]+)[`"]/g)].map(m => m[1]);
 			assert.ok(suites.length > 0, `${file} 的 suites 抽取为空（解析形态失配）`);
@@ -341,7 +342,7 @@ describe("仓库自洽（登记一致性 / skill 自包含 / 骨架接线）", (
 		// 恒真守卫比没有守卫更坏：探针指向不存在的文件时，仓库态与分发态不可区分，
 		// 依赖仓库级文档的断言静默跳过且记 pass。两层设防：
 		//   轻层 —— 探针在仓库态必须放行；锚点文件被删 / 改名时这里先红。
-		//   重层 —— 端到端跑一遍 selftest，报告全文不得出现 ⏭：仓库态的合法跳过不存在，
+		//   重层 —— 端到端跑一遍 selftest，报告全文不得出现 SKIP：仓库态的合法跳过不存在，
 		//           新增跳过属于「白白丢覆盖」（判据见 scripts/cli/selftest/kit.ts）。
 		assert.equal(
 			skipUnlessRepo({ root: resolve(SKILL_ROOT, "scripts") }, "反恒真探针"),
@@ -357,7 +358,7 @@ describe("仓库自洽（登记一致性 / skill 自包含 / 骨架接线）", (
 			}
 		);
 		assert.equal(r.status, 0, `selftest 应全绿退出，stderr：${(r.stderr ?? "").slice(0, 200)}`);
-		const skippedLines = (r.stdout ?? "").split("\n").filter(l => l.includes("⏭"));
+		const skippedLines = (r.stdout ?? "").split("\n").filter(l => l.includes("SKIP"));
 		assert.deepEqual(
 			skippedLines,
 			[],
@@ -779,5 +780,62 @@ describe("数据集指纹对账（db/dataset 替换而未重登记即红）", ()
 			`数据集指纹不一致——文件被替换而登记未更新？${mismatches.join("；")}。出路两条：` +
 				"重导数据集走生成器自报登记（build-duckdb --mode=dataset），或确认变更后按同一函数显式重登记"
 		);
+	});
+});
+
+// ── 评审闸门：生成物 co-change 判定（反向注入）──
+describe("评审闸门：生成物 co-change 判定", () => {
+	const blockedFinding = (where = "docs/manual/geju-audit.md"): CogenerationFinding => ({
+		level: "block",
+		title: "改了已入库的生成文件",
+		where,
+		why: "原阻断理由",
+	});
+
+	it("手改产物、生成器未改：维持阻断", () => {
+		const f = [blockedFinding()];
+		applyCogenerationDowngrade(f, ["docs/manual/geju-audit.md"], true);
+		assert.equal(f[0].level, "block");
+	});
+
+	it("生成器同改且探针绿：降级为提示", () => {
+		const f = [blockedFinding()];
+		applyCogenerationDowngrade(
+			f,
+			["docs/manual/geju-audit.md", "tools/db/export-manual.ts"],
+			true
+		);
+		assert.equal(f[0].level, "note");
+		assert.match(f[0].title, /已重导/);
+	});
+
+	it("生成器同改但探针红：维持阻断", () => {
+		const f = [blockedFinding()];
+		applyCogenerationDowngrade(
+			f,
+			["docs/manual/geju-audit.md", "tools/db/export-manual.ts"],
+			false
+		);
+		assert.equal(f[0].level, "block");
+	});
+
+	it("无映射的生成物：探针绿也维持阻断", () => {
+		const f = [blockedFinding("scripts/data/wenmo-tables.ts")];
+		applyCogenerationDowngrade(
+			f,
+			["scripts/data/wenmo-tables.ts", "tools/db/export-manual.ts"],
+			true
+		);
+		assert.equal(f[0].level, "block");
+	});
+
+	it("非生成文件 finding 不被误降级", () => {
+		const f = [{ ...blockedFinding(), title: "其他问题" }];
+		applyCogenerationDowngrade(
+			f,
+			["docs/manual/geju-audit.md", "tools/db/export-manual.ts"],
+			true
+		);
+		assert.equal(f[0].level, "block");
 	});
 });

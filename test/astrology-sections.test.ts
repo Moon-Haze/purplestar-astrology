@@ -213,10 +213,10 @@ describe("全盘报告装配：大限节唯一与全文首现", () => {
 	it("论断全文首现：无重复长正文段，复现处降级为指引行", () => {
 		const { chart, info, basis } = chartFor("1990-05-15");
 		const report = buildReport(chart, info, basis);
-		// 长正文段（≥60 字）排除引用块 / 清单 / 标题 / 格局行 —— ⭐ 格局行与总览注入
+		// 长正文段（≥60 字）排除引用块 / 清单 / 标题 / 格局行 —— 格局行与总览注入
 		// 在 overview 与 personality 双板块各出一次也是既有行为（--report 的性格板块
 		// 总览注入已随 polish-report-residuals 去重，格局行仍两出：--topic 形态保留）
-		const longLines = report.split("\n").filter(l => l.length >= 60 && !/^[>#⭐-]/.test(l));
+		const longLines = report.split("\n").filter(l => l.length >= 60 && !/^([>#-]|\[格局\])/.test(l));
 		const counts = new Map<string, number>();
 		for (const l of longLines) {
 			counts.set(l, (counts.get(l) ?? 0) + 1);
@@ -253,7 +253,7 @@ describe("全盘报告装配：大限节唯一与全文首现", () => {
 		// 武曲化权落财帛宫被五个板块的三方覆盖（基线注 ×5）；天同化忌注基线 ×4
 		assert.equal(report.split("掌财有道").length - 1, 1, "化权语义注全报告恰一次");
 		assert.equal(report.split("福德受损，感情多波折").length - 1, 1, "化忌语义注全报告恰一次");
-		const landing = report.match(/🔵 \*\*武曲化权\*\*（落财帛宫）/g) ?? [];
+		const landing = report.match(/blue \*\*武曲化权\*\*（落财帛宫）/g) ?? [];
 		assert.equal(landing.length, 5, "化权落点行五个板块恒出，不隐藏四化事实");
 	});
 

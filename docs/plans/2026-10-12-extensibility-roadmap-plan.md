@@ -70,7 +70,7 @@
 >
 > - 候选 1 分发协议收成 module → **已落地**（`main()` 已调 `dispatch`，返回 code/out/err/outFile 三元组）
 > - 候选 2 独占/专题语义收成声明 → **已落地**（`command-meta.ts`/`args-table.ts` 存在）
-> - 候选 3 旗标→section 接线成可测 interface → **⛔ 未落地**（astrology.ts 无 `compose`/section 序列接口，`--decadal`/`--ages` 仍缺端到端覆盖）—— **Phase 0 唯一真实剩余项**
+> - 候选 3 旗标→section 接线成可测 interface → **STOP 未落地**（astrology.ts 无 `compose`/section 序列接口，`--decadal`/`--ages` 仍缺端到端覆盖）—— **Phase 0 唯一真实剩余项**
 > - 候选 4 归属表改投影 → **已落地**（`OPTION_OWNERSHIP` 在 args-table.ts）
 > - 候选 5 断言组 interface 统一 → **已落地**（`selftest-kit.ts` 存在）
 > - 候选 6 口径提示 basis 收一处 → **已落地**（`birth-info-defs.ts` 的 `Basis`）

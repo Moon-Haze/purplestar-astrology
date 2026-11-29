@@ -81,4 +81,4 @@
 - [ ] `node scripts/purple-star.ts selftest` 全绿。
 - [ ] `npm test` 全绿。
 - [ ] 提交：`git add SKILL.md references/synastry-troubleshooting.md references/synastry-guide.md && git commit -m "docs: 修评审实锤项——排障文档内核口径矛盾(D1)、自检项数漂移(D2)、四化互参改名(D3)、SKILL.md 首次安装指引(D5/F2)"`
-- [ ] 更新 `docs/doubao/skill-docs-review.md` 与 `docs/doubao/skill-functional-review.md` 中 D1/D2/D3/D5/F2 的状态标记为 ✅（含一行「2026-10-09 修复」注记）。
+- [ ] 更新 `docs/doubao/skill-docs-review.md` 与 `docs/doubao/skill-functional-review.md` 中 D1/D2/D3/D5/F2 的状态标记为 OK（含一行「2026-10-09 修复」注记）。

@@ -1,7 +1,7 @@
 # 格局名目对拍（db 渲染集 vs patterns 现库）
 
 > 对拍样本：patterns 侧抽样 2,000 盘实测 `detectPatterns` 全名目；
-> db 侧为 51.84 万盘 topic 输出实际渲染过的 ⭐ 行。归一规则：去「格」后缀与括号注记，
+> db 侧为 51.84 万盘 topic 输出实际渲染过的星标行。归一规则：去「格」后缀与括号注记，
 > 「守命」按 `GEJU_NAME_ALIASES` 的古籍词频裁决统一为「入命」。
 > 生成：`npx tsx tools/db/export-manual.ts geju`。
 

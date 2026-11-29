@@ -523,7 +523,7 @@ Expected: 全绿、exit=0
 
 - [ ] **Step 2: 跑 args / commands / guard 组确认语义未空转**
 
-Run: `node scripts/purple-star.ts selftest 2>&1 | grep -E "作用域|旗标|假绿|❌"`
+Run: `node scripts/purple-star.ts selftest 2>&1 | grep -E "作用域|旗标|假绿|NG"`
 Expected: 全绿——尤其「`--a-chart` 在 astrology 上未报错」的探针必须仍通过（若红，说明旧断言测的从来不是真实命令面：修 `parseArgs` 的作用域逻辑使 astrology 拒绝 `--a-chart`，而非回退命令名）
 预期（读实文案）: 同时裸跑 `node scripts/purple-star.ts astrology --date 1990-05-15 --branch 5 --gender male --decadal 37 | head -40` 与 `--ages 45`、`--pattern`、`--monthly 6`（无 --mutagen）各一次，**记下实际节标题与报错文案**供 Step 3 钉断言。
 

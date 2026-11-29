@@ -14,7 +14,7 @@
 - 新增检查器，扫描**本次变更**里 `scripts/` 与 `tools/` 下的 `.ts`（**排除 `test/`**）。
 - 判定连续注释块（行内 `//`、块注释 `/* */`、块内 `*` 续行）行长 **> 10 行** 即报一项 finding。
 - 排除两类块：**文件头/许可证块**（块起始行 ≤ 5）与 **JSDoc 块**（以 `/**` 起手）。
-- 把该 finding 接入 `tools/review-gate.ts` 的机检段（与既有 🔴/🟡/💭 同级），并在 `package.json`
+- 把该 finding 接入 `tools/review-gate.ts` 的机检段（与既有 阻断/提示/建议 同级），并在 `package.json`
   加 `npm run code-style:check` 独立入口（供人工/CI 单独跑）。
 
 ## 不做什么

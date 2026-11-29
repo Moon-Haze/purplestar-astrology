@@ -1,6 +1,6 @@
 # Spec：docs/doubao 六份评审的落地修复（A–G 批次）
 
-> 来源：`docs/doubao/` 六份评估（2026-10-09 按 master `ddbb95a` 实机复核后的「⏳ 未解决」项）。
+> 来源：`docs/doubao/` 六份评估（2026-10-09 按 master `ddbb95a` 实机复核后的「WAIT 未解决」项）。
 > F1（db/ 出 git）已拆至独立项目 `../purplestar-db-slim/`，不在本 spec 范围。
 > 对应 plans：`docs/plans/2026-10-09-{a-docs-fixes,b-cli-output,c-selftest-perf,d-code-structure,e-synastry-hook,f-skillmd-polish}.md`。
 

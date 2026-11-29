@@ -7,7 +7,7 @@
 | 位置                                   | 角色                                          |
 | -------------------------------------- | --------------------------------------------- |
 | `tools/review-gate.ts:58-61`           | `GENERATED` 手抄正则单（生成文件清单）        |
-| `tools/review-gate.ts:312-331`         | 机检分档（M=🔴 阻断 / A=🟡）                  |
+| `tools/review-gate.ts:312-331`         | 机检分档（M=阻断 / A=提示）                  |
 | `tools/db/export-manual.ts:47,238-311` | `docs/manual/` 的生成器（`--check` 对拍已建） |
 | `tools/notes/export-notes.ts:55-61`    | `MANAGED_DIRS`（notes 托管目录**真相源**）    |
 | `docs/manual/README.md:3-4`            | 手写文件，自述却自称生成物                    |
@@ -30,7 +30,7 @@ review-gate 作为守卫 module，其 interface 里最关键的一张表（什�
 
 1. `tools/db/export-manual.ts` 与 `tools/notes/export-notes.ts` 各 export「我托管的路径清单」（export-notes 现成的 `MANAGED_DIRS` 提为 export；export-manual 新增常量）。
 2. `review-gate.ts` 的 `GENERATED` 改为**消费**上述清单（保留正则兜底给 `docs/manual/*.md` 内容文件，但把 `README.md` 显式排除——或干脆把 README 纳入 export-manual 托管一并生成，二选一在 change 里拍板，前者改动更小）。
-3. `GENERATED` 追加 `scripts/data/wenmo-tables.ts`、`scripts/corpus/data/tianji.ts`（新档 🟡 提示即可，与现有分档策略一致）。
+3. `GENERATED` 追加 `scripts/data/wenmo-tables.ts`、`scripts/corpus/data/tianji.ts`（新档提示即可，与现有分档策略一致）。
 4. README `:3-4` 自述改为真话（「除本 README 外全部由 …生成」）。
 
 ## deletion test
@@ -44,12 +44,12 @@ Before: 三张手抄单各自漂移                    After: 生成器自报 + 
 review-gate GENERATED（手抄 3/9 notes）        export-manual ──managedPaths()──┐
 export-notes MANAGED_DIRS（9 个，真相源）  ╳    export-notes  ──MANAGED_DIRS───┼─→ review-gate GENERATED（派生）
 AGENTS.md 生成物清单（2 项，无机检）       ╳    wenmo-tables/tianji 登记常量──┘   （README 移出，档位照旧）
-误伤：手写 README 被 🔴 拦                                                       miss 类结构性消失
+误伤：手写 README 被误拦                                                       miss 类结构性消失
 ```
 
 ## 验收
 
-- 行为验收：改 `docs/manual/README.md` 后 `npm run review` 不再 🔴（误伤消除）；伪造手改一个 notes 未托管分区 → 闸门 🟡 提示（漏网消除）。
+- 行为验收：改 `docs/manual/README.md` 后 `npm run review` 不再阻断（误伤消除）；伪造手改一个 notes 未托管分区 → 闸门提示（漏网消除）。
 - 单点化验收：`grep -rn "70-课程笔记" tools/` 只剩 export-notes 一处（其余全走 import）。
 - 三件套全绿；review 闸门其余检查项不变（`npm run review` 输出除目标项外逐字节一致）。
 

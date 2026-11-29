@@ -43,4 +43,4 @@
 
 - [ ] `node scripts/purple-star.ts selftest` 全绿（文档改动不涉旗标）。
 - [ ] 提交：`git add references/synastry-guide.md && git commit -m "docs(synastry): 事业合作合盘判定补启用条件与输出形态挂点(D4)"`
-- [ ] 更新 `docs/doubao/skill-docs-review.md` D4 状态 ✅。
+- [ ] 更新 `docs/doubao/skill-docs-review.md` D4 状态 OK。

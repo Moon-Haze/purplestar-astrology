@@ -40,6 +40,7 @@ import {
 	NOTES_MANAGED_METHOD_FILES,
 	REGISTERED_GENERATED,
 	TIANJI_MANAGED_PATHS,
+	generatorOf,
 } from "./db/managed-paths.ts";
 import { checkLongComments } from "./code-style/long-comment-check.ts";
 
@@ -369,8 +370,8 @@ function isContentLine(a: AddedLine): boolean {
 
 /** 一条机检发现：等级、标题、位置与理由（只报事实，不下判断）。 */
 interface Finding {
-	/** 等级：🔴 阻断（必须处理）、🟡 提示（要确认）、💭 建议（可留档） */
-	level: "🔴" | "🟡" | "💭";
+	/** 等级：block 阻断（必须处理）、warn 提示（要确认）、note 建议（可留档） */
+	level: "block" | "warn" | "note";
 	/** 一句话结论（如「触及冻结面」「新增/改动文件含 >10 行连续注释」） */
 	title: string;
 	/** 位置：文件路径，或「文件:行（行数）」形式的若干处 */
@@ -392,7 +393,7 @@ function mechanical(files: ChangedFile[], adds: AddedLine[]): Finding[] {
 	for (const f of FROZEN_SURFACE) {
 		if (paths.includes(f)) {
 			out.push({
-				level: "🔴",
+				level: "block",
 				title: "触及冻结面",
 				where: f,
 				why: "0C 冻结契约：插件可引用这些数据，但不得修改。若确有必要，先改契约并重跑全量。",
@@ -407,14 +408,14 @@ function mechanical(files: ChangedFile[], adds: AddedLine[]): Finding[] {
 		}
 		if (f.status === "M") {
 			out.push({
-				level: "🔴",
+				level: "block",
 				title: "改了已入库的生成文件",
 				where: f.path,
 				why: "由 npm run manual:export / npm run notes:export 产出，直接改会被下次重导静默覆盖。改生成器或数据源。",
 			});
 		} else if (f.status === "A") {
 			out.push({
-				level: "🟡",
+				level: "warn",
 				title: "新增了生成物",
 				where: f.path,
 				why: "确认生成器重跑也会产出同样形态的文件（头注释 + 内容结构一致），否则下次重跑会凭空多出/丢掉它。",
@@ -424,11 +425,11 @@ function mechanical(files: ChangedFile[], adds: AddedLine[]): Finding[] {
 
 	// 长注释：code-style spec 硬条款（连续 >10 行外置 docs/code/），这里只报位置与行数，
 	// 阈值与排除口径的登记处在该 spec。存量已一次性清零，新增/改动文件必须守；
-	// 级别 🔴 —— 报而不拦等于没守（proposal 的验证义务）。
+	// 级别 block —— 报而不拦等于没守（proposal 的验证义务）。
 	const longComments = checkLongComments(files.filter(f => f.status !== "D").map(f => f.path));
 	if (longComments.length) {
 		out.push({
-			level: "🔴",
+			level: "block",
 			title: "新增/改动文件含 >10 行连续注释",
 			where: longComments
 				.slice(0, 5)
@@ -444,7 +445,7 @@ function mechanical(files: ChangedFile[], adds: AddedLine[]): Finding[] {
 	);
 	if (niQuote.length) {
 		out.push({
-			level: "🟡",
+			level: "warn",
 			title: `新增 ${niQuote.length} 行含「倪师 + 引号」形态`,
 			where: niQuote
 				.slice(0, 5)
@@ -460,7 +461,7 @@ function mechanical(files: ChangedFile[], adds: AddedLine[]): Finding[] {
 	);
 	if (hardCount.length) {
 		out.push({
-			level: "💭",
+			level: "note",
 			title: `新增 ${hardCount.length} 行疑似写死计数`,
 			where: hardCount
 				.slice(0, 5)
@@ -483,7 +484,7 @@ function mechanical(files: ChangedFile[], adds: AddedLine[]): Finding[] {
 	}
 	if (layers.size >= 3) {
 		out.push({
-			level: "🟡",
+			level: "warn",
 			title: "跨层改动",
 			where: [...layers].join(" / "),
 			why: "同时动 CLI、内核、测试，通常意味着改动跨越了职责边界。确认没有把 CLI 细节漏进内核或反之。",
@@ -493,7 +494,7 @@ function mechanical(files: ChangedFile[], adds: AddedLine[]): Finding[] {
 	// 规模
 	if (paths.length >= 8) {
 		out.push({
-			level: "💭",
+			level: "note",
 			title: `改动面较大（${paths.length} 个文件）`,
 			where: paths.slice(0, 4).join("  ") + (paths.length > 4 ? " …" : ""),
 			why: "确认每处改动都属于同一主题，没有夹带无关的格式或重命名。",
@@ -733,7 +734,7 @@ function runGates(tier: Tier): Gate[] {
 		gates.push({ name: "npm test", cmd: "npm test", pass: true, tail: "" });
 		// 生成物漂移探针（manual-drift-guard tasks 2.3）：内核表或导出工具改了而
 		// docs/manual 未重导 → 非零退出（差异文件 + 样例行）；
-		// 环境不可用（无库无 dataset / DuckDB 残缺）时探针自身 ⏭ 可见跳过且零退出。
+		// 环境不可用（无库无 dataset / DuckDB 残缺）时探针自身 SKIP 可见跳过且零退出。
 		// 全量重导对拍实测约 5 分钟，故不进「轻」档、也不进 npm test 日常回归。
 		gates.push({ name: "manual:check", cmd: "npm run manual:check", pass: true, tail: "" });
 	}
@@ -775,7 +776,7 @@ function runGates(tier: Tier): Gate[] {
 					g.pass = false;
 					g.tail = `内核层 ${now} < 基线 ${base} —— 守卫被削弱或删除`;
 				} else if (now !== base) {
-					g.tail = `内核层 ${now}（基线 ${base}）⚠ 增长 —— 确认冻结面没有长胖`;
+					g.tail = `内核层 ${now}（基线 ${base}）增长提示 —— 确认冻结面没有长胖`;
 				} else {
 					g.tail = `总计 ${total?.[1] ?? "?"} 项 · 内核层 ${now} 与基线一致`;
 				}
@@ -816,6 +817,42 @@ function printUsage(): void {
 `);
 }
 
+/** 降级判定可操作的最小发现形状（与 Finding 结构兼容，便于测试喂构造数据）。 */
+export interface CogenerationFinding {
+	level: "block" | "warn" | "note";
+	title: string;
+	where: string;
+	why: string;
+}
+
+/**
+ * 生成物 co-change 降级：生成器同改且漂移探针绿时，把产物阻断降为提示。
+ *
+ * @param findings - 机检发现列表（原地修改匹配项）
+ * @param changedPaths - 改动文件路径列表
+ * @param probeGreen - 漂移探针是否通过
+ * @returns 被降级的条数
+ */
+export function applyCogenerationDowngrade(
+	findings: CogenerationFinding[],
+	changedPaths: string[],
+	probeGreen: boolean,
+): number {
+	if (!probeGreen) return 0;
+	let downgraded = 0;
+	for (const finding of findings) {
+		if (finding.title !== "改了已入库的生成文件") continue;
+		const generator = generatorOf(finding.where);
+		if (!generator || !changedPaths.includes(generator)) continue;
+		finding.level = "note";
+		finding.title = "生成物随生成器同改并已重导";
+		finding.why = "生成器与产物同在改动清单，且漂移探针通过；已重导，不按手改产物拦截。";
+		downgraded++;
+	}
+	return downgraded;
+}
+
+// ── 主流程 ────────────────────────────────────────────────────────────────────
 /**
  * 评审闸门入口：解析参数、收集改动、分档并执行闸门。
  *
@@ -867,25 +904,18 @@ async function main(): Promise<void> {
 		console.log(`  · ${r}`);
 	}
 
-	console.log(`\n── 机检 ──`);
-	if (!findings.length) {
-		console.log("  无硬项。");
-	} else {
-		for (const f of findings) {
-			console.log(`  ${f.level} ${f.title}`);
-			console.log(`      位置：${f.where}`);
-			console.log(`      为什么是问题：${f.why}`);
-		}
-	}
-
 	let gates: Gate[] = [];
 	const bdCounters = { diff: 0, fault: 0 };
 	if (!noRun) {
 		gates = runGates(cls.tier);
 		console.log(`\n── 闸门（${cls.tier}档必跑）──`);
 		for (const g of gates) {
-			console.log(`  ${g.pass ? "✅" : "❌"} ${g.name}　${g.tail}`);
+			console.log(`  ${g.pass ? "OK" : "NG"} ${g.name}　${g.tail}`);
 		}
+		// 生成文件与生成器同改且漂移探针绿 -> 降级为提示；探针非绿维持阻断。
+		// 探针结果只能在闸门执行后拿到，故机检打印也移到此处之后（见下方）。
+		const probeGreen = gates.find(g => g.name === "manual:check")?.pass ?? false;
+		applyCogenerationDowngrade(findings, files.map(f => f.path), probeGreen);
 	} else {
 		const names =
 			cls.tier === "轻"
@@ -897,13 +927,24 @@ async function main(): Promise<void> {
 		}
 	}
 
+	console.log(`\n── 机检 ──`);
+	if (!findings.length) {
+		console.log("  无硬项。");
+	} else {
+		for (const f of findings) {
+			console.log(`  ${f.level} ${f.title}`);
+			console.log(`      位置：${f.where}`);
+			console.log(`      为什么是问题：${f.why}`);
+		}
+	}
+
 	console.log(`\n── 工作单（判断题，工具答不了）──`);
 	for (const [k, q] of JUDGE_ITEMS) {
 		console.log(`  ☐ [${k}] ${q}`);
 	}
 	console.log(`  ☐ [分档] 本次是否属「重构（不改行为）」？是 → 必须补逐字节对拍证据`);
 
-	const blockers = findings.filter(f => f.level === "🔴").length + bdCounters.diff;
+	const blockers = findings.filter(f => f.level === "block").length + bdCounters.diff;
 	const failed = gates.filter(g => !g.pass).length + bdCounters.fault;
 	if (byteDiff) {
 		// 逐字节对拍：把改动 stash 掉取基线，跑同一批场景再逐字比对。
