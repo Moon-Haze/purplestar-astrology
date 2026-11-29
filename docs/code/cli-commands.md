@@ -4,7 +4,7 @@
 `astrology.ts` · `fortune.ts` · `report.ts` · `synastry.ts`）、`scripts/cli/fortune/`
 （运限八节）与 `scripts/cli/knowledge/`（三域合一的知识检索命令）。
 
-收录的是这些文件里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约与
+收录的是这些文件里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约与
 D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ---
@@ -39,7 +39,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 名字与文案。本模块拆出后 `purple-star.ts` 的 help / 未知命令路径只加载它即可返回，
 > 不再为看一眼用法付出 iztro 冷启动（约 3.2 秒）。
 >
-> ⚠️ 本文件是**轻模块**：不得 import 任何命令实现或内核（help 渲染的依赖底线）。
+> 本文件是**轻模块**：不得 import 任何命令实现或内核（help 渲染的依赖底线）。
 > 键集与 `commands.ts` 的 COMMAND_TABLE 互相钉住：那边 `satisfies Record<CommandName, Cmd>`，
 > 这边 `Record<CommandName, ...>` —— 任何一侧加命令漏改另一侧都编译不过。
 
@@ -118,13 +118,13 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > daXianSiHua / liuRiSiHua / liuShiSiHua / liuNianPalace / xiaoXian / lateZi / basis
 > （2026-11-21 补齐——原清单漏运限层三键；顶层键以 buildAnalyzeJson 序列化对象为准）。
 
-`basis` 键（⚠️ 冻结契约）：
+`basis` 键（ 冻结契约）：
 
 > 排盘依据（日期换算 / 出生地解析 / 时辰校正的说明），原样进 `basis` 键。传整包
 > `CaliberBasis`（结构超集，变量传参无 excess 检查；JSON 只出四键，契约冻结）。
 >
 > 键名刻意不叫 `trueSolar` —— notes 里还含农历换算与出生地解析，与真太阳时无关。
-> ⚠️ 显式四键是**冻结契约**（消费方 `chart-view.ts` 只声明这四键）：调用方传整包
+> 显式四键是**冻结契约**（消费方 `chart-view.ts` 只声明这四键）：调用方传整包
 > CaliberBasis 时整包序列化会多出 longitude / lngNote / clockTime 等键 ——
 > 类型的「结构超集无 excess 检查」拦不住运行时，键集在此逐键声明。
 
@@ -227,7 +227,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 ## 六、`synastry.ts`：合盘命令
 
 > 两份盘都得由排盘命令的 `--json` 产出（spec §2.3；a- / b- 前缀已退役）。
-> ⚠️ 缺失或份数不对时报错，而**不是**回退去读出生信息 —— 那种回退会让本命令
+> 缺失或份数不对时报错，而**不是**回退去读出生信息 —— 那种回退会让本命令
 > 悄悄又变成排盘方（且回退路径无人测，必然腐坏）。
 >
 > 同路径允许：自盘对照（同一人两份相同盘）是有意义的用法。
@@ -243,7 +243,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
     > 曾在此处无条件重印（实测占本命令输出 78%）。现住在 `references/synastry-guide.md`，
     > 按需读取，此处只留指针。
     >
-    > ⚠️ 指针文案**不得**出现「【评分标准】」/「【完整方法论】」这两个块标题：
+    > 指针文案**不得**出现「【评分标准】」/「【完整方法论】」这两个块标题：
     > `test/cli.test.ts` 的绊线正是盯这两个字面量，引用了就是自己踩自己。
 
 ## 七、`fortune.ts` / `cli/fortune/`：运限专题
@@ -264,7 +264,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 展示口径；宫干自化与来因宫仍然不做 —— 那是飞星派禁列，见仓库根 `CLAUDE.md` 的
 > 「体系口径」一节。
 >
-> ⚠️ 本文件由引导层在 `registerHooks` **之后**动态加载，故可放心静态 import 内核
+> 本文件由引导层在 `registerHooks` **之后**动态加载，故可放心静态 import 内核
 > 与同层模块。
 
 ## 八、`cli/knowledge/`：三域合一的知识检索命令

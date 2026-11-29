@@ -18,15 +18,15 @@
 
 顶层 8 文件共 2715 行，按性质分三类：
 
-| 文件 | 行数 | 性质 | 处置 |
-|---|---|---|---|
-| `types.ts` | 324 | 纯类型契约 | 保持扁平 |
-| `palace-relations.ts` | 76 | 零依赖纯函数，已单点化 | 保持扁平 |
-| `constants.ts` | 410 | 14 张互不相关的查表 | 拆入 `data/` |
-| `cities.ts` | 569 | 纯数据，与排盘内核零耦合 | 迁往 `cli/data/` |
-| `wenmo-brightness.ts` | 556 | 420 行生成数据 + 100 行查询逻辑 | 数据下沉，逻辑留计算层 |
-| `algorithm.ts` | 413 | 排盘主流程 | 保持扁平 |
-| `mutagen.ts` | 367 | 六层四化 | 保持扁平 |
+| 文件                  | 行数 | 性质                            | 处置                   |
+| --------------------- | ---- | ------------------------------- | ---------------------- |
+| `types.ts`            | 324  | 纯类型契约                      | 保持扁平               |
+| `palace-relations.ts` | 76   | 零依赖纯函数，已单点化          | 保持扁平               |
+| `constants.ts`        | 410  | 14 张互不相关的查表             | 拆入 `data/`           |
+| `cities.ts`           | 569  | 纯数据，与排盘内核零耦合        | 迁往 `cli/data/`       |
+| `wenmo-brightness.ts` | 556  | 420 行生成数据 + 100 行查询逻辑 | 数据下沉，逻辑留计算层 |
+| `algorithm.ts`        | 413  | 排盘主流程                      | 保持扁平               |
+| `mutagen.ts`          | 367  | 六层四化                        | 保持扁平               |
 
 **新发现（此前未记录）**：`constants.ts` 中 **5 张表零外部消费者**，合计约 100 行纯留存数据——
 `NAYIN_ELEMENTS`、`JU_NAMES`、`TIANKUI_TABLE`、`LUCUN_TABLE`、`TIANMA_TABLE`。
@@ -77,7 +77,7 @@ scripts/cli/data/
 
 `currentSchool` 是模块级可变状态，`setBrightnessSchool` / `getBrightnessSchool` 是其唯一出入口。四张 SB 表与档位映射是纯数据，下沉 `data/wenmo-tables.ts`；单例与查询函数留在 `wenmo-brightness.ts`（转门面 + 逻辑）。
 
-⚠️ 陷阱：数据下沉后 `validateWenmoBrightness()` 的**模块加载即跑**语义必须保留——它是排盘启动期的数据完整性防线（坏了当场炸，而非静默错亮度）。拆分后仍须在门面加载链路上被触发，不得因 re-export 变成惰性求值而失效。
+ 陷阱：数据下沉后 `validateWenmoBrightness()` 的**模块加载即跑**语义必须保留——它是排盘启动期的数据完整性防线（坏了当场炸，而非静默错亮度）。拆分后仍须在门面加载链路上被触发，不得因 re-export 变成惰性求值而失效。
 
 ### D4 · 5 张零消费者表原样保留，不删
 

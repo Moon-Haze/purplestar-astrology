@@ -5,7 +5,7 @@
 `palace-query.ts`（只读查询）· `lookups.ts`（文案查表与过滤器）·
 `data.ts`（数据层）· `views/`（十一个小节）。
 
-收录的是这些文件里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约与
+收录的是这些文件里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约与
 D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ---
@@ -25,18 +25,18 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 >    旧口径会全部失配并静默落到「无法找到 xx」的兜底文案。
 > 2. detectGeJu 内 getPalace 加「去宫字」归一化 —— 内容区散布着旧口径名
 >    （如 '迁移'），归一化兜住它们，逻辑零改动。
->    ⚠️ 格局判定整体住在 `../patterns/`，而该归一化只服务于
+>     格局判定整体住在 `../patterns/`，而该归一化只服务于
 >    **按宫名找宫**这条旧路径；新判定走地支算术（`../palace-relations` 的偏移 +
 >    按 branch 取宫），不再按宫名找宫，故它连同那个 `getPalace` 一并消失。
 >    本目录只剩第 1 条仍在生效。
 > 3. 删除了未使用的 getYearStemIndex 导入（那是公历取模口径，仅流年可用；
 >    生年四化必须用 chart.lunarInfo.yearStem，见 sihua.ts 的口径说明）。
->    ⚠️ 该导入后来因「四点五、流年」需要年干而引回，现只在 `views/yearly.ts`；
+>     该导入后来因「四点五、流年」需要年干而引回，现只在 `views/yearly.ts`；
 >    用途仍是那条唯一合法用途（流年干），生年四化依旧走 chart.lunarInfo.yearStem。
 
 ### 1.2 知识来源分级与引文披露
 
-> ⚠️ 知识来源分级：
+> 知识来源分级：
 >
 > - [verified] 倪师《天纪》讲稿原话（天纪 02-13 集已核对）
 > - [traditional] 紫微斗数传统口诀（《紫微斗数全书》等古书，非倪师独创）
@@ -67,7 +67,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > lookups.ts 文案查表 + 性别投影 + 格局投影
 > views/ 十一个小节，每节一个 `renderXxx(ctx) => string[]`
 >
-> ⚠️ 各 view **只读 ctx、只返回自己的行**：不互相调用、不写回 ctx。唯一的跨节状态
+> 各 view **只读 ctx、只返回自己的行**：不互相调用、不写回 ctx。唯一的跨节状态
 > （`mutagenInSanFang`）已提升进 `context.ts`，理由见该文件头部。
 
 ### 1.4 `getTopicAnalysis` 的两条不要动
@@ -140,7 +140,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 拆成 `views/` 之后闭包没了，这些变量改由本文件的 `makeContext()` 统一产出，
 > 于是每个 `renderXxx` 都退化成「读 ctx → 返回若干行」的纯函数。
 >
-> ⚠️ **这里故意多算一样东西**：`mutagenInSanFang`（三方四正范围内的本命四化）。
+> **这里故意多算一样东西**：`mutagenInSanFang`（三方四正范围内的本命四化）。
 > 它原本在「三、本命四化会照」小节现算，又被「三点五、年干四化」读去做去重集合 ——
 > 是全篇**唯一一条真实的跨小节依赖**。若留在 `views/mutagen.ts` 里现算，
 > `views/year-stem.ts` 就无从判断哪些四化已经报过，会把三方四正内已展示的
@@ -180,7 +180,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 引文等形态，且同句常在多字段重复出现（每处各登记一条）。本表覆盖全部 52 条，
 > 行号注释即 data.ts 中的定位（以评估报告行号清单为基础扩充）。
 
-⚠️ 本表与引文守卫的关系：`ANNOTATIONS` 核对表口径见 [README.md](README.md) 的引文软纪律 ——
+ 本表与引文守卫的关系：`ANNOTATIONS` 核对表口径见 [README.md](README.md) 的引文软纪律 ——
 出现「倪师…说」形态必须在此登记档位，**占位或自撰内容绝不可挂倪师引语**（属伪造引文）。
 
 ---
@@ -193,7 +193,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 不产生输出行，被 `context.ts` 与 `views/` 各节共用。`descPalaceStars` 被 4 处共用
 > （三方四正联动 / 当前大限 / 流年 / 流月），故与 `getSanFangSiZheng` 同处一层。
 >
-> ⚠️ **宫名一律按 `Palace.name` 严格等值匹配**（带「宫」字、「仆役」→「交友宫」）。
+> **宫名一律按 `Palace.name` 严格等值匹配**（带「宫」字、「仆役」→「交友宫」）。
 > 传旧口径名（`迁移`、`仆役`）会直接找不到宫，并静默落到调用方的兜底文案 ——
 > 这是本模块从上游 toolkit 拷入时做的第 1 处口径适配，理由见 `index.ts` 的文件头。
 
@@ -262,7 +262,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 此前内核与 `tools/db/db.ts` 各写一份，只靠注释提醒不得漂移；合到一处后「同名同序」
 > 由类型系统保证 —— `tools/db/db.ts` 只转出该常量。
 >
-> ⚠️ **它有两个消费者，角色不同，Phase 4 起显式分开**（此前两者被混为一谈，
+> **它有两个消费者，角色不同，Phase 4 起显式分开**（此前两者被混为一谈，
 > 加一个主题会让数据集查询整体报 `column not found`）：
 >
 > 1. **运行时注册表**（本数组全部元素）—— 主题元数据派生表、CLI `--topic` 分发、
@@ -271,7 +271,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 >    而**别名视图主题无独立列**（见 {@link TOPIC_CONTENT_SOURCE}）。所有拼 SQL 遍历
 >    列的地方必须走 `STORAGE_TOPIC_KEYS`，不能走本数组。
 >
-> ⚠️ 对 {@link STORAGE_TOPIC_KEYS} 而言，**增删顺序等于改存储格式**：已入库的 parquet
+> 对 {@link STORAGE_TOPIC_KEYS} 而言，**增删顺序等于改存储格式**：已入库的 parquet
 > 会与新代码的列对不上，要改必须同时重建数据集（`npm run build:db`）。
 
 ### 7.3 主题定义：8 张平行表收为单一真相源
@@ -281,7 +281,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 改为由它派生。**加一个主题 = 只在 TOPIC_DEFS 加一个条目**（断语内容仍走
 > `corpus/data/manual/` 生成管线 + `LOADERS` 注册表）。
 >
-> ⚠️ 与执行计划 §4 的偏差：计划假设 `analysis/data.ts` 存在 `switch(topic)` 分支、可
+> 与执行计划 §4 的偏差：计划假设 `analysis/data.ts` 存在 `switch(topic)` 分支、可
 > 抽成 13 个 `TopicProvider` 文件；实际代码早已数据驱动（`getTopicAnalysis` 是统一管线
 >
 > - 查表），`corpus/data/manual/index.ts` 的 `LOADERS` 已是内容注册表。故 Phase 2 不造
@@ -303,7 +303,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 > **数据集 `topics` 表的物理列集合**（顺序即列序）—— 内容源去重后的主题序列。
 >
-> ⚠️ 所有拼 SQL、按列取值的地方必须用它，**不能**用 {@link TOPIC_KEYS}：
+> 所有拼 SQL、按列取值的地方必须用它，**不能**用 {@link TOPIC_KEYS}：
 > 后者含无独立列的别名视图主题（如 `study`），用它会让查询报 `column not found`。
 > 反之，运行时注册表语义（主题清单、CLI 分发）用 {@link TOPIC_KEYS}。
 
@@ -315,7 +315,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 >
 > - 论断文案」的定位收归于此，`./index` 只留推算。
 >
-> ⚠️ 四化键一律写成**字面量联合**而非引 `../types` 的 `Mutagen`：本模块开篇声明的
+> 四化键一律写成**字面量联合**而非引 `../types` 的 `Mutagen`：本模块开篇声明的
 > 「依赖：无」是条被人依赖的约束（可独立成型、可单测），为一张映射表破例不值当。
 
 ---
@@ -396,7 +396,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 两节的触发条件不同：流年段在 `view` 为 `liunian` 或 `liuyue` 时出，
 > 流月段只在 `view === "liuyue"` 时出；其余视角（mingpan / daxian）两节都不出。
 
-⚠️ `getYearStemIndex` 是**公历年取模**口径，本层只用于流年干（唯一合法用途）；
+ `getYearStemIndex` 是**公历年取模**口径，本层只用于流年干（唯一合法用途）；
 生年四化必须用 `chart.lunarInfo.yearStem` —— 两口径在 1-2 月出生者身上分叉，
 见 `mutagen.ts`（sihua.ts）的口径说明与 `test/cli.test.ts` 的「生年四化的年干口径」。
 
@@ -420,7 +420,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 >    映射仍可参考
 > 3. **警示**—— 四煞入疾厄、三方四正见化忌、女命妇科保养
 >
-> ⚠️ 口径史（两段）：初版第二层「星曜辅助」（`ZIWU_LIUZHU` 主星五行映射脏腑）为
+> 口径史（两段）：初版第二层「星曜辅助」（`ZIWU_LIUZHU` 主星五行映射脏腑）为
 > 拼凑物——2026-11-21 先退役；同日语料取证（05-illness 20 条带秒级回放）后
 > **彻底删除**：倪师明言星曜断病无用（「七杀在疾厄不是痔疮，这都没有用」「巨门
 > 太阳在疾厄代表什么——不准」），主星映射无重建依据。同轮发现旧主轴表按「地支
@@ -448,7 +448,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 它的下标上，表即档案）；模板句与降级句住 `data.ts` 的
 > `TOPIC_SUGGESTION_TEMPLATES` / `TOPIC_SUGGESTION_FALLBACK` / `TOPIC_SUGGESTION_DECADAL`。
 
-## 九、`soul-summary.ts`：命宫摘要（⚠️ 不得改签名）
+## 九、`soul-summary.ts`：命宫摘要（ 不得改签名）
 
 > 命宫摘要 —— 命宫主星的简要概括：星名、关键词、星性。
 >

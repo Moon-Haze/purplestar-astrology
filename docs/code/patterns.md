@@ -5,7 +5,7 @@
 （`soul-summary.ts` 是纯文案映射，不住判定目录 —— 已迁 `scripts/analysis/soul-summary.ts`，
 见 [analysis.md](analysis.md)。）
 
-收录的是这些文件里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约与
+收录的是这些文件里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约与
 D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ---
@@ -18,7 +18,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 每条含名称、分级、判词、涉及宫位与**分层的成立条件**。各 `detect*` 识别器返回一个
 > `Pattern` **数组**，合计覆盖约 82 个格局名。
 >
-> ⚠️ **每个识别器当前最多产出 1 条**（0 或 1）—— 除下面点名的两个外，全部写成
+> **每个识别器当前最多产出 1 条**（0 或 1）—— 除下面点名的两个外，全部写成
 > 「命中即 `return`」，由代码结构直接保证；`detectHuaJiRuMingQian` / `detectChangQuHuaJi`
 > 按宫位 / 星曜逐个筛，写成累积数组，但**实测同样零多产**：生年四化由年干决定，一年只有
 > 一颗化忌星，而命宫与迁移宫互为对宫、文昌与文曲是两颗各只可能带一颗忌的星。
@@ -86,7 +86,7 @@ palaces, conditions, ...PATTERN_VERDICTS[name] }]` —— 判词**一律**从表
 
 > `test/invariants.test.ts` 的层 3 为全部约 82 个格局名建了**独立预言机**（按定义复算，
 > 不看实现），另有「化禄入财 / 化权入官」两条按偏移算术核对的断言；`cli/selftest/index.ts`
-> 只断言返回结构与条目必备字段。⚠️ 该预言机复刻的是**实现当前的口径**，不是照命理理想
+> 只断言返回结构与条目必备字段。 该预言机复刻的是**实现当前的口径**，不是照命理理想
 > 口径重写，且 `level` 分级、`description` / `conditions` 文案均不在其覆盖范围内 ——
 > 详见 `test/README.md`。
 
@@ -102,9 +102,9 @@ palaces, conditions, ...PATTERN_VERDICTS[name] }]` —— 判词**一律**从表
 > 本文件里的 `{@link}` 一律只指向**本文档内**的符号 —— 跨文件 TSDoc 解析不到，
 > 指向其他模块的符号时直呼其名，不加链接。
 
-`conditions` 的分层（⚠️ 最易误读的一条）：
+`conditions` 的分层（ 最易误读的一条）：
 
-> ⚠️ 这三个数组是**回填已判定项**的结果记录，**不是判定依据**：识别器先用代码判完条件，
+> 这三个数组是**回填已判定项**的结果记录，**不是判定依据**：识别器先用代码判完条件，
 > 再把已命中的项写进来给文案层展示。故「某条件不在 `required` 里」不等于「该条件不成立」，
 > 只是那个识别器没有把它列进去。
 
@@ -140,7 +140,7 @@ palaces, conditions, ...PATTERN_VERDICTS[name] }]` —— 判词**一律**从表
 - **`converged.ts`** —— 收敛自 db-analysis 的识别器：判定收敛到格局层后归入本组。
 - **`malefic.ts`** —— 恶格：煞忌交侵、主刑伤波折的一组，成格条件与上格同严。
 
-## 六、`soul-summary.ts`：命宫摘要（⚠️ 不得改签名）—— 已迁出本目录
+## 六、`soul-summary.ts`：命宫摘要（ 不得改签名）—— 已迁出本目录
 
 > 命宫摘要（命宫主星的简要概括：星名、关键词、星性）现住
 > `scripts/analysis/soul-summary.ts`：它是**不判条件、只做映射**的纯文案层，
@@ -148,7 +148,7 @@ palaces, conditions, ...PATTERN_VERDICTS[name] }]` —— 判词**一律**从表
 > `cli/commands/astrology.ts` 的 `mingGongSummary`（文本与 `--json`）按原样取用。
 > 详情见 [analysis.md](analysis.md) 的「`soul-summary.ts`」节。
 
-## 五、`converged.ts`：⚠️ 口径照搬，不趁迁移「顺手修正」
+## 五、`converged.ts`： 口径照搬，不趁迁移「顺手修正」
 
 > 以下 11 个识别器（产出 13 个格局名）的判定住在本文件；
 > `db-analysis.ts` 的 `detectGeJu` 只按名字取用这里的产出、保留自己的倪师口吻长判词。
@@ -160,9 +160,9 @@ palaces, conditions, ...PATTERN_VERDICTS[name] }]` —— 判词**一律**从表
 > 查得到直接出处的写书名与篇名，查不到的写「传统口诀（本仓古籍库无直接出处）」——
 > **不编造篇名**，等将来补录古籍再换。
 
-## 七、`superior.ts`：火贪 / 铃贪格的判定域口径（⚠️ 已收窄）
+## 七、`superior.ts`：火贪 / 铃贪格的判定域口径（ 已收窄）
 
-> ⚠️ 口径由「同宫或三方四正会照 + 贪狼须会照命宫三方」收窄，取 topic 侧
+> 口径由「同宫或三方四正会照 + 贪狼须会照命宫三方」收窄，取 topic 侧
 > （analysis.ts 的 detectGeJu）口径 —— 它只要求 `贪狼宫内有火铃`。
 > 旧口径的两个毛病：① 三方四正**不可传递**，`sameOrTrine` 比的是**贪狼的**三方，
 > 而 `isInSanFang` 只约束贪狼本身，于是命中盘里有一部分煞星其实照不到命宫

@@ -15,7 +15,7 @@ stdout（人看），本 reporter 把事件流过滤成「一行一条 JSON」�
 
 ### 1.2 只依赖单事件自带的可靠字段
 
-⚠️ 只依赖**单事件自带**的可靠字段（`file` / `name` / `details.duration_ms` / `message`）。
+ 只依赖**单事件自带**的可靠字段（`file` / `name` / `details.duration_ms` / `message`）。
 实测（node 26）多文件并行下 `classname` / `nesting` / `parentId` 会部分丢失或错乱，
 任何依赖「测试树形状」的聚合在这里都不可靠 —— 分层用 `file`（四个测试文件天然对应层 1-4），
 项数与耗时用每个文件的 `test:summary`（官方口径）。

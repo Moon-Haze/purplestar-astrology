@@ -62,7 +62,7 @@
 > 目标：**冻结内核对外纯函数契约**。后续所有插件化都依赖此契约稳定，故**内核未稳不开 Phase 1。**
 > 0A/0B 复用既有详细计划（不再重复拆任务），本计划只负责编排 + 新增 0C 契约冻结。
 
-> ⚠️ **执行复核（2026-10-12 开干时发现，重要）**：原假设「0A/0B 待落地」已不成立——当前代码里
+> **执行复核（2026-10-12 开干时发现，重要）**：原假设「0A/0B 待落地」已不成立——当前代码里
 > `dispatch.ts`/`command-meta.ts`/`args-table.ts`/`selftest-kit.ts` 均存在，`scripts/data/` 已建、
 > `filterGenderContent`/`Basis`/`OPTION_OWNERSHIP` 均已落地，git log 也显示候选 8（宫位收敛）与
 > `ziwei/` 目录拆除已完成。**Phase 0 的 0A/0B 绝大部分已实现，真正剩余工作量远小于原计划。**
@@ -191,7 +191,7 @@
 > 目标：把 13 主题的扩展摩擦从「同步改 8 张平行 `TOPIC_*` 表」收敛为「只改一处」。
 > 依赖：Phase 1 完成。
 
-### ⚠️ 执行偏差（重要）：计划的"抽 switch"前提不成立
+### 执行偏差（重要）：计划的"抽 switch"前提不成立
 
 - 勘察结论（2026-10-12）：全仓 `scripts/analysis`、`scripts/corpus` **没有任何 `switch(topic)`**。
   主题系统早已**数据驱动**——`getTopicAnalysis`（analysis/index.ts）是统一管线，按 `TopicKey`
@@ -275,7 +275,7 @@
 ## 6. Phase 4 · 端到端验证（首个纯插件新增）
 
 > 目标：加一个**真实新内容**作为纯插件，**全程零改内核与 CLI 外壳**。依赖：A3（默认第 14 主题）。
-> ⚠️ 入口检查点：确认 A3（新古籍 / 新主题 / 新流派空壳）。
+> 入口检查点：确认 A3（新古籍 / 新主题 / 新流派空壳）。
 
 ### 里程碑 4A：加一个纯插件（行为新增，TDD）
 
@@ -318,16 +318,16 @@
 > Phase 0 的 0C 新增 `test/kernel-contract.test.ts`（5 条断言，钉死内核冻结面）→ 全仓升至 **554**。
 > 故跨阶段护栏的"内核层计数"基线实为 **554**（549 原基线 + 5 契约守卫）；Phase 1–4 插件工作不得改动此数。
 
-| 里程碑 | typecheck | selftest | npm test | 逐字节 diff |
-|---|---|---|---|---|
-| 开工基线 | 0 | 全通过 | 549/549 | — |
-| Phase 0 退出（含 0C 契约守卫） | 0 | 全通过 | 554/554 | astrology/knowledge 一致 |
-| Phase 1 退出 | 0 | 全通过 | 564/564 | knowledge 4 源 8 场景一致 |
-| Phase 2 退出 | 0 | 全通过 | 567/567 | astrology --topic 13 主题 + yearly 变体（26 场景）逐字节一致 |
-| Phase 3 退出 | 0 | 全通过 | 569/569 | 排盘一致（引文守卫按流派分派后重扫全仓） |
-| Phase 4 退出 | 0 | 全通过 | 571/571 | 既有 13 主题 + chart --json + --report 共 9 场景逐字节零差异 |
+| 里程碑                         | typecheck | selftest | npm test | 逐字节 diff                                                  |
+| ------------------------------ | --------- | -------- | -------- | ------------------------------------------------------------ |
+| 开工基线                       | 0         | 全通过   | 549/549  | —                                                            |
+| Phase 0 退出（含 0C 契约守卫） | 0         | 全通过   | 554/554  | astrology/knowledge 一致                                     |
+| Phase 1 退出                   | 0         | 全通过   | 564/564  | knowledge 4 源 8 场景一致                                    |
+| Phase 2 退出                   | 0         | 全通过   | 567/567  | astrology --topic 13 主题 + yearly 变体（26 场景）逐字节一致 |
+| Phase 3 退出                   | 0         | 全通过   | 569/569  | 排盘一致（引文守卫按流派分派后重扫全仓）                     |
+| Phase 4 退出                   | 0         | 全通过   | 571/571  | 既有 13 主题 + chart --json + --report 共 9 场景逐字节零差异 |
 
-> ⚠️ 「内核层计数」的精确口径：跨阶段护栏盯的是 **层 3（排盘结构不变量 + 内核契约）**，
+> 「内核层计数」的精确口径：跨阶段护栏盯的是 **层 3（排盘结构不变量 + 内核契约）**，
 > 实测 = 112（invariants）+ 5（kernel-contract）= **117 项**，Phase 0/1 全程未动。
 > 计划 §9 旧写的「554」是当时把「549 总量」误当内核层计数；以层 3 = 117 为准。
 > 总项数的增长一律来自「插件自身项」（候选 3 的 6 项 CLI 层 + Phase 1 的 4 项注册表层），
@@ -368,7 +368,7 @@
 
 ### Phase 3 已完成（SchoolAdapter + 按流派引文守卫 · 2026-10-12）
 
-> ⚠️ **执行偏差（重要）：计划 3A-2 的「整体迁入」被否决，改为「引用而非迁移」。**
+> **执行偏差（重要）：计划 3A-2 的「整体迁入」被否决，改为「引用而非迁移」。**
 > 计划要求把 `wenmo-brightness.ts` 亮度表、`mutagen.ts` 四化层、`annotations.ts` 核对表
 > **整体迁入** `schools/wenmo-nishi.ts`。那会直接撞上 Phase 0 立的 **0C 冻结内核契约**
 > （ADR-003）—— 亮度与四化查询函数是冻结面，插件不得修改；而当前只有倪师一个流派、
@@ -388,7 +388,7 @@
   参数化（默认值保持向后兼容）+ `scanCitationsForRoots`；`test/citations.test.ts` 改为遍历
   `SCHOOLS[id].citationRoots` 并新增「空壳流派不触发倪师断言 + 反向确认倪师表仍能抓到该句」。
 - 验证：typecheck 0 · selftest 全通过 · `npm test` **569/569**（内核层 117 未动，+2 仅插件自身）。
-- ⚠️ `registry.ts` 内 import **必须带 `.ts` 后缀**（原生 ESM 解析钩子只在 CLI 运行时解析 `@/`；
+- `registry.ts` 内 import **必须带 `.ts` 后缀**（原生 ESM 解析钩子只在 CLI 运行时解析 `@/`；
   测试经 `test/lib/loader.ts` 直连模块，`.ts` 省略即 `ERR_MODULE_NOT_FOUND`）。
 
 ### Phase 4 已完成（端到端验证：第 14 主题 `study` · 2026-10-12）
@@ -401,7 +401,7 @@
 - CLI 两处写死「13 个主题」的字面量改为 `Object.keys(TOPIC_LABEL).length` 派生
   （对齐跨阶段护栏第 5 条「计数不写死」）。
 
-> ⚠️ **本阶段撞出并修掉一个真实架构缺陷：`TOPIC_KEYS` 一名两用。**
+> **本阶段撞出并修掉一个真实架构缺陷：`TOPIC_KEYS` 一名两用。**
 >
 > 它此前**同时**充当「运行时主题注册表」与「数据集 `topics` 表的物理列清单」。
 > Phase 4 加第 14 个主题后，数据集检索宏（`searchTopicMacroSqlDataset`）立刻报
@@ -429,7 +429,7 @@
   冻结内核面（`types.ts` / `algorithm.ts` / `mutagen.ts` / `wenmo-brightness.ts` /
   `palace-relations.ts` / `corpus/data/annotations.ts`）`git status` **0 改动** ·
   `cli/knowledge/index.ts` 0 改动。
-- ⚠️ **`export-manual.ts code` 不要随手跑**：它产出的字面量未过 prettier，与库里已格式化的
+- **`export-manual.ts code` 不要随手跑**：它产出的字面量未过 prettier，与库里已格式化的
   同名文件会差出 6 万行纯排版 diff（内容一致）。入库前先 `npm run format`；只改生成器时
   手工补对应的一行 loader + 薄壳文件即可。
 

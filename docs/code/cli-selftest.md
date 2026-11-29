@@ -4,7 +4,7 @@
 七个断言组（`calc` / `birth` / `chart` / `render` / `args` / `commands` / `guard`）·
 `sample.ts`（固定样例盘）。
 
-收录的是这些文件里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约与
+收录的是这些文件里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约与
 D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ---
@@ -21,13 +21,13 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 2. 它的依赖是单向的 —— 它调用解析层与渲染层，但没有任何东西调用它（除了命令表）。
 >    抽一个叶子出去，是所有重构里最安全的一种。
 >
-> ⚠️ 它留在 `scripts/` 而非 `test/`，是有意的：skill 分发时只带走
+> 它留在 `scripts/` 而非 `test/`，是有意的：skill 分发时只带走
 > `SKILL.md + scripts/ + package.json`，`test/` 不带走。自检必须在交付包内，
 > 否则装到别人机器上就没法自证。
 >
-> ⚠️ 本文件由引导层在 `registerHooks` **之后**动态加载，故可放心静态 import 内核。
+> 本文件由引导层在 `registerHooks` **之后**动态加载，故可放心静态 import 内核。
 >
-> ⚠️ 本文件即 `@/cli/selftest` 的落点（原 `cli/selftest.ts`，2026-10-13 并入 `cli/selftest/`
+> 本文件即 `@/cli/selftest` 的落点（原 `cli/selftest.ts`，2026-10-13 并入 `cli/selftest/`
 > 成为该目录的 index；同批把 `cli/selftest-kit.ts` 收为 `kit.ts`）。这一步顺带消掉了一处
 > 隐患：此前 `selftest.ts` 与 `selftest/` 目录**同名并存**，而 `boot-hooks` 的解析候选序是
 > 「同名 `.ts` 优先于同名目录」—— 两种形态同时存在时，`./selftest` 的落点依赖这个顺序，
@@ -46,7 +46,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 >
 > 内核根从 `ctx` 取而非自己推导：那是引导层 `pickRoot()` 的职责，自检只负责把它交代出来。
 >
-> ⚠️ 有失败项时**不抛错，而是先 `console.error` 全量报告再 `process.exit(1)`** ——
+> 有失败项时**不抛错，而是先 `console.error` 全量报告再 `process.exit(1)`** ——
 > `test/cli.test.ts` 依赖这个退出码判定自检是否全绿。
 
 ### 1.3 三条运行期纪律（行内）
@@ -67,7 +67,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
     > 输出形态断言用进程内直调（call）—— 每次子进程约 3.2 秒（iztro 冷启动），直调约
     > 25ms，判据同构（code / out / err 三元组，错误路径同一「错误：」前缀文案）。
 - **⏭ 跳过标记**：
-    > ⚠️ 跳过项**前置 ⏭**：它记 pass 但那条断言**根本没跑**，与「跑过且通过」是
+    > 跳过项**前置 ⏭**：它记 pass 但那条断言**根本没跑**，与「跑过且通过」是
     > 两件事。不标出来就是恒真守卫伪装成通过 —— 最坏的那种假绿。
 - **三段汇总**：
     > corpus 与 synastry 的自检断言各自住在 `scripts/corpus/selftest-asserts.ts` 与
@@ -108,14 +108,14 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > （打断「commands → selftest → 组 → commands」静态环），组文件因此一律不静态 import
 > `cli/commands.ts` —— 需要命令表的一律走 deps。
 
-### 2.4 `createHarness`：⚠️ 唯一跳过入口
+### 2.4 `createHarness`： 唯一跳过入口
 
 > harness：各断言组独立收集自己的结果（工厂函数，不共享状态）。
 >
 > `ok` 跑一条断言并登记结果 —— 断言体抛错即记为该条失败，一条失败不影响其余断言继续跑；
 > 断言体返回值若非空则作为该项的补充说明。
 >
-> ⚠️ `opts.skip` 是**唯一的跳过入口**：跳过记 pass 但 `skipped: true`，报告渲染时前置 `⏭`。
+> `opts.skip` 是**唯一的跳过入口**：跳过记 pass 但 `skipped: true`，报告渲染时前置 `⏭`。
 > **必须看得见「这条没跑」** —— 否则恒真守卫会伪装成通过：断言读不到文件时若静默 return，
 > 读者的默认理解是「检查过了，没问题」。
 
@@ -135,7 +135,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 探针必须指向现存文件：锚点失效会让守卫在仓库态恒真降级，
 > `test/repo.test.ts` 的反恒真断言盯「仓库态 selftest 报告不出现 ⏭」。
 >
-> ⚠️ **不要给不需要的断言加跳过**：读的文件若都在 `scripts/` 或 `references/` 内，
+> **不要给不需要的断言加跳过**：读的文件若都在 `scripts/` 或 `references/` 内，
 > 它会被打包带上，跳过只会白白丢掉覆盖。全仓仅此一处仓库级断言组适用。
 
 ## 三、七个断言组（模块头原文）
@@ -172,14 +172,14 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 虚构样本，无真实人物（换样本组时改这一处；各断言的期望值均按本样本盘校准）。
 > 各断言组共用，由 `cli/selftest.ts` 与 `selftest/` 下组文件 import。
 
-## 五、`render.ts`：「引导层豁免有界」断言（⚠️ 哑雷警告）
+## 五、`render.ts`：「引导层豁免有界」断言（ 哑雷警告）
 
 > scripts/boot-hooks.ts 是引导层**唯一**被允许静态 import 的非 node: 模块。
 > 「引导层不得出现普通静态 import」那条规则的实质是「禁止在钩子注册前触发 .ts 解析」，
 > 而 boot-hooks.ts 只依赖 node: 内置、调用点又写全了 .ts 扩展名，故由 Node 原生
 > 类型擦除加载，不触碰钩子 —— 这份豁免正是靠这一点成立。
 >
-> ⚠️ 越界有两种形态，只有一种会自己喊出来（两种都实测过）：
+> 越界有两种形态，只有一种会自己喊出来（两种都实测过）：
 > · 省略扩展名（`import … from "./constants"`）→ 钩子尚未注册，CLI 当场崩
 > ERR_MODULE_NOT_FOUND。吵，但不危险 —— 不需要本断言。
 > · 写全扩展名（`import … from "./constants.ts"`）→ **照常跑通**，

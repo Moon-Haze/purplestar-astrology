@@ -23,7 +23,7 @@ typecheck 0 · lint 0（0 error，9 存量 warning）· selftest 151/151 · npm 
 **未按用户指示处理**：`package-lock.json`（用户答「不管」，README:50 / CLAUDE.md:180
 的旧表述原样保留，该落差仍在）。
 
-### ⚠️ 报告第二节的分发方案建议已作废
+### 报告第二节的分发方案建议已作废
 
 原 §2 建议「方案 B：加 pack 脚本拍平到两级目录」，**已撤回**。该建议错在把
 **平台上架的两级目录约束**套到了**本地拷贝分发**上——两者无关。
@@ -84,7 +84,7 @@ allowed-tools:
 ---
 ```text
 
-⚠️ 三条格式硬约束：
+ 三条格式硬约束：
 
 1. `description*` 值含中文冒号，**必须整体加双引号**（平台用 Go-YAML 解析，未加引号会报 `mapping values are not allowed in this context`）
 2. `version` 严格三段数字，不加 `v` 前缀
@@ -155,7 +155,7 @@ allowed-tools:
 | `docs/`（30 个文件）         | 4.3 MB    | 零 —— 内部设计/评审文档             |
 | `scripts/` + `references/`   | ~6 MB     | **全部价值在这里**                  |
 
-⚠️ 附带一个现实风险：README 明写「**把整个仓库拷到技能目录**」。工作区里 `db/ziwei.duckdb` **641 MB**、`.mimosa/` 30 MB、`.codegraph/` 6 MB —— 它们在 `.gitignore` 里所以 `git clone` 不会带，但 **`cp -r` 会**。照 README 抄走一次就是 700 MB。
+ 附带一个现实风险：README 明写「**把整个仓库拷到技能目录**」。工作区里 `db/ziwei.duckdb` **641 MB**、`.mimosa/` 30 MB、`.codegraph/` 6 MB —— 它们在 `.gitignore` 里所以 `git clone` 不会带，但 **`cp -r` 会**。照 README 抄走一次就是 700 MB。
 
 **修法（一行）**：README 与 CLAUDE.md 的拷贝说明改为「拷贝 `SKILL.md` `references/` `scripts/` `package.json` `LICENSE`」，并把测试基准移出分发范围。
 
@@ -219,7 +219,7 @@ allowed-tools:
 3. wealth 主题不给具体标的、不给收益预测
 4. 「星级定档」须同句标注「这是模型依传统标准的裁量结论」
 
-⚠️ 这不只是上架要求。它现在是**交付给用户的文本里没有任何边界声明**——这属于内容合规问题，与是否上架无关。
+ 这不只是上架要求。它现在是**交付给用户的文本里没有任何边界声明**——这属于内容合规问题，与是否上架无关。
 
 ### 另需你核实的一项
 

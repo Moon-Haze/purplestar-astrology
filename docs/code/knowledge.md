@@ -4,7 +4,7 @@
 `registry.ts`（声明式注册表）· `sources/books.ts` / `sources/stars.ts` /
 `sources/tianji.ts`（三域「实现即插件」）。
 
-收录的是这些文件里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约与
+收录的是这些文件里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约与
 D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ---
@@ -42,7 +42,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > `await import`，注册表静态 import 的源模块本身是轻的，不会把重数据拉进 CLI 启动。
 > 三域是「实现即插件」形态：渲染逻辑直接住在 `sources/<id>.ts`，无转发壳。
 
-⚠️ `KNOWLEDGE_SOURCES` 的**键序即概览列出与报错提示的顺序**；`KNOWLEDGE_SOURCE_IDS`
+ `KNOWLEDGE_SOURCES` 的**键序即概览列出与报错提示的顺序**；`KNOWLEDGE_SOURCE_IDS`
 是键集合的单一真相源，CLI 报错提示与自检断言复用它，**不手抄字符串**。
 
 ---
@@ -84,5 +84,5 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 2. 在 `registry.ts` 的 `KNOWLEDGE_SOURCES` 加一行（键 = `--source` 取值）；
 3. 完事 —— `cli/knowledge/index.ts` 的分发入口、概览文案与报错提示都从注册表派生。
 
-⚠️ 引文核对表按流派收在 `SchoolAdapter.citationRoots`（见 `school/types.ts` 与
+ 引文核对表按流派收在 `SchoolAdapter.citationRoots`（见 `school/types.ts` 与
 `citations.test.ts`），`KnowledgeSource` 不带流派与核对表字段——不要再给它加同类死成员。

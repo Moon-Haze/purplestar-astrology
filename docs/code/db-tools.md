@@ -6,7 +6,7 @@
 
 ---
 
-## 一、`db.ts`：库内 topics 视图（⚠️ unnest 与 LEFT JOIN 缺一不可）
+## 一、`db.ts`：库内 topics 视图（ unnest 与 LEFT JOIN 缺一不可）
 
 > 两处写法都是必需的（均为实测结论）：
 >
@@ -35,7 +35,7 @@
 > 绝对路径与子目录不受影响，相对位置的跳转一律用绝对路径表达。校验必须写在
 > 各自函数体内（内联 if-throw），抽公共函数则调用方视图中断不了污点流。
 
-## 三、`db.ts`：读侧形态判定（⚠️ 顺序不能反）
+## 三、`db.ts`：读侧形态判定（ 顺序不能反）
 
 > 顺序不能反。dataset 形态下视图与宏都是**每次查询时**按当次 --out 现建的，路径永远指向
 > 本次目录；而库在 dataset 形态下只是构建载体——库内 topics 视图把构建时的绝对路径烧死
@@ -45,13 +45,13 @@
 >
 > inline 形态不产 dataset/，仍然走库——本顺序对它没有影响。
 
-## 四、`sample-id.ts`：SQL 侧样本 id 公式（⚠️ 三个实测陷阱）
+## 四、`sample-id.ts`：SQL 侧样本 id 公式（ 三个实测陷阱）
 
-> ⚠️ 源字段名是 `hour`（ziwei-interp 分片的导出口径），**语义是时辰索引 0–11**、
+> 源字段名是 `hour`（ziwei-interp 分片的导出口径），**语义是时辰索引 0–11**、
 > 不是钟点 —— 曾误改成本仓内部命名 timeIndex，导致 read_json 永远取 NULL、
 > palaces.sample_id 全数违约。
 >
-> ⚠️ day 容器必须与日历口径配套：solar（真实公历）若用 30 容器，31 日会与次月 1 号
+> day 容器必须与日历口径配套：solar（真实公历）若用 30 容器，31 日会与次月 1 号
 > 撞 id（(m-1)*30+30 = m*30+0）。
 >
 > 必须把 year 显式转 BIGINT：read_json 的 columns 把 year/month/day/hour 声明为 SMALLINT，

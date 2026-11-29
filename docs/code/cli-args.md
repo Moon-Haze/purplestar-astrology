@@ -3,7 +3,7 @@
 本篇覆盖 `scripts/cli/args/`：`index.ts`（门面）· `table.ts`（声明表）· `parse.ts`（解析引擎）·
 `scope.ts`（作用域）· `config-input.ts`（`--config` / `--template`）。
 
-收录的是这四个模块里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约与
+收录的是这四个模块里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约与
 D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ---
@@ -18,7 +18,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > `commands/` 与 `host/` 都从 `@/cli/args` 取它。本门面聚合本目录四个模块，
 > 使这些引用一字不改 —— 目录分组是**物理组织**的变更，不该连带改语义引用。
 >
-> ⚠️ 本门面**只 re-export 被外部实际消费的那些符号**（下表即全部），
+> 本门面**只 re-export 被外部实际消费的那些符号**（下表即全部），
 > 不做「整目录转手」：门面多导出一个符号，就多一处可能与源模块脱钩的名单。
 > 各模块之间仍按需直接 import 具体文件（`./parse` / `./table`），不必绕本门面。
 >
@@ -46,12 +46,12 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > help 据它渲染参数段、`SKILL.md` 则由 `selftest` 断言兜底。拼错参数名（`--ctiy 喀什`）
 > 曾静默落回默认经度排出错盘 —— 那正是这张表要消灭的失败模式。
 
-### 2.3 ⚠️ 键名换算与加载时机
+### 2.3  键名换算与加载时机
 
-> ⚠️ **键名是 camelCase**（`late-zi` → `lateZi`）。换算只有 `camelKey` 一处，
+> **键名是 camelCase**（`late-zi` → `lateZi`）。换算只有 `camelKey` 一处，
 > 声明表里的 `name` 仍写 kebab（它同时是用户敲的名字、help 的显示名）。
 >
-> ⚠️ 本文件由引导层（purple-star.ts）在 `registerHooks` **之后**经 `args.ts` 间接加载。
+> 本文件由引导层（purple-star.ts）在 `registerHooks` **之后**经 `args.ts` 间接加载。
 > 不要在 purple-star.ts 顶部用静态 `import` 引它 —— 钩子未注册时解析会失败。
 
 ### 2.4 `OptionSpec`：界面刻意只留四格
@@ -149,7 +149,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > （`tokens: true` 拿 token 流），输入格式适配全部在本文件的薄适配层：
 >
 > - **底座只管切分**：`--key=value`（inlineValue）/ 裸 `--key` / `--` 分隔 / positional
->   的 token 识别。⚠️ 实测（Node v26）：`strict: false` 下 `--limit -3` 的 `-3` 是**独立的
+>   的 token 识别。 实测（Node v26）：`strict: false` 下 `--limit -3` 的 `-3` 是**独立的
 >   option token**（name "3"），不是 limit 的值 —— 贪婪取值因此必须由适配层自己做
 >   （见 `parseArgs` 的单趟扫描），这也是「薄适配层」存在的第一个理由。
 > - **声明表校验**：未知参数当场中文报错（不走 strict —— 其报错是 Node 写死的英文，
@@ -157,7 +157,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > - **OPTION_ALIASES 归一**（`--geju`→`--pattern`）与主名判重（重复参数报错，
 >   旧 cac「取末值」废止）。
 >
-> ⚠️ 本文件由引导层（purple-star.ts）在 `registerHooks` **之后**动态加载。
+> 本文件由引导层（purple-star.ts）在 `registerHooks` **之后**动态加载。
 > 不要在 purple-star.ts 顶部用静态 `import` 引它 —— 钩子未注册时解析会失败。
 
 ### 3.2 `OPTION_NAMES` 的差量派生
@@ -191,7 +191,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 >    整个忽略（`astrology --a-city 北京` 排的是默认经度的盘）。
 > 3. 前缀后面接的仍必须是声明过的名字：`--a-ctiy` 同样要抓。
 >
-> ⚠️ 刻意**不**校验「这个参数属于这个命令」：`--json` 给 `knowledge` 是无害的多余参数，
+> 刻意**不**校验「这个参数属于这个命令」：`--json` 给 `knowledge` 是无害的多余参数，
 > 而把归属做成硬约束会让每条命令的合法集合成为第二个需要维护的真相 —— 拼错才是要挡的。
 > （Task 8 的 help 归属表是**视图**，不做硬校验。）
 
@@ -204,7 +204,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 >
 > - **贪婪取值**：声明表 `kind: "value"` 的参数**无条件吃紧随 token**（不论其形状）——
 >   `--limit -3` 的 `-3` 在底座里是一个 name 为 "3" 的假 option token（实测 Node v26，
->   见文件头），扫描把它吃成 limit 的值。⚠️ 此行为**版本敏感**（早期 Node 的 strict 模式
+>   见文件头），扫描把它吃成 limit 的值。 此行为**版本敏感**（早期 Node 的 strict 模式
 >   会拒绝负值），selftest 钉死 —— Node 行为若回退立即变红。
 > - **重复报错**：同一参数（归一后主名，含主别名同现 `--geju --pattern`）给两次即报错
 >   —— 旧 cac「取末值」是静默择一，废止（spec §2.8 行为变更）。
@@ -214,10 +214,10 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > `command` 省略即退回「照单全收」的宽松解析 —— 供不关心参数面、只想拿个参数表的
 > 调用方使用。
 
-扫描循环内的两条行内 ⚠️（留在源码）：
+扫描循环内的两条行内 （留在源码）：
 
 > // 紧随 token 是真 option（`--xxx`）/ terminator / 结尾 → 可选值形态存 true。
-> // ⚠️ `-3` 这类假 option（底座把负数切成 name "3" 的 option token）**不算**——
+> //  `-3` 这类假 option（底座把负数切成 name "3" 的 option token）**不算**——
 > // 贪婪取值恰恰要吃它（`--limit -3` 的 -3 是值）。
 
 ### 3.7 `classifyPositionals`：为什么住在本文件
@@ -227,7 +227,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 裸省名 —— 城市与省的解析在 `birth-info.ts` 的 findLongitude / 省会计链）。
 > 农历生日只能走 `--lunar`（与公历同形，无法按形态区分）。
 >
-> ⚠️ 住本文件而非 `birth-info.ts`（计划原案）：归类在 `parseArgs` 内完成
+> 住本文件而非 `birth-info.ts`（计划原案）：归类在 `parseArgs` 内完成
 > （同类 token 重复必须在解析层报错），而 birth-info 静态 import 本文件的
 > `CliArgs` —— 挪过去会成环。
 
@@ -250,7 +250,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 一个名字静默失效（该参数直接不生效），以及每次加参数都要来这里抄一遍。差量形态下
 > `OPTION_NAMES` 由 `args.ts` 从全集派生，手抄清单退役。
 >
-> ⚠️ **粒度仍是 skill 级**：`stars --json` 这类「本 skill 有、但当前命令不读」的参数
+> **粒度仍是 skill 级**：`stars --json` 这类「本 skill 有、但当前命令不读」的参数
 > 仍会被收下不用（归属只过滤 help 视图，不做硬校验）。
 
 ### 4.3 `OptionScope.excluded`
@@ -261,17 +261,17 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 `OPTION_SCOPE.excluded` 上另有一条：
 
-> ⚠️ 这里的每一项都必须是声明表 `OPTION_GROUPS` 里真有的名字：selftest
+> 这里的每一项都必须是声明表 `OPTION_GROUPS` 里真有的名字：selftest
 > 会盯差集，但「想排除一个不存在的名字」仍是拼写错误，别等红灯才发现。
 
 ### 4.4 `prefixedCommands`：不能省的那一维
 
 > 哪些命令接受 `sidePrefixes` 前缀。空数组表示本 skill 没有这种命令。
 >
-> ⚠️ 这一维**不能省**：它是「前缀写在别的命令上」这条静默失败的判据。若只看
+> 这一维**不能省**：它是「前缀写在别的命令上」这条静默失败的判据。若只看
 > `sidePrefixes` 非空就放行，`selftest --a-chart` 会从「报错」变成「静默忽略」。
 
-### 4.5 ⚠️ 类型标注写 `: OptionScope`，不要写 `as const satisfies`
+### 4.5  类型标注写 `: OptionScope`，不要写 `as const satisfies`
 
 > 后者会把 `OPTION_SCOPE` 的类型钉成这里**字面量写出来的那个对象类型**，于是一旦某个
 > 可选字段没写，`args.ts` 里对可选字段的访问就成了「访问一个不存在的属性」而编译不过。

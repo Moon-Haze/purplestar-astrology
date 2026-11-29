@@ -18,10 +18,10 @@
 数据集由 `db/ziwei.duckdb` 经 `tools/db/build-duckdb.ts --mode=dataset` 导出。
 Parquet 的红利几乎全在星曜那 6 个嵌套列上：DuckDB 的 `LIST<VARCHAR>` 逐元素存放星曜名，
 而 Parquet 对该嵌套列做字典编码，把重复星名压成整数索引，两张表因此只有约 17 MiB。
-⚠️ 而 `topics` 是纯文本、压不动（927 MiB 基本照搬），所以**整份数据集 944 MiB，
+ 而 `topics` 是纯文本、压不动（927 MiB 基本照搬），所以**整份数据集 944 MiB，
 对 836 MiB 的库是约 1.1 倍** —— 早先「50 倍」的说法是拿含 topics 的整库去比只有两张表
 的 Parquet，口径不同，别沿用。导出无损由 `verify-source.ts` 逐字节证明，不是「看着像」。
-⚠️ 两个 parquet 的字节 sha256 登记在 `db/dataset/MANIFEST.json`（导出时自报），日常回归
+ 两个 parquet 的字节 sha256 登记在 `db/dataset/MANIFEST.json`（导出时自报），日常回归
 按它对账——数据集被替换而未重登记即红（repo 层「数据集指纹对账」）。
 
 后两者都在 `.gitignore` 里。**核查它们请用 `find` / `stat` / `du`，不要用 `ls`** ——
@@ -54,14 +54,14 @@ node scripts/purple-star.ts selftest   # 古籍断言已并入主 selftest（三
 唯一实现——其余 skill 都不排盘（合盘消费源排好的命盘 JSON，古籍检索根本没有排盘内核）。
 所以「改排盘内核」的循环就是 **改源 → `npm test`**，没有别的副本要同步。
 
-⚠️ **skill 之间的派生关系已于 2026-09-27 断开。** 此前 `purplestar-classics` 与
+ **skill 之间的派生关系已于 2026-09-27 断开。** 此前 `purplestar-classics` 与
 `purplestar-synastry` 是源的派生 skill：内核切片与源**逐字节相同**，由 `npm run sync:skills`
 复制、由层 6 的一批断言守卫。断开之后每个 skill 都是普通 skill——文件就是它自己的实现，
 读代码的人不必先问「这是源还是副本」。连带退休的是 `tools/skills.ts`、`tools/sync-skills.ts`
 与那条 npm script，以及层 6 里为此建的整批断言（逐字节副本、切片闭包与残留、两份 `args.ts`
 相同、旗标作用域四条双向一致）。
 
-⚠️ **各 skill 的「自有知识」本来就不受上面这条规则管**：`purplestar-synastry` 的
+ **各 skill 的「自有知识」本来就不受上面这条规则管**：`purplestar-synastry` 的
 `synastry-knowledge.ts` 与 `purplestar-classics` 的 `scripts/`（原文数据与检索）**只存在于各自 skill 里**，
 源里没有对应文件、也就没有基准可跑。层 2 里那几组 `knowledge` 古籍用例因此换加载口径
 （`test/lib/loader.ts` 的 `loadFromSkill`）去直取那个 skill 的模块——它们测的是那份知识
@@ -79,17 +79,17 @@ node scripts/purple-star.ts selftest   # 古籍断言已并入主 selftest（三
 
 | 文件                                                   | 层        | 依赖基准样本 | 测什么                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------------------------ | --------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [chart.test.ts](chart.test.ts)                         | 1（主力） | ✅           | 385 条样本逐字段全等比对                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [json-contract.test.ts](json-contract.test.ts)         | 1（主力） | ✅           | `--json` 产物契约的语料级回归（进程内直调装配单点）：顶层 13 键冻结集（多键少键即红并点名）；`.chart` 经 compareChart 与基准全等（把装配路径对拍从层 2 单例扩到语料规模）；`.nativeSiHua` 与基准 mutagen 标记**双向核对** + stem 对基准农历年干；大限层按盘派生（stem 对基准大限宫干，童限分支归 selftest）；流月/流日/流时 null 语义；同 chart 双跑逐字节一致。进程边界（内核直调 ≡ CLI `--json`）仍由层 2 单例断言钉住；流年/流月值面无 db 真值，归层 3 预言机                                                                                                                                                                                                                                                                                 |
-| [cli.test.ts](cli.test.ts)                             | 2         | ❌           | CLI 端到端：真太阳时、农历入参、晚子时、性别护栏、城市容错、`--focus` 宫名写法、`synastry` 合盘（含**参数隔离与输出自洽的独立预言机**）、流年/流月四化（含**五虎遁与年干口径的独立复算**）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [report.test.ts](report.test.ts)                       | 2         | ❌           | `--report` 全盘主题报告：13 板块齐全且**板块序**（产品口径，非 `TOPIC_KEYS` 存储序）、文档头六要素、每节定调/命盘依据/综合建议三要素、经典出处出自三部古籍、女盘空宫借对宫路径、独占分支互斥指路（`--json` / 功能参数 / `--view` / `--topic`）、零输入不落虚构演示、真子进程端到端逐字一致（防漂移）                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [chart-cache.test.ts](chart-cache.test.ts)             | 2         | ❌           | 排盘结果缓存（`scripts/cli/chart/chart-cache.ts`）：键 = 出生信息 sha256；失效靠**格式版本 + 农历年**双维（虚岁以春节为界，跨年必重排）；五条失效路径各测一次——版本 / 跨年 / JSON 损坏 / 结构不符 / **birthInfo 不匹配（哈希碰撞守卫）**，一律重排且**绝不返回坏盘**。命中与否用**哨兵 chart** 判定（手工塞一份 `mingZhu` 带哨兵串的合法命盘，拿到它才证明真读了文件 —— 「跑两次输出一致」在缓存没生效时同样成立，是零信号断言）；另覆盖原子写不留 `.tmp`、`--no-cache` 旗标与整链旁路 API 双开关、写盘失败静默降级、时钟注入、CLI 端到端两次输出逐字节一致                                                                                                                                                                                      |
-| [invariants.test.ts](invariants.test.ts)               | 3         | ❌           | 排盘结构不变量：12 宫必齐、十四主星各一、大限区间连续……；另用 iztro 的 `horoscope()` 作外部预言机核对虚岁与大限，用**宫位偏移算术**核对宫名与合盘取宫入口，用**宫名路径的独立预言机**覆盖全部格局名与生年四化落宫，用**口诀表 / lunar 年柱 / 万年历向量**三条独立路径核对流年流月四化                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [topic-suggestions.test.ts](topic-suggestions.test.ts) | 3         | ❌           | 综合建议按盘推算（`scripts/analysis/suggestions.ts` 纯函数）：同盘同参数逐字节一致（确定性）、异盘建议不同且提及各自主星（可指回盘面）、信号全未命中时降级收束句**显式标注**「无命中信号」、`--topic` 与 `--report` 两端建议行同源一致、全部主题渲染输出无未填充模板槽                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [school.test.ts](school.test.ts)                       | 4         | ✅           | 三合派体系约束：飞星派字段不得被回填                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [sample-source.test.ts](sample-source.test.ts)         | 5         | ❌           | 数据源纯函数：DuckDB 行 → BaselineSample 的映射（**合成行**逐条覆盖规则 + **真实行**逐字节复现 charts.jsonl）、12 行完整性守卫、流式遍历语义、三条失败路径的指引（缺依赖 / 缺库文件 / 库被其他进程锁住）（不碰任何数据文件）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [repo.test.ts](repo.test.ts)                           | 6         | ❌           | 仓库自洽：test/ 的测试文件 ↔ README 层表 ↔ lib/run.ts 的 LAYERS 三处登记双向一致；**skill 自包含**：每个 skill 的 `SKILL.md` / `package.json` / CLI 入口齐备、`package.json` 声明 `type: module`（漏了它该 skill 的 `.ts` 会按 CJS 解析、当场崩）、`ALL_SKILLS` 与手写的 `CHART_LIKE` 对得上；**排盘类 skill 的底座哨兵**：这类 skill 的 `SKILL.md` 必须含四条哨兵句，抓的是整节漏抄（见 `test/lib/skills.ts` 的 `CHART_LIKE`）；**骨架接线**：`SKILL.md` ↔ `references/` 双向一致；解析钩子 `.` 与 `@/` 两条分支的候选序一致（用桩 nextResolve，含「`.ts` 优先于同名目录」的反向一条）；**注释指针有效性**：`scripts/` `test/` `tools/` 源码注释里的 `.md` 引用必须指向仓库内实际存在的文件（只查存在性、不审内容；白名单逐项带理由且跳过可见） |
-| [citations.test.ts](citations.test.ts)                 | 7         | ❌           | 引文守卫：喂守卫**构造的临时目录树**，验扫描范围与排除规则本身（违例藏在两级子目录也抓得到、排除核对表按语义而非文件名、核对表未被排除时确实自我命中、空目录零违例、非 `.ts` 与 `node_modules` / 点目录不入范围）；再对**每个 skill 的 `scripts/`** 各跑一次真扫描——覆盖面非空、全仓合计至少跳过一份核对表、零违例，三重检查缺一不可。**文档侧**另有两组：构造树验 `.md` 的纳入与 `docs/manual`（生成导出）排除，再按仓库根扫全部手写 `.md`（`SKILL.md` / `docs/code/` 等点名非空 + 零违例）—— 与源码受同一条引文纪律约束（守卫本体在 [lib/citation-guard.ts](lib/citation-guard.ts)，核对表住在 `scripts/corpus/data/annotations.ts`）                                                                                                          |
+| [chart.test.ts](chart.test.ts)                         | 1（主力） | ✅            | 385 条样本逐字段全等比对                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| [json-contract.test.ts](json-contract.test.ts)         | 1（主力） | ✅            | `--json` 产物契约的语料级回归（进程内直调装配单点）：顶层 13 键冻结集（多键少键即红并点名）；`.chart` 经 compareChart 与基准全等（把装配路径对拍从层 2 单例扩到语料规模）；`.nativeSiHua` 与基准 mutagen 标记**双向核对** + stem 对基准农历年干；大限层按盘派生（stem 对基准大限宫干，童限分支归 selftest）；流月/流日/流时 null 语义；同 chart 双跑逐字节一致。进程边界（内核直调 ≡ CLI `--json`）仍由层 2 单例断言钉住；流年/流月值面无 db 真值，归层 3 预言机                                                                                                                                                                                                                                                                                 |
+| [cli.test.ts](cli.test.ts)                             | 2         | ❌            | CLI 端到端：真太阳时、农历入参、晚子时、性别护栏、城市容错、`--focus` 宫名写法、`synastry` 合盘（含**参数隔离与输出自洽的独立预言机**）、流年/流月四化（含**五虎遁与年干口径的独立复算**）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| [report.test.ts](report.test.ts)                       | 2         | ❌            | `--report` 全盘主题报告：13 板块齐全且**板块序**（产品口径，非 `TOPIC_KEYS` 存储序）、文档头六要素、每节定调/命盘依据/综合建议三要素、经典出处出自三部古籍、女盘空宫借对宫路径、独占分支互斥指路（`--json` / 功能参数 / `--view` / `--topic`）、零输入不落虚构演示、真子进程端到端逐字一致（防漂移）                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| [chart-cache.test.ts](chart-cache.test.ts)             | 2         | ❌            | 排盘结果缓存（`scripts/cli/chart/chart-cache.ts`）：键 = 出生信息 sha256；失效靠**格式版本 + 农历年**双维（虚岁以春节为界，跨年必重排）；五条失效路径各测一次——版本 / 跨年 / JSON 损坏 / 结构不符 / **birthInfo 不匹配（哈希碰撞守卫）**，一律重排且**绝不返回坏盘**。命中与否用**哨兵 chart** 判定（手工塞一份 `mingZhu` 带哨兵串的合法命盘，拿到它才证明真读了文件 —— 「跑两次输出一致」在缓存没生效时同样成立，是零信号断言）；另覆盖原子写不留 `.tmp`、`--no-cache` 旗标与整链旁路 API 双开关、写盘失败静默降级、时钟注入、CLI 端到端两次输出逐字节一致                                                                                                                                                                                      |
+| [invariants.test.ts](invariants.test.ts)               | 3         | ❌            | 排盘结构不变量：12 宫必齐、十四主星各一、大限区间连续……；另用 iztro 的 `horoscope()` 作外部预言机核对虚岁与大限，用**宫位偏移算术**核对宫名与合盘取宫入口，用**宫名路径的独立预言机**覆盖全部格局名与生年四化落宫，用**口诀表 / lunar 年柱 / 万年历向量**三条独立路径核对流年流月四化                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| [topic-suggestions.test.ts](topic-suggestions.test.ts) | 3         | ❌            | 综合建议按盘推算（`scripts/analysis/suggestions.ts` 纯函数）：同盘同参数逐字节一致（确定性）、异盘建议不同且提及各自主星（可指回盘面）、信号全未命中时降级收束句**显式标注**「无命中信号」、`--topic` 与 `--report` 两端建议行同源一致、全部主题渲染输出无未填充模板槽                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| [school.test.ts](school.test.ts)                       | 4         | ✅            | 三合派体系约束：飞星派字段不得被回填                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| [sample-source.test.ts](sample-source.test.ts)         | 5         | ❌            | 数据源纯函数：DuckDB 行 → BaselineSample 的映射（**合成行**逐条覆盖规则 + **真实行**逐字节复现 charts.jsonl）、12 行完整性守卫、流式遍历语义、三条失败路径的指引（缺依赖 / 缺库文件 / 库被其他进程锁住）（不碰任何数据文件）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| [repo.test.ts](repo.test.ts)                           | 6         | ❌            | 仓库自洽：test/ 的测试文件 ↔ README 层表 ↔ lib/run.ts 的 LAYERS 三处登记双向一致；**skill 自包含**：每个 skill 的 `SKILL.md` / `package.json` / CLI 入口齐备、`package.json` 声明 `type: module`（漏了它该 skill 的 `.ts` 会按 CJS 解析、当场崩）、`ALL_SKILLS` 与手写的 `CHART_LIKE` 对得上；**排盘类 skill 的底座哨兵**：这类 skill 的 `SKILL.md` 必须含四条哨兵句，抓的是整节漏抄（见 `test/lib/skills.ts` 的 `CHART_LIKE`）；**骨架接线**：`SKILL.md` ↔ `references/` 双向一致；解析钩子 `.` 与 `@/` 两条分支的候选序一致（用桩 nextResolve，含「`.ts` 优先于同名目录」的反向一条）；**注释指针有效性**：`scripts/` `test/` `tools/` 源码注释里的 `.md` 引用必须指向仓库内实际存在的文件（只查存在性、不审内容；白名单逐项带理由且跳过可见） |
+| [citations.test.ts](citations.test.ts)                 | 7         | ❌            | 引文守卫：喂守卫**构造的临时目录树**，验扫描范围与排除规则本身（违例藏在两级子目录也抓得到、排除核对表按语义而非文件名、核对表未被排除时确实自我命中、空目录零违例、非 `.ts` 与 `node_modules` / 点目录不入范围）；再对**每个 skill 的 `scripts/`** 各跑一次真扫描——覆盖面非空、全仓合计至少跳过一份核对表、零违例，三重检查缺一不可。**文档侧**另有两组：构造树验 `.md` 的纳入与 `docs/manual`（生成导出）排除，再按仓库根扫全部手写 `.md`（`SKILL.md` / `docs/code/` 等点名非空 + 零违例）—— 与源码受同一条引文纪律约束（守卫本体在 [lib/citation-guard.ts](lib/citation-guard.ts)，核对表住在 `scripts/corpus/data/annotations.ts`）                                                                                                          |
 
 层 2、3 刻意**不依赖基准样本**，因此不受 iztro 升级影响 —— 层 1 变红时，它们能帮你区分
 「是 iztro 行为变了」还是「内核真的排出了坏盘」。**更高编号的层**同样不读基准样本，
@@ -151,7 +151,7 @@ fixtures 的 chart 来自本仓内核（v4 管线直生成），锁的是**当�
 **按注入的当前时间独立重算期望值**（[lib/compare.ts](lib/compare.ts) 的 `expectedAge()`），
 而非抄样本的陈旧快照。
 
-> ⚠️ **「独立」二字是重点，这里曾是一起真实的长期事故。**
+> **「独立」二字是重点，这里曾是一起真实的长期事故。**
 >
 > 内核原先写的是 `currentAge = new Date().getFullYear() - year`（**周岁**），
 > 而 `daXianAge` / `daXians[].startAge` 是**虚岁**。两者域不同、公式却同形，
@@ -167,7 +167,7 @@ fixtures 的 chart 来自本仓内核（v4 管线直生成），锁的是**当�
 > 实测（2026-09-19 复测，当时 346 项）：把内核与比对器**一起**改回周岁，
 > **仍然只有那条预言机断言会红**，其余照旧全绿 —— 这正是它当初没被发现的原因。
 >
-> ⚠️ 这次复测有个**反直觉的结论，值得记住**：层 1 新增的 `palace.isCurrentDaXian` 检查
+> 这次复测有个**反直觉的结论，值得记住**：层 1 新增的 `palace.isCurrentDaXian` 检查
 > **也没能抓到**这个场景。因为它与 `currentAge` / `currentDaXianIndex` 两条一样，期望值都由
 > `expectedAge()` 算出 —— 而 `expectedAge()` 正是当年与内核一起写错的那条路径。它抓得到
 > 「只改了内核」的回归（已用注入 bug 验证会红），抓不到「内核与比对器同源同错」。
@@ -183,12 +183,12 @@ fixtures 的 chart 来自本仓内核（v4 管线直生成），锁的是**当�
 （[lib/compare.ts](lib/compare.ts) 的 `normalizePalaceName`，映射表**从内核 import**，
 不另抄一份）。翻译后没有跳过任何字段，性质是**词汇翻译**而非放宽断言。
 
-> ⚠️ **只翻 baseline 一侧，这一条是要紧的。** 若两侧都归一化，那么「内核忘记映射」
+> **只翻 baseline 一侧，这一条是要紧的。** 若两侧都归一化，那么「内核忘记映射」
 > （有人回退 `algorithm.ts` 的 `projectPalaceName`）会让 expected 与 actual **一起**退回
 > iztro 名，差异被吞、回归静默通过。单向归一化下同一个回归会报
 > `expected=夫妻宫, actual=夫妻`，又准又可读。
 >
-> ⚠️ **共用同一张表 = 第 5 节那个盲区的翻版**：把表改错（例如把「仆役」映射成「官禄宫」），
+> **共用同一张表 = 第 5 节那个盲区的翻版**：把表改错（例如把「仆役」映射成「官禄宫」），
 > 内核与比对器会**一起错**，层 1 的 300 条照旧全绿。实测确认过这一点。
 > 堵它的是层 3 两条**不读这张表**的预言机：
 >
@@ -228,7 +228,7 @@ fixtures 的 chart 来自本仓内核（v4 管线直生成），锁的是**当�
   **永远取不到三十**，故那 17 天不会被请求；而 `byLunar` / `getSignByLunarDate`
   这两个可能撞上的入口，本项目从不调用（只用 `astro.bySolar`）
 
-> ⚠️ **可操作的教训**：别拿 `lunar-lite` 当 `--lunar`（农历→公历）方向的预言机 ——
+> **可操作的教训**：别拿 `lunar-lite` 当 `--lunar`（农历→公历）方向的预言机 ——
 > 那 17 天的失败是**它的**缺陷，不是本项目的回归，照用会打出假红灯。
 > 这与第 5、6 节是同一主题的另一面：**选预言机要知道它的边界**，
 > 不是「随便找个第三方就叫独立验证」。
@@ -346,7 +346,7 @@ fixtures 的 chart 来自本仓内核（v4 管线直生成），锁的是**当�
   无法复现，故一律剔除。单条 62.5KB → 5.4KB，385 条共 2.1MB
 - **抽样是确定性的**（不用随机数），同样的输入必然产出同样的 fixtures，基准可复现、diff 可审阅
 
-> ⚠️ **数据来源的合规性**：toolkit 的 `package.json` 标记为 `private` 且无 LICENSE 文件。
+> **数据来源的合规性**：toolkit 的 `package.json` 标记为 `private` 且无 LICENSE 文件。
 > 入库的 fixtures 只含**排盘算法的确定性输出**（星曜位置、宫位、大限等事实性数据），
 > 已剔除全部 LLM 生成的解读文本。若对外分发本仓库，请自行确认这一用法无碍。
 
@@ -398,7 +398,7 @@ npm test                                   # 2. 跑基准回归
 npm run typecheck                          # 3. 类型检查（升级 iztro 可能改到类型面）
 ```
 
-⚠️ **禁止 `npm install iztro@latest`——实测会把 package.json 的精确 pin `"2.6.1"` 改写为 `"^2.6.1"`，锁版本失效。正确姿势：显式编辑 package.json 版本号 → `npm install` → `git diff package.json` 确认 pin 形态未被改写。**
+ **禁止 `npm install iztro@latest`——实测会把 package.json 的精确 pin `"2.6.1"` 改写为 `"^2.6.1"`，锁版本失效。正确姿势：显式编辑 package.json 版本号 → `npm install` → `git diff package.json` 确认 pin 形态未被改写。**
 
 - **全绿** → 行为未变，直接提交 `package.json` + `package-lock.json`
 - **变红** → 逐个看失败信息（带宫位、星名、基准值、实际值）。确认是预期的版本行为变化后：
@@ -502,5 +502,5 @@ test/
    `birth-info.ts` 的 `g()` 键 ⊆ 源 / 两份派生 `args.ts` 逐字节相同」的层 6 断言，
    随派生关系一并退休；现在由各 skill 自己的 `selftest` 盯「`SKILL.md` 写的旗标 ⊆ 声明表」
    与「拼错旗标要报错并给最近邻建议」。
-   ⚠️ 行为上有一处**变严**：作用域外的旗标从前是静默忽略，现在一律报错（`knowledge --city 北京`
+    行为上有一处**变严**：作用域外的旗标从前是静默忽略，现在一律报错（`knowledge --city 北京`
    会被拒）。这与本仓「宁可报错，也不静默产出错盘」一致。

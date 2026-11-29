@@ -65,7 +65,7 @@
 主题文本转印出的 Markdown 镜像，源头（`analysis/data.ts`）本就在 `.ts` 扫描范围内；
 镜像可能带着旧版库的历史引文形态，那是 db 版本问题、重建即消，不是新写的未核实引文。
 
-⚠️ 这条排除是**按路径**的（`docs/manual`），与 `isChecklistSource` 的按语义排除不同——
+ 这条排除是**按路径**的（`docs/manual`），与 `isChecklistSource` 的按语义排除不同——
 生成目录没有可识别的语义特征（它的文件不导出任何东西）。为此在注释里写明理由与
 「源头在扫描范围内」这条兜底论证，并在元测试里钉住「`docs/manual/` 下的违例不被报、
 同内容的违例放在别的目录要被报」这一对反向验证，防止排除范围悄悄扩大。
@@ -88,7 +88,7 @@
 守这条纪律靠人」。变更落地后该段落改为「已硬化」+ 指向守卫，否则文档会说谎。
 `openspec/config.yaml` 的「引文纪律」context 与 `test/README.md` 的层 7 描述同步补 `.md`。
 
-⚠️ `openspec/config.yaml` 的 context 是**给未来的 agent 读的约束**，不是给人读的说明——
+ `openspec/config.yaml` 的 context 是**给未来的 agent 读的约束**，不是给人读的说明——
 改它要按 archive guidance「若本次改动改变了项目约束，同步更新本文件的 context」执行，
 且只补与引文扫描范围有关的一句，不借机改写别的段落。
 

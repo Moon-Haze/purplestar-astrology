@@ -39,4 +39,4 @@
 
 - 归档前：`openspec validate` 通过；确认 AGENTS.md / docs 中与本变更相关的计数与陈述（如跳过数）与实跑一致
 - 本变更与 `repair-quality-gate-coverage` 均触 `quality-gates`（本变更 ADDED 新需求、彼变更 MODIFIED 两条既有需求，零交集）；归档顺序任意，后归档者以最新基线折回
-- ⚠️ 任务 4.1 阻塞未决前，本变更不宜 archive（tasks 未全勾）
+- 任务 4.1 阻塞未决前，本变更不宜 archive（tasks 未全勾）

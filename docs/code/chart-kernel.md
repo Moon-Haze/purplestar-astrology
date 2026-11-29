@@ -5,7 +5,7 @@
 （即「排盘内核」单元：`scripts/` 根下除 `patterns/` `analysis/` `data/` `corpus/` `knowledge/`
 `school/` `synastry/` `cli/` 之外、直接参与出盘的那几个模块）。
 
-收录的是这五个文件里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约
+收录的是这五个文件里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约
 （`@param` / `@returns` / `@throws`）与 D 类口径锁（解释不直观算式的一行注释）留在源码，此处不收。
 分类判据与搬迁纪律见 [README.md](README.md)。
 
@@ -42,13 +42,13 @@
 >   2026-11-21 旋钮三件套 `currentSchool` / set / get 已退役 —— change
 >   `2026-11-21-brightness-knob-retire`，缺省流派 XD2 为内核常量）
 >
-> ⚠️ 体系立场（绊线，禁止回填）：本契约的类型仍保留飞星派遗留字段
+> 体系立场（绊线，禁止回填）：本契约的类型仍保留飞星派遗留字段
 > （`Palace.selfMutagen`、`Decadal.mutagen` 等），但运行时**必须恒为 undefined**——
 > algorithm.ts 不再填充它们（倪师三合派）。插件不得「补回」这些字段。
 
 ### 1.3 绊线字段：飞星派遗留（刻意保留，禁止回填）
 
-> ⚠️ **飞星派遗留类型，本项目（三合派）不使用。这是一个刻意留下的绊线。**
+> **飞星派遗留类型，本项目（三合派）不使用。这是一个刻意留下的绊线。**
 >
 > 「绊线」是什么意思：`algorithm.ts` 已停止填充 `Palace.selfMutagen`（倪师不主张
 > 飞星派宫干自化论），而断言要盯的**正是「有没有被填回」** —— 字段与类型删了，就无从盯起。
@@ -62,7 +62,7 @@
 
 —— 以上原文挂在 `SelfMutagenMark` 上；`DecadalMutagen` 上的同义原文：
 
-> ⚠️ **飞星派遗留类型，本项目（三合派）不使用。同 `SelfMutagenMark`，是刻意留下的绊线。**
+> **飞星派遗留类型，本项目（三合派）不使用。同 `SelfMutagenMark`，是刻意留下的绊线。**
 >
 > `algorithm.ts` 已停止生成 `decadals[].mutagen`（本项目大限只看宫位移动，四化永远取生年干），
 > 而断言要盯的正是「有没有被填回」—— 字段与类型删了，就无从盯起。
@@ -78,7 +78,7 @@
 
 `BirthInfo`（排盘的唯一输入）：
 
-> ⚠️ 本接口同时承载「出生时刻」与「出生地」两类数据，`timeIndex` 与 `longitude` 的单位
+> 本接口同时承载「出生时刻」与「出生地」两类数据，`timeIndex` 与 `longitude` 的单位
 > 最易混淆（一个不是钟表时，一个不是地方时），改动前先看各自的字段说明。
 
 - `year` / `month` / `day`：公历。`day` 若真太阳时校正跨过午夜，此值已是**校正后**的日期
@@ -86,7 +86,7 @@
 - `timeIndex`：
     > **时辰序号**，取值 **0–12**：0=子 … 11=亥，**12=晚子时**。
     >
-    > ⚠️ 这不是 0–23 的钟表时，也**不能**直接当 `BRANCHES` 的索引用（12 会越界）。
+    > 这不是 0–23 的钟表时，也**不能**直接当 `BRANCHES` 的索引用（12 会越界）。
     > 钟表时 → 时辰序号的换算（真太阳时经度校正、可选均时差、跨午夜日期回退）全部在
     > `cli/birth/birth-info.ts` 的 `calcTrueSolar` / `buildBirthInfo` 里完成，本字段消费的是其结果。
     >
@@ -115,13 +115,13 @@
 - `lunarMonth`：
     > 农历月（1–12），**恒为正数**。
     >
-    > ⚠️ 闰月不在此处用负号表达：`lunar-typescript` 的 `getMonth()` 确实以**负数月份**表示闰月，
+    > 闰月不在此处用负号表达：`lunar-typescript` 的 `getMonth()` 确实以**负数月份**表示闰月，
     > 但 `getLunarInfo` 取了 `Math.abs`，闰月与否单独由 `isLeapMonth` 标记。
 - `yearStem` / `yearBranch`：查表未命中时兜底 0。
 
 `Mutagen`：
 
-> ⚠️ 本项目只认**生年干四化**（倪师《天纪》：四化星永远固定不动）。
+> 本项目只认**生年干四化**（倪师《天纪》：四化星永远固定不动）。
 > 大限四化取宫干、宫干自化等飞星派口径已主动下线，见仓库根 `CLAUDE.md` 的「体系口径」一节。
 
 `Star`：
@@ -130,19 +130,19 @@
   `sha` 煞星命中 `algorithm.ts` 的 `TOUGH_STARS` 时优先判定；`lucky` 吉星命中 `SOFT_STARS` 时优先判定；
   `minor` 其余（杂曜）兜底。
 - `mutagen`：
-    > ⚠️ 直接取自 iztro 的 `mutagen`：**无四化时它给的是空字符串 `""`**，而类型上写的是
+    > 直接取自 iztro 的 `mutagen`：**无四化时它给的是空字符串 `""`**，而类型上写的是
     > 可选（`?`）——两种「无」在运行时都会出现。判空请用真值判断
     > （`cli/chart/render.ts` 的 `starLine` 即 `if (s.mutagen)`），**不要**写 `=== undefined`。
 - `brightness`：
     > 亮度，已归并成三档：`bright` 庙/旺、`dim` 陷/不/闲、其余（含**缺省**）`normal`。
     >
-    > ⚠️ **口径随混合口径切换（2026-10）**：主星 + 辅星 + 煞星（凡文墨 SB 表收录的星）
+    > **口径随混合口径切换（2026-10）**：主星 + 辅星 + 煞星（凡文墨 SB 表收录的星）
     > 都会填，取值来自文墨 XD2 表的细档塌缩（`algorithm.ts` 装配层覆写）；表未收录的
     > 星中，主星回落 iztro 原值、辅杂曜为 `undefined`。下判决前记得判空。
 - `brightnessRaw`：
     > 亮度细档（文墨口径中文，如「庙」「旺」「得」「利」「平」「不」「闲」「陷」）。
     >
-    > ⚠️ 只有文墨 SB 表收录且该宫非留白的星才有值；三档 `brightness` 由此细档
+    > 只有文墨 SB 表收录且该宫非留白的星才有值；三档 `brightness` 由此细档
     > 塌缩而来（塌缩规则见 `algorithm.ts` 的 `mapBrightness`）。文本输出不显示此字段，
     > 仅进 `--json` 供细粒度消费。
 
@@ -150,7 +150,7 @@
 
 - 身宫不单独占宫，而是与十二宫中的某一宫同宫，由 `isBodyPalace` 标记（故一张盘里恰有一个 true）。
 - `branch`：
-    > ⚠️ `ZiweiChart.palaces` 数组**不是**按此值升序排的，见 `ZiweiChart.palaces`。
+    > `ZiweiChart.palaces` 数组**不是**按此值升序排的，见 `ZiweiChart.palaces`。
 - `stem`：宫干直接取自 iztro 的 `heavenlyStem`；本项目仅用于展示，**不用它做四化**。
 - `name`：
     > 宫名，一律为**本项目口径**（如「交友宫」，而非 iztro 的「仆役」）。
@@ -169,17 +169,17 @@
   无主星的对宫会借到空数组（即「借无可借」，此时该宫按无主星论）。
 
 `Decadal`（由 `algorithm.ts` 汇总十二宫的 `decadalRange` 生成，按起始虚岁**升序**排列）：
-`stemIndex` / `stemName` / `mutagen` 三字段均为「⚠️ 飞星派字段，已停止生成」，运行时恒为 `undefined`。
+`stemIndex` / `stemName` / `mutagen` 三字段均为「 飞星派字段，已停止生成」，运行时恒为 `undefined`。
 
 `ZiweiChart`（内核的最终产物，CLI 渲染、合盘、流年、格局判定的公共输入；由 `generateChart` 产出，
 只做组装、不做推算，安星交给 iztro）：
 
 - `fiveElementsClassName` vs `fiveElementsClass`：
-    > ⚠️ 局数 `fiveElementsClass` 是**取局名首字五行查表**（`constants.ts` 的 `ELEMENT_TO_JU`）
+    > 局数 `fiveElementsClass` 是**取局名首字五行查表**（`constants.ts` 的 `ELEMENT_TO_JU`）
     > 解析出来的，首字非五行时兜底成 3（木三局）；而本字段永远是 iztro 的原文。
     > 两者可能不一致，**展示以本字段为准**。
 - `palaces`：
-    > ⚠️ **数组顺序不是地支升序**，而是 iztro 的原生顺序：实测 `branch` 序列恒为
+    > **数组顺序不是地支升序**，而是 iztro 的原生顺序：实测 `branch` 序列恒为
     > `2,3,4,5,6,7,8,9,10,11,0,1`（自寅宫起，绕到丑宫）。因此：
     >
     > - **按 `branch` 建索引**（`palaces.find(p => p.branch === b)`），不要依赖数组下标；
@@ -188,7 +188,7 @@
     > **子年斗君**所在宫的地支索引 0–11：以子宫起正月**逆数**至生月，再以生月宫起子时
     > **顺数**至生时，所落之宫。斗君是流月定位的基准（流年正月自斗君宫起）。
     >
-    > ⚠️ iztro 静态盘**不带**斗君，此字段由 `algorithm.ts` 按上式自推（已用 2000-4-6 子时男
+    > iztro 静态盘**不带**斗君，此字段由 `algorithm.ts` 按上式自推（已用 2000-4-6 子时男
     > = 戌、1990-05-15 巳时男 = 寅 两组样例校准）。闰月按所闰之月数计（与 `lunarInfo.lunarMonth`
     > 的 `Math.abs` 口径一致）；晚子时（timeIndex 12）按子时论。
 - `currentAge`：**虚岁**，以农历年（正月初一）为界，与 `decadalRange` / `decadals[].startAge` **同域**。
@@ -229,7 +229,7 @@ astro.config({ yearDivide: "normal" });
 
 > iztro 第 8 宫叫「仆役」，倪师体系叫「交友宫」；其余 11 宫只是统一补上「宫」字。
 >
-> ⚠️ 未命中时**抛错，不回退到原名**。回退看着更「稳」，其实是让一个未知宫名静默
+> 未命中时**抛错，不回退到原名**。回退看着更「稳」，其实是让一个未知宫名静默
 > 流进输出 —— 而宫名是十二宫一览、`--focus`、三方四正、大限、格局判定的公共索引，
 > 错一个名字就是错一片下游。这与 `purple-star.ts` 顶部 `REQUIRED_EXPORTS` 自检
 > 是同一个理念：**宁可启动失败，也不静默产出错盘**。
@@ -248,20 +248,20 @@ astro.config({ yearDivide: "normal" });
 > 「得 / 利 / 平」的细分差异在倪师体系里不进格局条件。文墨 5 档制的「闲」归 `dim`
 > —— 闲是比「不」还弱半档的负面亮度（中州派口径，XD2 默认流派含它）。
 >
-> ⚠️ 缺省值走 `normal` 而非 `dim` —— 拿不到亮度时不做负面假设。
+> 缺省值走 `normal` 而非 `dim` —— 拿不到亮度时不做负面假设。
 
 ### 2.7 星曜类型名单（`TOUGH_STARS` / `SOFT_STARS`）
 
 > 煞星名单：与 `SOFT_STARS` 同为 `mapStarType` 的**硬编码优先名单**：名字在表内
 > 就先定类型，不再看 iztro 的 `type` 字段（判定顺序见该函数）。
 >
-> ⚠️ 改这张表会改变 `Star.type`，进而改变 `patterns/` 的格局命中 ——
+> 改这张表会改变 `Star.type`，进而改变 `patterns/` 的格局命中 ——
 > `npm test` 的语料回归盯着这条链路，别顺手加星。
 
 > 吉星名单：与 `TOUGH_STARS` 同为 `mapStarType` 的**硬编码优先名单**。两表**不重叠**，
 > 顺序上煞星先判 —— 若将来往两表里加同名星，`tough` 会赢。
 >
-> ⚠️ 同 `TOUGH_STARS`：改表即改格局命中，`npm test` 会盯着。
+> 同 `TOUGH_STARS`：改表即改格局命中，`npm test` 会盯着。
 
 `mapStarType` 判定优先级从高到低：① 命中 `TOUGH_STARS` → `tough`；② 命中 `SOFT_STARS` → `soft`；
 ③ iztro 的 `type`（转小写后比对，中英文皆认）；④ 兜底 `minor`。
@@ -273,7 +273,7 @@ astro.config({ yearDivide: "normal" });
 > （水二 / 木三 / 金四 / 土五 / 火六），首字已足以定局数，无须解析后面的数字。
 > 这同时免疫了写法变更 —— 局名里的数字是中文还是阿拉伯（「水二局」/「水2局」）都不影响结果。
 >
-> ⚠️ 兜底返回 3（木三局）而**不抛错** —— 与 `projectPalaceName` 的严格口径相反。
+> 兜底返回 3（木三局）而**不抛错** —— 与 `projectPalaceName` 的严格口径相反。
 > 差别在于局数不参与安星（安星由 iztro 完成，此值只随盘输出），猜错的代价低于中断排盘；
 > 宫名则是下游一切索引的键，错不起。
 
@@ -293,13 +293,13 @@ astro.config({ yearDivide: "normal" });
 - **亮度覆写（混合口径）**：
     > 亮度走文墨 SB 表覆写（XD2 默认）：查表命中 → `brightness` 按细档塌缩 + `brightnessRaw`
     > 记中文细档（主辅杂曜同表）；未收录 / 留白 → 主星回落 iztro 原值，辅杂曜不带亮度。
-- **虚岁（⚠️ 最易错的一处）**：
+- **虚岁（ 最易错的一处）**：
     > `currentAge` 是**虚岁**，与 `decadalRange` / `decadals[].startAge` 同域（倪师《天纪》亦用虚岁）。
     > 以农历年（正月初一）为界，不是生日、也不是立春 —— 与 iztro 的默认口径
     > `ageDivide: 'normal'` 逐字对应（见 `iztro/lib/astro/FunctionalAstrolabe.js`）：
     > `nominalAge = 目标日农历年 − 出生农历年 + 1`
     >
-    > ⚠️ 不可写成 `new Date().getFullYear() - year`（那是周岁）。两者域不同会让
+    > 不可写成 `new Date().getFullYear() - year`（那是周岁）。两者域不同会让
     > `currentAge` 偏 1~2 岁，并连带 `currentDecadalIndex` / `palace.isCurrentDecadal` 错位，
     > 最坏情况是把**上一个大限的宫**当成当前大限整宫详批。
 - **借对宫字段**：
@@ -335,7 +335,7 @@ astro.config({ yearDivide: "normal" });
 >
 > 本模块是它们的单点：偏移算式**只在这里出现**，其余模块一律引用。
 
-### 3.2 ⚠️ 刻意**不**收敛的三处（独立预言机）
+### 3.2  刻意**不**收敛的三处（独立预言机）
 
 > `test/invariants.test.ts`（验 `Palace.oppositeBranch` 与 `borrowedFromBranch`）与
 > `test/tools/year-scan.ts`（空宫借宫恒等式）里各有**内联**的 `(branch + 6) % 12`。
@@ -360,19 +360,19 @@ astro.config({ yearDivide: "normal" });
 > 引 `./types` 的类型（type-only，运行时擦除）与 `./constants` 的 `BRANCHES`
 > （纯表零依赖）—— 无环，本模块仍处内核依赖图叶子附近。
 
-### 3.5 各函数的 ⚠️ 与来历
+### 3.5 各函数的  与来历
 
 - `oppositeBranch`：
     > `algorithm.ts` 填 `Palace.oppositeBranch` 字段用的就是本函数 —— 字段与算式同源，
     > 手里已经有 `Palace` 对象时直接读字段即可，不必绕本函数。
     >
-    > ⚠️ 入参恒为 0–11（`Palace.branch` 与 `ZiweiChart.soulBranch` 的定义域），故**不做**
+    > 入参恒为 0–11（`Palace.branch` 与 `ZiweiChart.soulBranch` 的定义域），故**不做**
     > 两步取模 —— 越界入参会返回越界值，由调用方负责。
 - `SAN_FANG_OFFSETS`：
     > 十二宫由命宫**逆行**排布，故官禄在 `+4`、财帛在 `+8`、迁移在 `+6`（**不是**顺行）。
     > 校验见 `test/invariants.test.ts` 的「宫名与相对命宫的逆行偏移一致」。
     >
-    > ⚠️ 迁移那一项与 `oppositeBranch` 是同一个事实（对宫），此处按三方四正的次序写进
+    > 迁移那一项与 `oppositeBranch` 是同一个事实（对宫），此处按三方四正的次序写进
     > 表里而非调 `oppositeBranch(+6)` —— 四个偏移同表可一眼看全，`+6` 在本表内不会再变。
 - 按地支取宫（候选 8 收敛）的来历：
     > 此前同一查表写在两处且语义各半：`patterns/helpers.getPalaceByBranch` 两步取模、
@@ -388,7 +388,7 @@ astro.config({ yearDivide: "normal" });
     > 命宫 / 身宫地支必定落在 `palaces` 内，这是排盘不变量；取不到即说明内核输出已损坏。
     > 项目一贯立场：宁可当场失败，也不要渲染出一张缺了命宫的盘。
     >
-    > ⚠️ 与 `palaceAtBranch` 不同，本函数**不做取模**：越界入参会按原样匹配不到
+    > 与 `palaceAtBranch` 不同，本函数**不做取模**：越界入参会按原样匹配不到
     > 而抛错（文案里 `BRANCHES[branch]` 越界时回退显示数字），与旧 render 实现一致。
 
 ---
@@ -421,7 +421,7 @@ astro.config({ yearDivide: "normal" });
 > - 论断层引用大限宫干四化时仍按「落宫与会照」组织（化 X 落某宫 → 该宫主管领域受引动），
 >   不引入「飞入飞出」的飞星派论法。
 
-### 4.3 ⚠️ 体系红线：本模块不含宫干自化与来因宫
+### 4.3  体系红线：本模块不含宫干自化与来因宫
 
 > 以下两件飞星派工具在本项目**继续禁用**，本模块不提供对应函数，`algorithm.ts` 也不填充
 > 相关盘面字段：
@@ -429,7 +429,7 @@ astro.config({ yearDivide: "normal" });
 > - ❌ **宫干自化** —— 某宫宫干引发的四化中被化星恰在本宫（`Palace.selfMutagen` 恒不填）
 > - ❌ **来因宫** —— 追溯某化星由哪个宫的宫干「飞」来的飞星派追溯法
 >
-> ⚠️ **`types.ts` 的绊线刻意保留**：`Palace.selfMutagen` / `Decadal.mutagen` 两个字段与
+> **`types.ts` 的绊线刻意保留**：`Palace.selfMutagen` / `Decadal.mutagen` 两个字段与
 > `SelfMutagenMark` / `DecadalMutagen` 两个类型仍在，理由是它们的作用**恰恰是「留着但不填」**
 > —— 断言要盯的是「有没有被填回」，字段没了就无从盯起。大限宫干四化走本模块的
 > `getDaXianMutagen` 纯函数层（调用方传大限索引、返回四化记录），**不往 `Decadal`
@@ -437,14 +437,14 @@ astro.config({ yearDivide: "normal" });
 >
 > 完整立场见仓库根 `CLAUDE.md` 的「体系口径」一节与 `SKILL.md` 的同名章节。
 
-### 4.4 各函数的 ⚠️ 与来历
+### 4.4 各函数的  与来历
 
 - `getMutagenByStem`：
-    > ⚠️ 索引越界（`SI_HUA_TABLE[stemIndex]` 取空）时返回**四项皆为空串**的记录而**不抛错** ——
+    > 索引越界（`SI_HUA_TABLE[stemIndex]` 取空）时返回**四项皆为空串**的记录而**不抛错** ——
     > 调用方靠空串自然短路。这与 `algorithm.ts` 的 `projectPalaceName`（未命中即抛错）是
     > 相反的取舍：宫名是下游索引的键，错不起；此处越界的代价只是算不出四化。
 - `getYearStemIndex`（`((year − 4) % 10 + 10) % 10`，公元 4 年为甲子年）：
-    > ⚠️ **按公历年直接取模，不做农历年或节气的边界切换**：1–2 月出生者，其年柱按农历
+    > **按公历年直接取模，不做农历年或节气的边界切换**：1–2 月出生者，其年柱按农历
     > 口径可能仍属上一农历年 —— 此时本函数与 `algorithm.ts` 的 `getLunarInfo` 返回的
     > `lunarInfo.yearStem`（由 `lunar-typescript` 算出的农历年干）会**相差一位**。
     > 两者用途不同：本函数**只服务流年四化**（用户问「2026 年运势」即指公历年份对应的
@@ -460,7 +460,7 @@ astro.config({ yearDivide: "normal" });
     > （甲 0 / 己 5 → 丙 2，乙 1 / 庚 6 → 戊 4，丙 2 / 辛 7 → 庚 6，丁 3 / 壬 8 → 壬 8，
     > 戊 4 / 癸 9 → 甲 0），再按 `month − 1` 顺推。
     >
-    > ⚠️ 起点是**正月（寅月）**而非子月，故 `month` 是农历月份序号，不是地支索引。
+    > 起点是**正月（寅月）**而非子月，故 `month` 是农历月份序号，不是地支索引。
     > 表未命中（`yearStem` 越界）时兜底为 0（甲），属静默兜底 —— 代价只是该月的四化算错，
     > 不影响排盘。
 - `getMonthlyMutagen`：由流年干推月干，调用时传 `getYearlyMutagen(...).stemIndex` 而非出生年干；
@@ -471,7 +471,7 @@ astro.config({ yearDivide: "normal" });
     > （五虎遁布局，排盘时已填）。**纯函数层** —— 不往 `Decadal` 结构上加字段，
     > `school.test.ts` 的「大限键集合全等」断言因此继续有效。
     >
-    > ⚠️ **童限期（`currentDecadalIndex === -1`，未起运）没有大限宫干可言**，调用方须先判
+    > **童限期（`currentDecadalIndex === -1`，未起运）没有大限宫干可言**，调用方须先判
     > 童限再调本函数，不要传 `-1` —— 传入负下标会拿到 `undefined` 大限并返回 `null`，
     > 语义是「无此大限」，不是「童限」。
 - `getDailyStemIndex`：
@@ -482,7 +482,7 @@ astro.config({ yearDivide: "normal" });
     > 五鼠遁口诀：甲己日起甲子、乙庚日起丙子、丙辛日起戊子、丁壬日起庚子、戊癸日起壬子。
     > 函数内的 `ziStemByDayStem` 表即「日干索引 → 子时天干索引」，再按 `hourBranch` 顺推。
     >
-    > ⚠️ **晚子时（23:00–24:00）按当日日干起遁**（`hourBranch 12` 归一为子 0），不换次日的
+    > **晚子时（23:00–24:00）按当日日干起遁**（`hourBranch 12` 归一为子 0），不换次日的
     > 日干 —— 与上游文墨排盘展示层一致。传统晚子时派（子时归次日）会连日干一起换，那是
     > 另一套口径；本模块只提供文墨口径这一种。
 - `getHourlyMutagen`：粒度到时辰即止 —— 本模块不提供流分；调用方须自备**当日日干**。
@@ -528,7 +528,7 @@ astro.config({ yearDivide: "normal" });
 > **XD2（现代修订二）** —— 文墨 APP 默认亮度流派即它（用户实证 + 真盘全 12 宫 27/27）。
 > 上游注释里的「default = 全书派」是被 XD2 结论推翻的滞后说法，不要采信。
 
-### 5.6 ⚠️ 自检调用点
+### 5.6  自检调用点
 
 > 2026-11-21：上游同款的 `currentSchool` 模块级单例与 set/get 旋钮已退役
 > （change `2026-11-21-brightness-knob-retire`）——零消费旋钮是假想 seam 的机制半边，
@@ -540,6 +540,6 @@ astro.config({ yearDivide: "normal" });
 > 维度自检：四表各 83 行 × 13 列、数值落在对应档位域内。
 > 模块加载即跑（排盘启动期的数据完整性防线，坏了当场炸而不是静默错亮度）。
 >
-> ⚠️ 本函数**必须留在本文件、且必须在此处以语句形式立即调用**：它是排盘启动期的
+> 本函数**必须留在本文件、且必须在此处以语句形式立即调用**：它是排盘启动期的
 > 数据完整性防线。拆分时若把它移进 `data/` 的惰性 export，或被 tree-shaking 掉，
 > 损坏的表就会静默产出错亮度 —— 防线失效且不可见。

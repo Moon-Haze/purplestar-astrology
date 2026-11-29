@@ -1,7 +1,7 @@
 # 任务 · loanNote 孤儿字段降局部量
 
 判据形态标记：`[退出码]` / `[计数]` / `[逐字节]` / `[反向注入]`。
-纯重构档：文本输出逐字节 diff=0 是总闸。⚠️ 依赖候选 3（projection-downgrade）先落地——
+纯重构档：文本输出逐字节 diff=0 是总闸。 依赖候选 3（projection-downgrade）先落地——
 两者都触碰 `overview-material.ts` / `views/overview.ts`，按序执行避免冲突。
 
 ## 1. 基线

@@ -5,8 +5,8 @@
 ## 1. 基建与试点：chart-kernel（防呆密度最高，先立模式样板）
 
 - [x] 1.1 创建 `docs/code/` 目录与 `README.md`：登记 15 篇导航表、「改模块设计先改文档」维护纪律、倪师引文软纪律（搬入文档的引文与源码同受 `ANNOTATIONS` 核对表约束）；验证：README 的导航表覆盖全部 15 个单元且与后续产出篇名一一对应
-- [x] 1.2 写 `docs/code/chart-kernel.md`：原文照搬 `types.ts` / `algorithm.ts` / `palace-relations.ts` / `mutagen.ts` / `wenmo-brightness.ts` 的 B 类模块头论文与 C 类 ⚠️ 防呆（须含：冻结内核契约、绊线字段、独立预言机刻意不收敛、口径锁论证四节）；验证：对照源文件逐条清点，文档收录数 ≥ 源文件搬走的 B/C 条数（知识零丢失）
-- [x] 1.3 瘦身上述 5 个源文件：删搬走的 B/C 长文，保留 A 类 TSDoc 与 D 类口径锁，按 design D2 形态留指路牌（一行摘要 + ⚠️ 结论 + `docs/code/chart-kernel.md`）；验证：`git diff -- scripts/` 无可执行代码变动，且每个被搬空的导出符号处残留注释含 `docs/code/` 字样
+- [x] 1.2 写 `docs/code/chart-kernel.md`：原文照搬 `types.ts` / `algorithm.ts` / `palace-relations.ts` / `mutagen.ts` / `wenmo-brightness.ts` 的 B 类模块头论文与 C 类  防呆（须含：冻结内核契约、绊线字段、独立预言机刻意不收敛、口径锁论证四节）；验证：对照源文件逐条清点，文档收录数 ≥ 源文件搬走的 B/C 条数（知识零丢失）
+- [x] 1.3 瘦身上述 5 个源文件：删搬走的 B/C 长文，保留 A 类 TSDoc 与 D 类口径锁，按 design D2 形态留指路牌（一行摘要 +  结论 + `docs/code/chart-kernel.md`）；验证：`git diff -- scripts/` 无可执行代码变动，且每个被搬空的导出符号处残留注释含 `docs/code/` 字样
 - [x] 1.4 试点批闸门：`node scripts/purple-star.ts selftest` 全绿 + `npm test` 全绿 + `npm run typecheck` 0 错误
 
 ## 2. CLI 层五单元

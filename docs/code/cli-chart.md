@@ -3,7 +3,7 @@
 本篇覆盖 `scripts/cli/chart/`（`render.ts` · `chart-cache.ts`）与 `scripts/cli/host/`
 （`dispatch.ts` · `out.ts`）。
 
-收录的是这四个文件里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约与
+收录的是这四个文件里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约与
 D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ---
@@ -20,7 +20,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > `./late-zi`（调用方排好对照盘作参数递入 `lateZiSection`），render 零排盘、零 IO。
 > 故本文件仍处依赖图底层（args / render 并列底层）。
 >
-> ⚠️ 本文件由引导层在 `registerHooks` **之后**动态加载，故这里可以放心用
+> 本文件由引导层在 `registerHooks` **之后**动态加载，故这里可以放心用
 > 静态 import 引内核与 `@/` 别名。但**不要**反过来让 purple-star.ts 静态引本文件。
 
 ### 1.2 `FOCUS_ALIASES`：四种写法都收进来
@@ -113,7 +113,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 > 缓存**格式**版本（不是排盘算法版本）。
 >
-> ⚠️ 改 `generateChart` 的输出结构（`ZiweiChart` 字段增删改）、改盘算法口径、或升级
+> 改 `generateChart` 的输出结构（`ZiweiChart` 字段增删改）、改盘算法口径、或升级
 > iztro 之后**必须递增**：旧文件里的 `chart` 可能已经与新内核不同形。
 > 递增即整批失效，成本是每个生日重排一次 —— 远小于「拿错盘」。
 
@@ -146,7 +146,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ### 2.7 `CacheEntry`：落盘的跨版本契约
 
-> ⚠️ 这是**落盘的跨版本契约**：改键名 / 改语义就要把 `CACHE_VERSION` 递增，
+> 这是**落盘的跨版本契约**：改键名 / 改语义就要把 `CACHE_VERSION` 递增，
 > 否则旧文件会被当有效缓存读回来。
 
 ### 2.8 `canonicalBirth` 与 `cacheKeyOf`
@@ -163,13 +163,13 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 碰撞的后果不是丢性能，是可能把一张盘发给另一个人（由 `readEntry` 的
 > 出生信息回验兜底，但那是最后一道防线，不该指望它）。
 
-### 2.9 `readEntry`：绝不抛错 + ⚠️ JSON 往返丢 `undefined`
+### 2.9 `readEntry`：绝不抛错 +  JSON 往返丢 `undefined`
 
 > 本函数**绝不抛错**：无文件不是错误（首次排盘就是它），文件损坏（半截 JSON / 非法
 > 语法）也不是 —— 它只是「缓存不可用」，由调用方重排覆写。故 `readFileSync` 与
 > `JSON.parse` 两处失败都静默吞成 `null`。
 >
-> ⚠️ JSON 往返会丢掉值为 `undefined` 的可选键（`Star.mutagen` / `palace.decadalRange`
+> JSON 往返会丢掉值为 `undefined` 的可选键（`Star.mutagen` / `palace.decadalRange`
 > / `brightness` 等 stringify 时消失），这是**结构上**与内存态 `ZiweiChart` 兼容的
 > （可选键本就允许缺失），下游读的都是可选链。故缓存返回的对象缺这些键属正常，
 > 测试对拍时双方都要先归一到 JSON 形态再比。
@@ -186,7 +186,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > `rename` 在同目录内是原子的 —— 两个进程同时排同一张盘时，后落地的那个 rename 只是
 > 覆盖成同内容，读者永远不会看到截断的半截 JSON（`writeFileSync` 直写则可能）。
 >
-> ⚠️ 失败一律**静默降级**：写盘只为提速，命盘此刻已在调用方手上，此时再抛错就是
+> 失败一律**静默降级**：写盘只为提速，命盘此刻已在调用方手上，此时再抛错就是
 > 「缓存写不进去 → 排盘也失败」，与本层的承诺相反。故 catch 里连临时文件的清理
 > 都再包一层 try —— 目录根本不可用时 `rmSync` 同样会抛（ENOTDIR / EACCES），
 > 那一次抛错曾直接把整个调用顶穿。
@@ -206,7 +206,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ## 三、`host/dispatch.ts`：分发协议
 
-### 3.1 唯一真相源 + ⚠️ 不写盘不 print 不 exit
+### 3.1 唯一真相源 +  不写盘不 print 不 exit
 
 > dispatch.ts —— argv → { code, out, err, outFile } 的分发协议（候选 1）。
 >
@@ -215,7 +215,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > synastry asserts / cli-samples / cli.test），未知命令文案 5 种变体 —— 本模块收拢后，
 > 各调用点退化为同一 seam 上的 adapter（写 stderr / 收进 Assertion / 渲染样例 / 断言）。
 >
-> ⚠️ 本模块**不写盘、不 print、不 exit**：副作用全部归宿主（purple-star 的 main），
+> 本模块**不写盘、不 print、不 exit**：副作用全部归宿主（purple-star 的 main），
 > 进程内测试（selftest）与子进程真链路（guard 冒烟）因此消费同一 seam。
 > `--out` 落盘也归宿主：dispatch 只把路径带出来（`outFile`），不碰文件系统。
 

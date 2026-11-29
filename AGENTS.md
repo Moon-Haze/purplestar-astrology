@@ -83,7 +83,7 @@ npm run pack
 `SKILL.md` `package.json` `references/` `scripts/` 四项，顶层目录 `purplestar-astrology/`。
 `dist/` 在 `.gitignore` 内。
 
-⚠️ **不要为了「目录扁平」去拍平 `scripts/`**：内核定位走 `boot-hooks` 的 `pickRoot`
+ **不要为了「目录扁平」去拍平 `scripts/`**：内核定位走 `boot-hooks` 的 `pickRoot`
 （脚本自身所在目录），与目录层级**无关**。实测拍平前后 selftest 都是全绿
 （项数以 selftest 首行自报为准，勿以文档数字为验收标准）。
 拍平反而要重写**数百处** import 与动态 `load()` 字面量（不写死数字，随代码增长）—— 收益零、风险全是：
@@ -131,7 +131,7 @@ npm run pack
 | `.claude/` `.zcode/`                                                                 | 宿主本地配置（`.claude/settings.json` 入 git；`.zcode/config.json` 记忆分库配置，gitignore）；openspec 协作套件已上移用户级 `~/.agents/`，仓库不再托管 commands / skills（见文末「产物纪律」）                                                             | ✔    | ✘      |
 | `.codegraph/` `.history/` `.mimosa/` `.script_test/` `html/` `dist/` `node_modules/` | 代码索引 / 编辑器历史 / 安全扫描状态 / 脚本测试暂存 / 本地 HTML 报告 / 打包产物 / 依赖，均被 `.gitignore` 忽略                                                                                                                                             | ✘    | ✘      |
 
-⚠️ 本机 `ls` 是 `eza` 别名（带 `--git-ignore`）：核查被 `.gitignore` 忽略的内容（如 `db/ziwei.duckdb` 是否存在）请用 `find` / `stat` / `du`，不要依据 `ls` 的输出下结论。
+ 本机 `ls` 是 `eza` 别名（带 `--git-ignore`）：核查被 `.gitignore` 忽略的内容（如 `db/ziwei.duckdb` 是否存在）请用 `find` / `stat` / `du`，不要依据 `ls` 的输出下结论。
 
 ### 数据流
 
@@ -170,7 +170,7 @@ npm run pack
     ├── cli/knowledge/               知识检索命令入口（三域合一：books 古籍 / stars 星曜 /
     │   └── index.ts                 tianji 天纪判语；前置守卫 + 注册表分发，
     │                                渲染实现住 knowledge/sources/「实现即插件」
-    │                                ⚠️ 本目录与 `cli/commands/` **平级**，非其子目录
+    │                                 本目录与 `cli/commands/` **平级**，非其子目录
     ├── cli/host/                    宿主装配（引导层按需加载的端口）
     │   ├── dispatch.ts              argv → { code, out, err, outFile } 的分发协议（唯一真相源）
     │   └── out.ts                   --out 落盘通道（与 stdout 产物逐字对拍）
@@ -186,15 +186,15 @@ npm run pack
     │                               + tianji.ts 天纪判语 + 引文核对表 annotations + 格局判词
     │                               + citation-core 引文比对核心）+ index（检索纯函数）
     │                               + selftest-asserts（断言组，主 selftest 汇总执行）
-    │                               ⚠️ 天纪语料在 data/tianji.ts，corpus 下**没有** tianji/ 目录
+    │                                天纪语料在 data/tianji.ts，corpus 下**没有** tianji/ 目录
     ├── knowledge/                  扩展点接缝 Phase 1（KnowledgeSource）：types.ts 接口 +
     │   ├── registry.ts              registry.ts 清单注册三域（books/stars/tianji）
     │   ├── types.ts                 + sources/ 各域实现（新增域 = 写源 + 加一行，不改 CLI）
-    │   └── sources/                 ⚠️ 重数据懒加载：tianji 在 search 内 await import、
+    │   └── sources/                  重数据懒加载：tianji 在 search 内 await import、
 
     ├── school/                     扩展点接缝 Phase 3（SchoolAdapter）：types / registry +
     │   ├── guard.ts                 guard 三合派约束守卫 + schools/wenmo-nishi（当前唯一流派）
-    │   ├── registry.ts              ⚠️ **引用而非迁移**：citationRoots 引用内核 ANNOTATIONS，
+    │   ├── registry.ts               **引用而非迁移**：citationRoots 引用内核 ANNOTATIONS，
     │   ├── types.ts                 适配器不持亮度表/四化表/核对表的副本（副本必漂移）
     │   └── schools/
     └── synastry/                   合盘内核：synastry-knowledge（断语库）/ chart-view（JSON 消费方
@@ -211,7 +211,7 @@ npm run pack
 - **`.` 相对说明符** → 同一条候选序：先补 `.ts`，再兜底 `<spec>/index.ts`。故内核里引**文件夹模块**时 `./patterns` 与 `@/patterns` 等价
 - **裸包名**（`iztro`、`lunar-typescript`）→ 自内核根向上查找 `node_modules` 解析
 
-⚠️ 两条分支的候选序**必须一致**：它们分叉过一次，症状是 **typecheck 全绿而运行时崩**。`test/repo.test.ts` 层 6 有断言用桩 `nextResolve` 钉死这条候选序。
+ 两条分支的候选序**必须一致**：它们分叉过一次，症状是 **typecheck 全绿而运行时崩**。`test/repo.test.ts` 层 6 有断言用桩 `nextResolve` 钉死这条候选序。
 
 仓库里的 `tsconfig.json` 只服务于**类型检查**（`npx tsc --noEmit`），不参与运行：`paths` 的 `@/*` 映到 `./scripts/*`（与 CLI 运行期的别名同义）；`include` 是 `scripts/**`、`test/**`、`tools/**`。
 
@@ -243,7 +243,7 @@ CLI 必须在**求值之前**注册解析钩子，而 ESM 的静态 `import` 会
 - ❌ **宫干自化** —— `algorithm.ts` 不填充 `Palace.selfMutagen`
 - ❌ **来因宫**
 
-⚠️ `mutagen.ts` 导出六层四化（生年 / 大限宫干 `getDaXianMutagen` / 流年 / 流月 / 流日 `getDailyMutagen` / 流时 `getHourlyMutagen`）；宫干自化与来因宫函数已删除，全仓零调用点。`types.ts` 的**绊线字段刻意保留**（`Palace.selfMutagen` 与 `SelfMutagenMark` / `DecadalMutagen` 类型；`Decadal` 结构不加字段，大限宫干四化走纯函数层）——断言要盯的正是「有没有被填回」。**要删这些字段，先读 `docs/code/chart-kernel.md` 的「绊线字段」一节。**
+ `mutagen.ts` 导出六层四化（生年 / 大限宫干 `getDaXianMutagen` / 流年 / 流月 / 流日 `getDailyMutagen` / 流时 `getHourlyMutagen`）；宫干自化与来因宫函数已删除，全仓零调用点。`types.ts` 的**绊线字段刻意保留**（`Palace.selfMutagen` 与 `SelfMutagenMark` / `DecadalMutagen` 类型；`Decadal` 结构不加字段，大限宫干四化走纯函数层）——断言要盯的正是「有没有被填回」。**要删这些字段，先读 `docs/code/chart-kernel.md` 的「绊线字段」一节。**
 
 ## 项目约束（不可动）
 
@@ -391,7 +391,7 @@ CLI 必须在**求值之前**注册解析钩子，而 ESM 的静态 `import` 会
 **解析引擎**（2026-09-30 重写）：`util.parseArgs` `tokens` 模式做**底座**（token 化交给标准库），薄适配层做四件事——声明表校验（未知参数中文报错）、别名归一、判重（重复参数报错，旧「取末值」废止）、贪婪取值（`--limit -3` 的 `-3` 是值；Node 版本敏感，selftest 钉死）。其余三条口径：
 
 - 位置参数语义各命令独立：`knowledge` / `synastry` 各自解释（检索词 / `--charts` 路径），`astrology` 按形态归类（日期/时刻/性别/城市）。
-- ⚠️ `--charts` 与前缀退役后，`cli/args/scope.ts` 的 `sidePrefixes` / `prefixedCommands` 是空表（概念保留，机制不可达）。
+- `--charts` 与前缀退役后，`cli/args/scope.ts` 的 `sidePrefixes` / `prefixedCommands` 是空表（概念保留，机制不可达）。
 - 作用域清单已差量化（2026-10-01）：`excluded` 空表即默认全集、显式声明排除项，`OPTION_NAMES` 由 `cli/args/parse.ts` 从全集按排除项派生。
 
 三条约束，改动时别踩：
@@ -467,5 +467,5 @@ CLI 里有几个**刻意的非常规设计**，改动时别当成 bug：
 | longmemory  | 全局 `long-memory`（单 SQLite） | `user_id: "purplestar"`                                                                                          | 本仓经验/决策/任务状态，**存取都要带这个 user_id**；wiki 项目用 `wikinotes`，勿混 |
 
 - 工具名带前缀：`mcp__qdrant-purplestar__*` / `mcp__memory-purplestar__*`
-- ⚠️ 用户级全局 `qdrant`（→ `knowledge`）与 `memory`（→ `~/.memory/memory.jsonl`，现已清空）在本仓会话里也会连着——**本仓一律用带 `-purplestar` 前缀的服务器**，不要用全局的
+- 用户级全局 `qdrant`（→ `knowledge`）与 `memory`（→ `~/.memory/memory.jsonl`，现已清空）在本仓会话里也会连着——**本仓一律用带 `-purplestar` 前缀的服务器**，不要用全局的
 - qdrant 容器无持久卷：容器重启两个 collection 都会丢，wiki 侧有重建流程（见 wiki 仓 AGENTS.md）；`purplestar` 空库重建只需 PUT 同款向量配置

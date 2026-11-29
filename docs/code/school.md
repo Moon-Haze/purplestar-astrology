@@ -3,7 +3,7 @@
 本篇覆盖 `scripts/school/`：`types.ts`（`SchoolAdapter` 接缝）· `registry.ts`（流派注册表）·
 `guard.ts`（禁用特征守卫）· `schools/wenmo-nishi.ts`（默认流派）。
 
-收录的是这些文件里 **B 类模块头论文**与 **C 类 ⚠️ 防呆警告**的原文；A 类 TSDoc 契约与
+收录的是这些文件里 **B 类模块头论文**与 **C 类  防呆警告**的原文；A 类 TSDoc 契约与
 D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 
 ---
@@ -16,7 +16,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 流派扩展点。加一个新流派 = 写一个 `schools/<id>.ts` + 在 `registry.ts` 加一行，
 > 不必改排盘内核（ADR-003），也不必改 CLI 分发。
 >
-> ⚠️ **引用而非迁移（守住 Phase 0 冻结内核契约 0C 的红线）**：
+> **引用而非迁移（守住 Phase 0 冻结内核契约 0C 的红线）**：
 > 本接口**不持有**任何亮度表 / 四化表 / 论断文案的副本——那些是冻结内核（`wenmo-brightness.ts` /
 > `mutagen.ts` / `corpus/data/*`）的专属数据，插件只**引用**它们：
 >
@@ -41,7 +41,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 新增一个流派 = 写一个 `schools/<id>.ts` + 下面加一行，不必改排盘内核（ADR-003），
 > 也不必改任何分发入口。typecheck 兜底：漏注册即报错。
 
-⚠️ `SCHOOLS` 的**键序即概览列出与报错提示的顺序**；`SCHOOL_IDS` 是键集合的单一真相源，
+ `SCHOOLS` 的**键序即概览列出与报错提示的顺序**；`SCHOOL_IDS` 是键集合的单一真相源，
 自检断言复用它，**不手抄字符串**。`DEFAULT_SCHOOL_ID` 是单 skill 形态下的默认流派。
 
 ---
@@ -56,7 +56,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > - `test/school.test.ts`（用 300 条真实基准盘，覆盖面大）
 > - `scripts/cli/selftest/chart.ts`（CLI 启动期自检）
 >
-> ⚠️ 本模块**零运行时依赖**（只 import 类型）：`checkForbiddenFeatures` 是纯函数，
+> 本模块**零运行时依赖**（只 import 类型）：`checkForbiddenFeatures` 是纯函数，
 > 输入一张盘与一个流派适配器，输出违例清单。它不 import 任何内核状态、不触发排盘，
 > 因此被 selftest 在启动期调用时几乎零成本。
 
@@ -75,7 +75,7 @@ D 类口径锁留在源码。分类判据见 [README.md](README.md)。
 > 现行"文墨亮度 + 倪师论断框架 + 飞星禁用"整体封进本适配器。它是 `SCHOOLS` 注册表的
 > 唯一（默认）项；加新流派时本文件不被改动，只新增一个 `schools/<id>.ts` + 一行注册。
 >
-> ⚠️ **引用而非迁移**（守住 0C 冻结红线）：
+> **引用而非迁移**（守住 0C 冻结红线）：
 >
 > - 冻结内核的默认亮度流派（wenmo-brightness.ts 常量 XD2）是内核侧事实，
 >   适配器不镜像记录；内核无运行时旋钮可调（2026-11-21 退役，spec extensibility
