@@ -1,7 +1,7 @@
 /**
  * CLI 参数声明面 —— 「有哪些参数」唯一定义处（纯数据零依赖）。
  * 分层：本文件声明、`./scope` 认领、`./parse` 解析。
- * ⚠️ 键名 camelCase（`late-zi`→`lateZi`），换算仅 {@link camelKey}；`name` 仍 kebab。
+ * 键名 camelCase（`late-zi`→`lateZi`），换算仅 {@link camelKey}；`name` 仍 kebab。
  * 引导层在 `registerHooks` 后经 `./parse` 间接加载，勿在 purple-star.ts 顶部静态引；
  * 见 docs/code/cli-args.md。
  */

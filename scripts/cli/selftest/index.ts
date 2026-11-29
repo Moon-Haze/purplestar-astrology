@@ -1,10 +1,10 @@
 /**
  * 回归自检 —— 内核或 iztro 升级后，用一组不变量快速验证 CLI 正确。
  *
- * ⚠️ 留在 `scripts/` 而非 `test/`：分发含 `SKILL.md + scripts/ + package.json`，
+ * 留在 `scripts/` 而非 `test/`：分发含 `SKILL.md + scripts/ + package.json`，
  *    自检须在包内，否则无法自证。
- * ⚠️ 本文件即 `@/cli/selftest` 落点（解析候选序「同名 `.ts` 优先于同名目录」，现为目录 index）。
- * ⚠️ 由引导层在 `registerHooks` **之后**动态加载，可静态 import 内核。
+ * 本文件即 `@/cli/selftest` 落点（解析候选序「同名 `.ts` 优先于同名目录」，现为目录 index）。
+ * 由引导层在 `registerHooks` **之后**动态加载，可静态 import 内核。
  *
  * 断言本体按主题住在 `./` 八组（calc / birth / chart / render / args / commands /
  * astrology-shapes / guard），本文件只编排。
@@ -59,7 +59,7 @@ import {
  * 覆盖：农历换算、真太阳时、晚子时、城市容错、性别护栏、排盘不变量、三合派约束、格局与知识源。
  * 首行自报项数；内核根从 `ctx` 取。
  *
- * ⚠️ 失败项**不抛错，先 `console.error` 报告再 `process.exit(1)`** ——
+ * 失败项**不抛错，先 `console.error` 报告再 `process.exit(1)`** ——
  *    `test/cli.test.ts` 依赖该码判全绿（见 docs/code/cli-selftest.md）。
  */
 export async function cmdSelftest(ctx: CliContext): Promise<string> {
@@ -173,7 +173,7 @@ export async function cmdSelftest(ctx: CliContext): Promise<string> {
 		"",
 	];
 	for (const r of results) {
-		// ⚠️ 跳过项**前置 ⏭**：记 pass 但断言**没跑**，与「跑过且通过」是两回事
+		// 跳过项**前置 ⏭**：记 pass 但断言**没跑**，与「跑过且通过」是两回事
 		// —— 不标出来就是恒真守卫伪装成通过（最坏假绿，见 docs/code/cli-selftest.md）。
 		const mark = r.skipped ? "⏭" : r.pass ? "✅" : "❌";
 		out.push(`${mark} ${r.name}${r.detail ? `\n     ${r.detail}` : ""}`);
@@ -181,10 +181,10 @@ export async function cmdSelftest(ctx: CliContext): Promise<string> {
 	if (failed) {
 		out.push(
 			"",
-			`❌ ${failed} 项未通过。若为内核或 iztro 升级所致，请核对 scripts/cli/ 各模块顶部的 import 列表与换算公式。`
+			`${failed} 项未通过。若为内核或 iztro 升级所致，请核对 scripts/cli/ 各模块顶部的 import 列表与换算公式。`
 		);
 	} else {
-		out.push("", "✅ 全部通过。");
+		out.push("", "全部通过。");
 	}
 	const text = out.join("\n");
 	if (failed) {

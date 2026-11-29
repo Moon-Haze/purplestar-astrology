@@ -135,7 +135,7 @@ let parseArgsFn: typeof import("@/cli/args").parseArgs | null = null;
  * 进程内执行子命令：直接调 COMMANDS[sub](parseArgs(args, sub), ctx)，与 purple-star.ts main() 同路径。
  * parseArgs / buildBirthInfo / 业务逻辑全部仍被测，只省掉「每个用例起一个 node 子进程」的冷启动税。
  *
- * ⚠️ `sub` 要传给 parseArgs —— 旗标面是按命令校验的（如 a- / b- 前缀只有 synastry 认）。
+ * `sub` 要传给 parseArgs —— 旗标面是按命令校验的（如 a- / b- 前缀只有 synastry 认）。
  * 漏传就等于绕开校验，本文件里那些「未知旗标必须报错」的用例会静默变成空跑。
  *
  * @param sub - 子命令名（要传给 parseArgs，旗标面按命令校验）
@@ -244,7 +244,7 @@ const { STEMS } = await loadData();
 // 免掉每个用例起两个 node 子进程的冷启动税），把 stdout 写进临时文件，再把**文件路径**
 // 交给 synastry 子进程。
 //
-// ⚠️ 这条路径正是助手按 SKILL.md 编排的那条。若哪天 `analyze --json` 少了一个
+// 这条路径正是助手按 SKILL.md 编排的那条。若哪天 `analyze --json` 少了一个
 // synastry 依赖的字段（`chart` / `nativeSiHua.located` / `lateZi` / `basis`），红的是这里；
 // 而假盘的形状对不对由 synastry 自己的 `selftest` 冒烟，两者分工不同。
 const SYN_TMP = mkdtempSync(join(tmpdir(), "synastry-cli-"));
@@ -881,7 +881,7 @@ describe("CLI 端到端", () => {
 		// 无关，排谁的盘都是同一份，住在 `references/synastry-guide.md`。这两段
 		// 回到 `synastry` 里时，除了这条不会有任何东西变红（md 那边有它自己的守卫，见下面那组）。
 		//
-		// ⚠️ 断言的是**块标题字面量**而非「方法论」三个字：末尾那行指针本身就要说「方法论」，
+		// 断言的是**块标题字面量**而非「方法论」三个字：末尾那行指针本身就要说「方法论」，
 		// 盯前者才能既拦住重印、又允许指针存在。
 		it("不含已拆出的两段静态文本，且末尾指针指向真实存在的参考文档", async () => {
 			const text = await cliCmd("synastry", synastry_PAIR);
@@ -942,7 +942,7 @@ describe("CLI 端到端", () => {
 		/**
 		 * 两份出生信息 → `synastry` 的两份命盘参数（各在源 skill 排一张盘、落成文件）。
 		 *
-		 * ⚠️ 是 async：排盘那一步要跑 CLI。调用点本就都在 `memo(async () => …)` 里，故顺手。
+		 * 是 async：排盘那一步要跑 CLI。调用点本就都在 `memo(async () => …)` 里，故顺手。
 		 */
 		const argsOf = async (a: synastryCase, b: synastryCase): Promise<string[]> =>
 			pairArgs(argsOne(a), argsOne(b));
@@ -1127,12 +1127,12 @@ describe("CLI 端到端", () => {
 		it("晚子时提醒只落在命中的一方，且把用户送回排盘方", async () => {
 			// 甲方钟表 23:30、东经 120°（校正量为 0），校正后仍是晚子时；乙方正常。
 			//
-			// ⚠️ 口径**不在 synastry 里选**：提醒必须把用户送回**排盘命令**（同一条 CLI 的
+			// 口径**不在 synastry 里选**：提醒必须把用户送回**排盘命令**（同一条 CLI 的
 			// analyze --late-zi）重排。
 			const t = await cliCmd("synastry", await argsOf({ ...A, time: "23:30" }, B));
-			assert.ok(t.includes("⚠️ 甲方出生时间落在 23:00–23:59"), "应提示甲方落在晚子时");
+			assert.ok(t.includes("甲方出生时间落在 23:00–23:59"), "应提示甲方落在晚子时");
 			assert.ok(t.includes("重排"), "应把用户送回排盘命令用晚子时口径重排");
-			assert.ok(!t.includes("⚠️ 乙方出生时间"), "乙方不在晚子时，不应被提示");
+			assert.ok(!t.includes("乙方出生时间"), "乙方不在晚子时，不应被提示");
 		});
 
 		it("夫妻宫空宫时，断语改用借自对宫的主星", async () => {
@@ -1164,14 +1164,14 @@ describe("CLI 端到端", () => {
 	// 这一组**刻意不造独立预言机**：载荷就是那份 md，不存在第二条独立路径，硬造只会生产一份
 	// 需要同步的副本。它守的是「搬走了、搬全了、搬到位了」这三件事。
 	//
-	// ⚠️ 该 md **不被任何运行时路径读取** —— 读它的只有本组用例与 synastry 的 `selftest`。
+	// 该 md **不被任何运行时路径读取** —— 读它的只有本组用例与 synastry 的 `selftest`。
 	describe("合盘方法论参考文档", () => {
 		const GUIDE = resolve(SKILL_ROOT, "references/synastry-guide.md");
 
 		it("评分标准五档按源序齐全，方法论正文完整", () => {
 			const md = readFileSync(GUIDE, "utf8");
 
-			// ⚠️ 不复刻正文：这份 md 就是正文的唯一副本，把五档判词再抄进测试等于生产第二份
+			// 不复刻正文：这份 md 就是正文的唯一副本，把五档判词再抄进测试等于生产第二份
 			// 需要手工同步的副本。故这里守**结构**（档位、源序、非空、章节数）与**内容锚点**，
 			// 改判词不会红，删档位 / 截断正文才会。
 			const tiers = ["五星", "四星", "三星", "二星", "一星"];
@@ -1232,7 +1232,7 @@ describe("CLI 端到端", () => {
 				longitude: 120,
 			};
 			const direct = generateChart({ ...birth });
-			// ⚠️ 这条必须走**真子进程**（cliReal）：它盯的是「测试进程内的内核」与「真实 CLI 子进程」不漂移。
+			// 这条必须走**真子进程**（cliReal）：它盯的是「测试进程内的内核」与「真实 CLI 子进程」不漂移。
 			//    走进程内 cliJson 会退化成「进程内 ≡ 进程内」，失去防漂移意义。
 			const viaCli = JSON.parse(
 				await cliReal([
@@ -1557,7 +1557,7 @@ describe("CLI 端到端", () => {
 				["--date", "1990-05-15", "--branch", "5", "--gender", "male", "--liuyue", "abc"],
 			] as string[][]) {
 				const stderr = await cliFails(args);
-				// ⚠️ 报错点名的是**归一后的英文主名**（--liunian → --yearly，引擎别名归一）
+				// 报错点名的是**归一后的英文主名**（--liunian → --yearly，引擎别名归一）
 				const flag = args.includes("--liunian") ? "--yearly" : "--monthly";
 				assert.ok(
 					stderr.includes(flag),
@@ -1902,7 +1902,7 @@ describe("CLI 端到端", () => {
 				t.includes("overview") && t.includes("love") && t.includes("parents"),
 				"应列出全部主题 key"
 			);
-			// ⚠️ 下面两条是**曾经真实漏过**的护栏（2026-10-12 修 bug 时补记）：
+			// 下面两条是**曾经真实漏过**的护栏（2026-10-12 修 bug 时补记）：
 			// 表头那行原本写成 `"${Object.keys(TOPIC_LABEL).length} 个主题…"` —— **双引号**，
 			// 于是不插值、字面输出 `${Object.keys(TOPIC_LABEL).length}` 给用户看。
 			// 当时 571 项测试 + typecheck + selftest **全绿**，因为原断言只查主题 key 是否出现，
@@ -2128,7 +2128,7 @@ describe("CLI 端到端", () => {
 		it("cities 命令已删：未知命令并列出可用命令", async () => {
 			// spec §3.1 城市经纬度查询命令退役（数据表保留，--city 容错解析在用）。
 			// 查城市的正路从此是 `astrology --city <名>`（解析结果见【出生地解析】节）。
-			// ⚠️ 真子进程：未知命令的报错发生在命令分发层，进程内快捷路径不覆盖它。
+			// 真子进程：未知命令的报错发生在命令分发层，进程内快捷路径不覆盖它。
 			const { stderr } = await execFileAsync("node", [
 				CLI_PATH,
 				"cities",
@@ -2171,7 +2171,7 @@ describe("CLI 端到端", () => {
 
 	// ── knowledge 古籍检索 ──
 	describe("knowledge 古籍检索（searchClassics 分支）", () => {
-		// ⚠️ 古籍内核在根 `scripts/corpus/`，`@/corpus` 别名可达 ——
+		// 古籍内核在根 `scripts/corpus/`，`@/corpus` 别名可达 ——
 		//    与其他内核模块同一加载口径。本组测的是**古籍文本本身**（分词、limit 截断、
 		//    snippet 窗口）。
 		/** 加载古籍语料层。 */

@@ -20,10 +20,10 @@
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-// ⚠️ 带 `.ts` 扩展名，且 boot-hooks.ts 只依赖 `node:` 内置 —— 故本行在解析钩子注册之前
+// 带 `.ts` 扩展名，且 boot-hooks.ts 只依赖 `node:` 内置 —— 故本行在解析钩子注册之前
 //    就能被 Node 的原生类型擦除加载。改动本行前先读 boot-hooks.ts 的顶部注释。
 //
-// ⚠️ 内核在仓库根 scripts/（单 skill 形态：仓库根 = skill 根）。本行是**字面相对路径**，
+// 内核在仓库根 scripts/（单 skill 形态：仓库根 = skill 根）。本行是**字面相对路径**，
 //    不受解析钩子照顾 —— 挪内核时它是会静默失效的方向之一（另一个是 tools/ 下同样写死路径的两处）。
 import { installHooks, loadFailureHint, makeLoader, pickRoot } from "../../scripts/boot-hooks.ts";
 
@@ -82,7 +82,7 @@ export const load = makeLoader(ROOT, ROOT_LABEL, f => {
 // 返回类型用 `typeof import("@/…")` 静态锚定：tsconfig 的 paths 让 tsc 把 `@/` 解析到
 // 仓库根 scripts/ 下的真实模块（从而拿到**真实导出签名**，内核签名变了这里跟着红）；
 // 运行时该类型整体擦除，实际加载仍走上面的动态 import + 解析钩子。
-// ⚠️ `load<T>()` 是字符串动态导入，tsc 本不检查 —— 类型锚定全靠这里的 typeof import，
+// `load<T>()` 是字符串动态导入，tsc 本不检查 —— 类型锚定全靠这里的 typeof import，
 //    这正是 CLI 引导层同款模式（详见 AGENTS.md「CLI 如何既自举又拿到内核类型」）。
 /** 加载排盘内核（`scripts/algorithm.ts`），类型由 `typeof import` 锚定。 */
 export const loadAlgorithm = () => load<typeof import("@/algorithm")>("@/algorithm");

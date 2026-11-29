@@ -186,8 +186,8 @@ export const SCHOOLS: Record<SchoolId, SchoolAdapter> = {
 - **Status**：Accepted
 - **Context**：未来增长是知识内容，非新排盘领域/多宿主。用户已确认"单 skill 内扩展"。
 - **Decision**：插件以**仓库内目录 + 注册表**形式存在，不拆 npm 子包、不引插件市场。
-- **Consequences**：✅ 守住"拷贝 + `npm install`"分发；typecheck 可静态验证插件完整性。
-  ❌ 插件不能与主仓独立版本化/独立发布（当前不需要）。
+- **Consequences**：守住"拷贝 + `npm install`"分发；typecheck 可静态验证插件完整性。
+  插件不能与主仓独立版本化/独立发布（当前不需要）。
 
 ### ADR-002 · 插件用"清单注册"而非文件系统自动发现
 
@@ -195,9 +195,9 @@ export const SCHOOLS: Record<SchoolId, SchoolAdapter> = {
 - **Context**：项目无构建步骤，`@/` 钩子在运行时解析；已有 `ALL_SKILLS`（磁盘推导）与
   `COMMAND_TABLE`（静态注册）两套先例。
 - **Decision**：每个插件层用一个 `registry.ts` 显式 `import` 各插件模块；新增插件 = 加一行。
-- **Consequences**：✅ 与"单点声明真相源"哲学一致；typecheck 兜底（漏注册即报错）；
+- **Consequences**：与"单点声明真相源"哲学一致；typecheck 兜底（漏注册即报错）；
   `selftest` 可逐项断言"注册表声明 ⊆ SKILL.md 提到的源"。
-  ❌ 比 glob 自动发现多一行样板（可接受，且这正是你们已有的取舍）。
+  比 glob 自动发现多一行样板（可接受，且这正是你们已有的取舍）。
 
 ### ADR-003 · 排盘内核与知识内容严格分层，内容扩展不触碰内核
 
@@ -205,8 +205,8 @@ export const SCHOOLS: Record<SchoolId, SchoolAdapter> = {
 - **Context**：90% 增长是内容；当前加内容要改 `analysis/data.ts` 与 `cli/knowledge/*`。
 - **Decision**：内核只暴露纯函数供插件消费；插件层禁止反向依赖 CLI、禁止修改内核模块状态。
   三层拆分的 `data/` 只放**跨流派共享**的底座数据（干支/四化/亮度），**流派特有**内容归插件。
-- **Consequences**：✅ 内核回归（`selftest` 排盘段 / `npm test`）在加内容时**完全不必重跑**；
-  内容漂移被关进插件自身的断言组。❌ 内核接口需先稳定（见路线图 Phase 0）。
+- **Consequences**：内核回归（`selftest` 排盘段 / `npm test`）在加内容时**完全不必重跑**；
+  内容漂移被关进插件自身的断言组。内核接口需先稳定（见路线图 Phase 0）。
 
 ### ADR-004 · 流派作为一等扩展点，引文守卫随流派
 
@@ -214,8 +214,8 @@ export const SCHOOLS: Record<SchoolId, SchoolAdapter> = {
 - **Context**：现行引文守卫只认倪师、核对表只有 `annotations.ts`；多流派会使归属错乱。
 - **Decision**：`SchoolAdapter` 自带 `citationRoots`；`citations.test.ts` 改为按流派分别扫描各自
   插件目录，核对表随插件走，不再有全局单一核对表。
-- **Consequences**：✅ 加流派不污染倪师引文纪律；绊线语义从"硬编码字段"升级为"适配器声明"。
-  ❌ 引文守卫需重构为按流派分派（工程量中等，见 Phase 3）。
+- **Consequences**：加流派不污染倪师引文纪律；绊线语义从"硬编码字段"升级为"适配器声明"。
+  引文守卫需重构为按流派分派（工程量中等，见 Phase 3）。
 
 ---
 

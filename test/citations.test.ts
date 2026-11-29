@@ -25,7 +25,7 @@
 // 守卫的受众本就是**改内核的开发者**而非拷走 skill 的用户（`test/` 不随 skill 分发），
 // 这是它该在的位置。
 //
-// ⚠️ 本文件只写 `mkdtemp` 造的临时树，对本仓**只读不写**。
+// 本文件只写 `mkdtemp` 造的临时树，对本仓**只读不写**。
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -38,7 +38,7 @@ import {
 	scanMarkdownCitations,
 } from "./lib/citation-guard.ts";
 import { ALL_SKILLS, REPO_ROOT, SOURCE_SKILL, skillDir } from "./lib/skills.ts";
-// ⚠️ 核对表是**唯一一份数据资产**，它留在内核里 —— 数据留原地，逻辑搬到测试侧。
+// 核对表是**唯一一份数据资产**，它留在内核里 —— 数据留原地，逻辑搬到测试侧。
 import { ANNOTATIONS } from "../scripts/corpus/data/annotations.ts";
 import { SCHOOLS, SCHOOL_IDS } from "../scripts/school/registry.ts";
 
@@ -49,7 +49,7 @@ import { SCHOOLS, SCHOOL_IDS } from "../scripts/school/registry.ts";
  * 刻意不硬编码：核对表里的条目会被增删，写死的样本迟早指向一条已被改归属的引文，
  * 那时「违例抓得到」的用例会变成假红 —— 而它的失败信息会指向守卫，不是指向样本本身。
  *
- * ⚠️ 必须**筛出带引号的那类**条目：核对表的 `text` 是整句引用（带「倪师说」前缀与
+ * 必须**筛出带引号的那类**条目：核对表的 `text` 是整句引用（带「倪师说」前缀与
  * 引文核心的形态），但并非每条都带引号 —— 实测第一条 suspect 是
  * 「紫微斗数分析数据库 — 倪海厦三合派体系」这样的**标题句**，直接取 `[0]` 会得到空样本，
  * 而空样本会让「违例抓得到」退化成「什么都没抓到也是对的」。
@@ -320,7 +320,7 @@ describe("引文守卫：按流派分派（每校扫各自 citationRoots）", ()
 	});
 
 	it("全流派零违例：没有未核实引文仍冒充倪师原话", () => {
-		// ⚠️ 这条是**内容**断言，上面两条是**结构**断言，缺一不可：单独看这条，一个什么都没
+		// 这条是**内容**断言，上面两条是**结构**断言，缺一不可：单独看这条，一个什么都没
 		// 扫到的守卫也会通过。三者的失败信息各自指向不同的故障，不要合并成一条。
 		const bad = SCANS.flatMap(s => s.violations.map(v => `${s.school}@${s.root}: ${v}`));
 		assert.deepEqual(

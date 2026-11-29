@@ -28,17 +28,17 @@ import {
  * 夫妻宫桃花孤克星；方法论与评分标准**不在本命令输出里**，末尾留一行指针指向
  * `references/synastry-guide.md`（恒定静态文本，按需读取）。
  *
- * ⚠️ 任一方 `lateZi.candidate` 为真且 `applied` 为假时单独提示：那份盘按**当日早子时**
+ * 任一方 `lateZi.candidate` 为真且 `applied` 为假时单独提示：那份盘按**当日早子时**
  * 口径排，若改用晚子时（算次日）重排，该方命盘会整体改变，合盘结论需重跑。本命令
  * 只**转述**排盘方给的这两个标记，不自己重算真太阳时。
  *
- * ⚠️ 真实出生日期取自 `chart.birthInfo`（排盘方按真太阳时跨午夜调整过的那一份），
+ * 真实出生日期取自 `chart.birthInfo`（排盘方按真太阳时跨午夜调整过的那一份），
  * 真太阳时校正说明取自 `basis.note` —— 两者都来自那份 JSON，本命令一个字都不重算。
  */
 export function cmdSynastry(args: CliArgs): string {
 	// --charts：逗号分隔的**恰好两个**文件路径（甲先乙后）。本命令不排盘，
 	// 两份盘都得由排盘命令的 --json 产出（spec §2.3；a-/b- 前缀已退役）。
-	// ⚠️ 缺失或份数不对时报错，而**不是**回退去读出生信息 —— 那种回退会让本命令悄悄又
+	// 缺失或份数不对时报错，而**不是**回退去读出生信息 —— 那种回退会让本命令悄悄又
 	//    变成排盘方（回退路径无人测，必然腐坏）。见 docs/code/cli-commands.md。
 	if (typeof args.charts !== "string") {
 		throw new Error(
@@ -119,7 +119,7 @@ export function cmdSynastry(args: CliArgs): string {
 		["乙", B],
 	] as const) {
 		if (side.lateZi.candidate && !side.lateZi.applied) {
-			out.push(`⚠️ ${label}方出生时间落在 23:00–23:59（晚子时），这份盘按当日早子时口径排。`);
+			out.push(`${label}方出生时间落在 23:00–23:59（晚子时），这份盘按当日早子时口径排。`);
 			out.push(
 				`   若该方确为 23:00 后出生、需按晚子时（算次日）口径，请回排盘命令` +
 					`重排${label}方 —— 该方命盘会整体改变，合盘结论随之作废，须重跑本命令。`
@@ -238,7 +238,7 @@ export function cmdSynastry(args: CliArgs): string {
 	out.push("");
 	// 评分标准与完整方法论是**恒定静态文本**（曾占本命令输出 78%），现住在
 	// `references/synastry-guide.md`，此处只留指针。
-	// ⚠️ 指针文案**不得**出现「【评分标准】」/「【完整方法论】」这两个块标题：
+	// 指针文案**不得**出现「【评分标准】」/「【完整方法论】」这两个块标题：
 	//    test/cli.test.ts 的绊线正盯这两个字面量，引用了就是自己踩自己
 	//    （见 docs/code/cli-commands.md）。
 	out.push("评分标准与方法论已移至 references/synastry-guide.md（按需读取，不由本命令输出）。");

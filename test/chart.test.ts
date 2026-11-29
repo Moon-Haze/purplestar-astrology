@@ -6,13 +6,13 @@
 // 本项目 generateChart() 输出比 toolkit 样本，逐字段全等。
 // 基准由 db/dataset 经本仓内核直生成（v4 同源）——以此固化内核行为。
 //
-// ⚠️ **亮度不对拍**（2026-10 切换）：亮度已由文墨 SB 表覆写
+// **亮度不对拍**（2026-10 切换）：亮度已由文墨 SB 表覆写
 //    （XD2 默认，见 scripts/wenmo-brightness.ts），与 iztro 快照不可比；
 //    正确性由 test/invariants.test.ts「文墨亮度表」组保障。其余字段
 //    （星名/type/mutagen/宫位/大限/借宫）全量比对，白名单外任何
 //    差异即失败（白名单保留、清单现空，见 test/lib/compare.ts）。
 //
-// ⚠️ 本测试是**回归锁定/跨版本差分**，非独立正确性证明：样本同源
+// 本测试是**回归锁定/跨版本差分**，非独立正确性证明：样本同源
 //    （都调 iztro bySolar），同错处测不出。详见 test/README.md。
 import { describe, it, test } from "node:test";
 import assert from "node:assert/strict";

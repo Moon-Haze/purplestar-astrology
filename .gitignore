@@ -11,7 +11,7 @@ node_modules/
 
 # ── 上游参照仓库（只读快照，不入版本控制）────────────────
 # 快照当前不在工作区，规则作为防护保留，勿删。
-# ⚠️ 核查用 find / stat / du，勿用 ls —— 本机 ls 是带 --git-ignore 的
+# 核查用 find / stat / du，勿用 ls —— 本机 ls 是带 --git-ignore 的
 #    eza 别名，会把目录显示成空的（2026-09-25 曾据此误判「语料已丢失」）。
 reference/
 

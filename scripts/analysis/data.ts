@@ -1,7 +1,7 @@
 /**
  * 分析数据库的数据层 —— 类型、映射表与论断文案（「是什么」，不含「怎么算」）。
  *
- * ⚠️ 依赖：无（内部不引用 BRANCHES / STEMS，故本模块可独立成型、可单测）——
+ * 依赖：无（内部不引用 BRANCHES / STEMS，故本模块可独立成型、可单测）——
  *    这是被人依赖的约束，不要为一张映射表破例引类型。
  *
  * 收录内容清单与主题注册表的两个消费者、单一真相源收编史，见 docs/code/analysis.md。
@@ -1665,10 +1665,10 @@ export const BRANCH_MIGRATION_EXEMPT: Record<string, string> = {
 /**
  * 主题键 —— 运行时**主题注册表**的唯一定义处。{@link TopicKey} 由它推出。
  *
- * ⚠️ **它有两个消费者，角色不同，不能混用**：运行时语义（元数据派生表、CLI `--topic`
+ * **它有两个消费者，角色不同，不能混用**：运行时语义（元数据派生表、CLI `--topic`
  *    分发、测试断言）用本数组；数据集物理列语义必须走 {@link STORAGE_TOPIC_KEYS} ——
  *    后者含无独立列的别名视图主题，用错会让拼 SQL 的地方报 `column not found`。
- * ⚠️ 对 {@link STORAGE_TOPIC_KEYS} 而言，**增删顺序等于改存储格式**：已入库的 parquet
+ * 对 {@link STORAGE_TOPIC_KEYS} 而言，**增删顺序等于改存储格式**：已入库的 parquet
  *    会与新代码的列对不上，要改必须同时重建数据集（`npm run build:db`）。
  *
  * 两消费者分离史与单一真相源收编过程，见 docs/code/analysis.md。
@@ -1698,7 +1698,7 @@ export type TopicKey = (typeof TOPIC_KEYS)[number];
 // keyPalaces / suggestions + `SUMMARY_TOPICS`）统一收进 `TOPIC_DEFS`，下方 8 张具名表
 // 改为由它派生。**加一个主题 = 只在 TOPIC_DEFS 加一个条目**（断语内容住本表，
 // 生成管线与 `LOADERS` 注册表已随断语手册下线退役）。
-// ⚠️ 与执行计划 §4 的偏差及「为何不造 13 个 TopicProvider 文件」的论证，见
+// 与执行计划 §4 的偏差及「为何不造 13 个 TopicProvider 文件」的论证，见
 //    docs/code/analysis.md。
 
 /** 年干四化·全局关键宫位解读的单条。 */
@@ -2178,7 +2178,7 @@ export const SUMMARY_TOPICS: ReadonlySet<TopicKey> = new Set(
 
 // ─── 综合建议推算：模板句与降级收束（change dynamic-topic-suggestions）──────
 // 建议 = 确定性推算（信号选择 + 槽位填充），取代与命盘无关的静态三条。
-// ⚠️ TOPIC_DEFS[].suggestions 的静态三条**保留退役**：`grades.ts` 有三条引语档案
+// TOPIC_DEFS[].suggestions 的静态三条**保留退役**：`grades.ts` 有三条引语档案
 //    挂在它的下标上（overview[2] / health[2] / move[1]），表即档案，不删。
 
 /** 一条建议模板：`kind` 是信号槽，`text` 内的 `{star}` `{palace}` `{dxPalace}` `{huaStar}` `{huaPalace}` 由推算层填充。 */
@@ -2485,7 +2485,7 @@ export const TOPIC_SUGGESTION_DECADAL: Record<"self" | "same" | "oppo" | "none",
  * `contentKey` 就是**内容复用**的声明（`study` 复用 `career` 的 `guanLu`）——
  * 复用即同一份内容，故它**没有独立的存储列**，也不该有。
  *
- * ⚠️ 加一个别名视图主题曾会让所有拼 SQL 的地方报 `column not found`（`TOPIC_KEYS`
+ * 加一个别名视图主题曾会让所有拼 SQL 的地方报 `column not found`（`TOPIC_KEYS`
  *    同时当过「注册表」与「列清单」）；现在两个角色各自有常量，{@link STORAGE_TOPIC_KEYS}
  *    是列侧。完整论证见 docs/code/analysis.md。
  */
@@ -2505,11 +2505,11 @@ export const TOPIC_CONTENT_SOURCE: Record<TopicKey, TopicKey> = (() => {
 /**
  * **数据集 `topics` 表的物理列集合**（顺序即列序）—— 内容源去重后的主题序列。
  *
- * ⚠️ 所有拼 SQL、按列取值的地方必须用它，**不能**用 {@link TOPIC_KEYS}：
+ * 所有拼 SQL、按列取值的地方必须用它，**不能**用 {@link TOPIC_KEYS}：
  * 后者含无独立列的别名视图主题（如 `study`），用它会让查询报 `column not found`。
  * 反之，运行时注册表语义（主题清单、CLI 分发）用 {@link TOPIC_KEYS}。
  *
- * ⚠️ **增删顺序等于改存储格式**：已入库的 parquet 会与新代码的列对不上，
+ * **增删顺序等于改存储格式**：已入库的 parquet 会与新代码的列对不上，
  * 要改必须同时重建数据集（`npm run build:db`）。
  */
 export const STORAGE_TOPIC_KEYS: readonly TopicKey[] = [
@@ -2538,14 +2538,14 @@ export const STAR_BRIEF: Record<string, string> = {
 /**
  * 疾厄主轴：十二地支宫 → 脏腑（倪师《天纪 05》疾厄篇口径）。
  *
- * ⚠️ 映射唯一依据是倪师原话引用的《内经》歌诀（B 站 BV1KJsLekEfA p3 §11 @00:45:45
+ * 映射唯一依据是倪师原话引用的《内经》歌诀（B 站 BV1KJsLekEfA p3 §11 @00:45:45
  *    逐字可溯）：「肺寅大卯胃辰宫，脾巳心午小未中，申膀酉肾心包戌，亥焦子胆丑肝通。」
  *    —— 按宫位**地支**查脏腑。旧表的「地支五行 → 传统脏腑」推演版与此是两套映射
  *    （十二宫中八宫错位，如卯=大肠 vs 旧表肝胆），2026-11-21 按歌诀逐宫重写。
  *    子宫倪师原话「子时开胆」，另说膀胱（语料原文注记）。advice 为通用养生参考
  *    （自撰，非倪师口径）。
  *
- * ⚠️ 倪师真法三层（语料 05-illness「核心方法论(重大修正)」章节，逐条带回放）：
+ * 倪师真法三层（语料 05-illness「核心方法论(重大修正)」章节，逐条带回放）：
  *    ① 疾厄宫**星曜**断病「参考可以，真批没有用」；② 真批先看**整个通盘**找最差的
  *    宫（「两个宫都差，肝肾一起病」）；③ 最差宫的脏腑按本表（歌诀）查。
  *    消费方 views/health.ts（唯一使用点）。
@@ -2822,7 +2822,7 @@ export interface AnalysisOptions {
 // （大限段与流年段各写一遍），改了其中一处不会有任何东西发现。按本模块「类型 + 映射表
 // + 论断文案」的定位收归于此，`./index` 只留推算。
 //
-// ⚠️ 四化键一律写成**字面量联合**而非引 `../types` 的 `Mutagen`：本模块开篇声明的
+// 四化键一律写成**字面量联合**而非引 `../types` 的 `Mutagen`：本模块开篇声明的
 // 「依赖：无」是条被人依赖的约束（可独立成型、可单测），为一张映射表破例不值当。
 // 收归过程见 docs/code/analysis.md。
 

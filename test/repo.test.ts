@@ -12,13 +12,13 @@
 //   三、骨架接线（SKILL.md ↔ references/ 双向一致）
 //   四、解析钩子的候选序（boot-hooks.ts 的 `.` 与 `@/` 两条分支）
 //
-// ⚠️ **引文守卫不在这里**，它住在 [citations.test.ts](citations.test.ts)：
+// **引文守卫不在这里**，它住在 [citations.test.ts](citations.test.ts)：
 // 引文扫描在 test/ 里**一处扫全仓**，源与合盘的断语库都覆盖，没有各扫各的盲区。
 //
-// ⚠️ **skill 之间没有派生关系**：每个 skill 都是普通 skill —— 文件就是它自己的实现，
+// **skill 之间没有派生关系**：每个 skill 都是普通 skill —— 文件就是它自己的实现，
 // 读代码的人不必先问「这是源还是副本」。
 //
-// ⚠️ **保留的两组真守卫**，删了就丢：
+// **保留的两组真守卫**，删了就丢：
 //   · skill 自包含与 `type: module` —— 保证每个 skill 仍可单独拷进 `~/.claude/skills/` 直接跑；
 //   · 解析钩子候选序 —— 它测的是**源**的 `boot-hooks.ts`，而源仍用 `@/` 别名与省略扩展名。
 //
@@ -29,10 +29,10 @@
 // README 里有一行、在 LAYERS 里有一条。README 是文档不是构建产物，派不出单一来源，
 // 所以只能双向断言。
 //
-// ⚠️ 两侧各自盯得住的失效不同，不可互相替代：`lib/run.ts` 的对账告警（分层合计 ≠
+// 两侧各自盯得住的失效不同，不可互相替代：`lib/run.ts` 的对账告警（分层合计 ≠
 // node:test 官方总计）**只打印一行、不影响退出码**，`npm test` 照旧绿；本层把它变成红。
 //
-// ⚠️ 本文件只写 mkdtemp 造的临时树，对本仓只读不写（读 README、run.ts 与各 SKILL.md 的源码文本）。
+// 本文件只写 mkdtemp 造的临时树，对本仓只读不写（读 README、run.ts 与各 SKILL.md 的源码文本）。
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -52,9 +52,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import type { ResolveHookSync } from "node:module";
 
 import { ALL_SKILLS, CHART_LIKE, SOURCE_SKILL, skillDir } from "./lib/skills.ts";
-// ⚠️ 字面相对路径，带 `.ts` 扩展名，理由同 lib/loader.ts 的同一行：boot-hooks.ts 只依赖
+// 字面相对路径，带 `.ts` 扩展名，理由同 lib/loader.ts 的同一行：boot-hooks.ts 只依赖
 //    `node:` 内置，故可在解析钩子注册之前被 Node 的原生类型擦除加载。
-// ⚠️ 内核在仓库根 scripts/，挪内核时本行会静默失效。
+// 内核在仓库根 scripts/，挪内核时本行会静默失效。
 import { makeResolveHook } from "../scripts/boot-hooks.ts";
 // kit 是叶子模块（运行时只依赖 node: 内置，`../args` 是被擦除的类型导入），可静态引入。
 import { skipUnlessRepo } from "../scripts/cli/selftest/kit.ts";
@@ -233,7 +233,7 @@ describe("仓库自洽（登记一致性 / skill 自包含 / 骨架接线）", (
 		// `import` 语法当场报错 —— 而根 package.json 里明明写着 type: module，症状看起来像是
 		// 「根配置被忽略了」，排查方向会被整个带偏（源 skill 的 package.json 正是拆分时新建的）。
 		//
-		// ⚠️ 这条**尤其重要**：`.ts` 若靠解析钩子加载，钩子与
+		// 这条**尤其重要**：`.ts` 若靠解析钩子加载，钩子与
 		// type 字段无关；若改走 Node 原生类型擦除，type 一错当场崩。
 		const bad: string[] = [];
 		for (const name of ALL_SKILLS) {
@@ -267,7 +267,7 @@ describe("仓库自洽（登记一致性 / skill 自包含 / 骨架接线）", (
 			["宫干自化", "体系硬约束：三合派，不用飞星派工具"],
 			["虚岁", "其他已知事实：年龄一律虚岁"],
 		];
-		// ⚠️ 先确认真有条目声明了 `chartLike`。少了这一步，下面的检查会在一份空清单上跑完
+		// 先确认真有条目声明了 `chartLike`。少了这一步，下面的检查会在一份空清单上跑完
 		// 并全绿 —— 一条恒真的守卫比没有守卫更坏，它会被当成保障。
 		assert.ok(
 			CHART_LIKE.length > 0,
@@ -302,7 +302,7 @@ describe("仓库自洽（登记一致性 / skill 自包含 / 骨架接线）", (
 		// - 链接指向不存在的文件 → 还算可见（助手去读时会失败），但已白费一次往返
 		// - `references/` 下有文件没被链接 → **完全静默**，加文件的人以为写完了
 		//
-		// ⚠️ 本条守的只是「骨架与细则的**接线**」，与内容对不对无关 —— 链接过去了而内容写错了，
+		// 本条守的只是「骨架与细则的**接线**」，与内容对不对无关 —— 链接过去了而内容写错了，
 		// 断言一无所知，那是 review 的事。
 		const problems: string[] = [];
 		for (const name of ALL_SKILLS) {

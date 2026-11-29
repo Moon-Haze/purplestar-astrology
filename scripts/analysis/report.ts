@@ -1,7 +1,7 @@
 /**
  * 与 {@link ./index|getTopicAnalysis} 平级（Markdown）。
- * ⚠️ 只编排不算命：建一次 {@link makeContext}，各 `renderXxx` 行按小节序拼；性别经各 view `selectGender` 投影。
- * ⚠️「经典出处」引文由 CLI 查古籍经 `options.citations` 递入，不引古籍库 —— 保持「排盘内核不依赖古籍域」。
+ * 只编排不算命：建一次 {@link makeContext}，各 `renderXxx` 行按小节序拼；性别经各 view `selectGender` 投影。
+ * 「经典出处」引文由 CLI 查古籍经 `options.citations` 递入，不引古籍库 —— 保持「排盘内核不依赖古籍域」。
  * 剥头 / 小节流 / html 两节省略理由见 docs/code/analysis.md。
  * @file 与 {@link ./index|getTopicAnalysis} 平级的第二编排器（Markdown）
  * @packageDocumentation
@@ -55,7 +55,7 @@ export type ReportOptions = AnalysisOptions & {
 /**
  * 叶子 view 行 → 报告块。
  * @remarks 剥首 `**【…】**` 头，子块头转 `####`（强调行不能当标题）。
- * ⚠️ 无头输出按原行装配（标题与自带头并存是应被看见的漂移）。
+ * 无头输出按原行装配（标题与自带头并存是应被看见的漂移）。
  * @param lines - 叶子 view 输出行
  * @returns 新行数组：剥首空行与首节头，其余 `**【…】**` 改 `####`；不改入参
  */
@@ -166,7 +166,7 @@ export function getDecadalSection(chart: ZiweiChart): string {
  * @param options - 视角等 {@link AnalysisOptions} + `citations`（缺省该节省略）
  * @returns 一节 Markdown（`## 主题名（主宫 · 主星）` 开头）；主宫找不到返兜底提示
  * @remarks 小节序参照 html 版。
- * ⚠️ html 版「主辅煞组合精细论断」「天纪溯源·时间码」两节数据不在本仓，不臆造、省略。
+ * html 版「主辅煞组合精细论断」「天纪溯源·时间码」两节数据不在本仓，不臆造、省略。
  */
 export function getTopicReport(
 	chart: ZiweiChart,
@@ -201,7 +201,7 @@ export function getTopicReport(
 	// 取材 ../overview-material（同 views/overview.ts 单点），不加【】头
 	// 即「总览」三层次；辅助宫（兄弟/子女/迁移/交友/田宅/福德/父母）三样都没有则整段省略
 
-	// ⚠️ personality 跳过 mods/geju：与命格总览同主宫（命宫），注入行逐字相同，连读即纯冗余
+	// personality 跳过 mods/geju：与命格总览同主宫（命宫），注入行逐字相同，连读即纯冗余
 	// （板块总览唯一，spec report-assembly）；仅 --report
 
 	const overviewLines: string[] = [];

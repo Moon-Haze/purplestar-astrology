@@ -10,7 +10,7 @@
  * 60-方法/体系口径.md、90-模板/）脚本**绝不触碰**——重导只清空并重建
  * 「托管目录」，手写页与托管目录互不重叠，见 MANAGED_DIRS / HAND_FILES。
  *
- * ⚠️ 来源与许可：倪师判语出自 nihai-tianji-corpus（CC BY-NC-SA 4.0，非商业、
+ * 来源与许可：倪师判语出自 nihai-tianji-corpus（CC BY-NC-SA 4.0，非商业、
  * 相同方式共享、须署名），voice 课程笔记为 AI 总结需甄别——每篇产物 frontmatter
  * 均带来源与许可标注，勿删。
  *
@@ -102,7 +102,7 @@ interface Entry {
 	section: number;
 	/** 起始时间文本（语料库原样透出，形如 `00:26:02`）；出处行原样展示，回放链接的时间参数另行换算 */
 	t_hms: string;
-	/** 考据标注（字幕错字裁决留痕等）；非空时在条目末尾追加「⚠️ 勘误」 */
+	/** 考据标注（字幕错字裁决留痕等）；非空时在条目末尾追加「勘误」 */
 	note: string;
 	/** B 站视频号（BV 号），与 part 一起构成回放直链 */
 	bvid: string;
@@ -228,7 +228,7 @@ function entryBlock(e: Entry): string {
 		.filter(Boolean)
 		.map(s => `> ${s}`)
 		.join("\n");
-	return `${quote}\n>\n${cite}${e.note ? `\n>\n> ⚠️ 勘误：${e.note}` : ""}`;
+	return `${quote}\n>\n${cite}${e.note ? `\n>\n> 勘误：${e.note}` : ""}`;
 }
 
 /**

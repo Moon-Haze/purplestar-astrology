@@ -191,7 +191,7 @@ export function palaceHasMutagen(palace: Palace, hua: Mutagen): boolean {
  * @param hua
  * @returns
  * @remarks {@link palaceHasMutagen}、{@link palaceHasMutagen}：「再会化科」「三方有化禄或化权」
- * 「四宫里有没有」⚠️ `has` 恒假。
+ * 「四宫里有没有」`has` 恒假。
  */
 export function sanFangHasMutagen(chart: ZiweiChart, hua: Mutagen): boolean {
 	return getSurroundPalaces(chart).some(p => palaceHasMutagen(p, hua));

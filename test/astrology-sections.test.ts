@@ -12,7 +12,7 @@
 //     与守卫链（monthly/daily/hourly 须配 mutagen 层级）—— 接线改了这里先红；
 //  2. --decadal / --ages 经 cmdAstrology 端到端可用（计划 §3 复核指出的覆盖缺口）。
 //
-// ⚠️ `@/` 别名只在 loader.ts 的 load() 内解析（全局未注册 loader），故本文件沿用
+// `@/` 别名只在 loader.ts 的 load() 内解析（全局未注册 loader），故本文件沿用
 // kernel-contract 的 load() 范式取 `@/` 模块，不写运行时裸 `@/` import。
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";

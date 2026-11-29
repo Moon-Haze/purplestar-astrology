@@ -8,7 +8,7 @@ import {
 
 export type { BrightnessSchool };
 
-// ⚠️ 2026-11-21（评审 N3 / change 2026-11-21-brightness-knob-retire）：上游同款的
+// 2026-11-21（评审 N3 / change 2026-11-21-brightness-knob-retire）：上游同款的
 //    setBrightnessSchool / getBrightnessSchool / currentSchool 三件套已退役 —— 唯一合法
 //    调用者类（插件层）被 extensibility spec 禁止修改内核模块状态（wenmo-nishi 注释
 //    自证不调用），生产消费恒走默认值：零消费旋钮是假想 seam 的机制半边。

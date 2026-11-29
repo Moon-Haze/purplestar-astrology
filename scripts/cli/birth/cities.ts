@@ -2,9 +2,9 @@
  * 中国城市经纬度表 —— **真太阳时经度校正**的查表数据源（**纯数据文件**：只有
  * 「省级行政区 → 城市名 + 经度」，不含任何逻辑，检索与容错在 `./birth-info`）。
  *
- * ⚠️ 改数据前先读 {@link PROVINCES} 的说明：经度值直接决定真太阳时校正量，
+ * 改数据前先读 {@link PROVINCES} 的说明：经度值直接决定真太阳时校正量，
  *    而校正量足以改变时辰判定（时辰一换，整张盘全变）。
- * ⚠️ 本表住在这里而非单开 `data/`（只有一个消费者）、规模、后缀容错与
+ * 本表住在这里而非单开 `data/`（只有一个消费者）、规模、后缀容错与
  *    `cities[0]` 省会不变量，一并见 docs/code/cli-birth.md。
  *
  * @file 中国城市经纬度表 —— **真太阳时经度校正**的查表数据源（**纯数据文件**：只有
@@ -21,7 +21,7 @@ export interface CityInfo {
 	/**
 	 * 经度，**东经为正**（degrees East）。表内全部为正值，无西经条目。
 	 *
-	 * ⚠️ 用途只有一个：`calcTrueSolar` 用它算 `(经度 − 120) × 4` 分钟的校正量，
+	 * 用途只有一个：`calcTrueSolar` 用它算 `(经度 − 120) × 4` 分钟的校正量，
 	 *    **不参与安星**（见 docs/code/cli-birth.md）。
 	 */
 	longitude: number;
@@ -42,7 +42,7 @@ export interface ProvinceInfo {
 	/**
 	 * 该省的城市列表。
 	 *
-	 * ⚠️ **不变量：`cities[0]` 必须是省会**（直辖市则为该市本身）—— `--province` 分支直接
+	 * **不变量：`cities[0]` 必须是省会**（直辖市则为该市本身）—— `--province` 分支直接
 	 *    取 `cities[0].longitude` 并按「按省会 X 计」向用户交代。重排任一省的 `cities`
 	 *    都会静默改变该省的排盘结果（见 docs/code/cli-birth.md）。
 	 */
@@ -55,7 +55,7 @@ export interface ProvinceInfo {
  *
  * 本表只存**简称**，城市名容错由 `./birth-info` 负责（剥行政后缀 → 双向包含、取最短名）；
  * 按地理大区分节只是可读性组织，**不参与任何匹配**。
- * ⚠️ 分节不参与匹配、直辖市为何补分区条目、同名城市的处置，见 docs/code/cli-birth.md。
+ * 分节不参与匹配、直辖市为何补分区条目、同名城市的处置，见 docs/code/cli-birth.md。
  */
 export const PROVINCES: ProvinceInfo[] = [
 	// ─── 直辖市 ───────────────────────────────────────────

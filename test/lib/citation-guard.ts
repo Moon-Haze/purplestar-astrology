@@ -7,7 +7,7 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-// ⚠️ 相对路径写全 `.ts`：Node 类型擦除。
+// 相对路径写全 `.ts`：Node 类型擦除。
 // 表 corpus/data/annotations.ts；import 不自存。
 
 import {
@@ -60,7 +60,7 @@ function collectTsFiles(root: string, dir = ""): string[] {
 /**
  * @param root - 根
  * @returns 违例/已核对/跳过
- * @remarks 「倪海厦 / 倪师…说 / 言 / 警示…：『引文』」比对；scripts/corpus/citation-core.ts。⚠️「零违例」查 `checked`，test/citations.test.ts。
+ * @remarks 「倪海厦 / 倪师…说 / 言 / 警示…：『引文』」比对；scripts/corpus/citation-core.ts。「零违例」查 `checked`，test/citations.test.ts。
  */
 export function scanCitations(
 	root: string,

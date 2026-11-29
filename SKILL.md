@@ -65,7 +65,7 @@ cd <SKILL.md 所在目录> && node scripts/purple-star.ts astrology 2011-06-24 0
 - 若用户确认为 23:00 后出生且要求按传统口径，加 `--late-zi` 重跑，再解读。
 - 用了 `--late-zi` 时，输出里的「农历」栏显示的仍是**出生当日**（即真太阳时校正后的日期，可能与 `--date` 差一天；安星则用其次日），两处相差一天是正常的，不要当成 bug。
 
-⚠️ **不要**在没有提示的情况下自行替用户选口径。选错口径的解读，等于给错人算命。
+**不要**在没有提示的情况下自行替用户选口径。选错口径的解读，等于给错人算命。
 
 ## 工作流
 
@@ -78,7 +78,7 @@ node scripts/purple-star.ts astrology 2011-06-24 07:45 男 杭州
 node scripts/purple-star.ts astrology --date 1999-11-03 --time 15:20 --city 成都 --gender female
 ```
 
-1. **排盘取数** —— `astrology`（四命令合一）默认输出**概览**：基本信息面板（含公历生日 / 命宫 / 身宫 / 紫微落 / 三方四正）+ 口径提示（出生地 / 晚子时）+ 运限速览 + 专题指路。深入全靠**功能参数**：`--pattern` 格局、`--mutagen` 四化（配 `--monthly` 流月）、`--yearly [年]` 流年、`--decadal [虚岁]` 十年大运、`--ages [虚岁]` 小限、`--focus <宫>` 宫盘四项深化、`--palaces` 十二宫逐宫详表、`--topic <key>` 主题论断、`--report` 全盘主题报告（Markdown，13 板块一次出全）—— **专题参数可叠加**（`--info` / `--palaces` / `--topic` / `--report` 是**独占分支**：给出即接管输出，与其余功能参数同给会报错指路；给了专题参数的输出只出口径提示 + 专题详版，基本信息面板 / 运限速览 / 专题指路均不带），全盘解读通常 `--pattern --mutagen --decadal` 一次拿齐。只给农历用 `--lunar`，只知时辰名用 `--branch`。批量排盘可用 `--config <my.json>`（配置是基底，命令行同名参数覆盖；`--template` 生成模板）。⚠️ 完全零输入（出生信息一项不给）时命令不报错，而是以内置虚构示例（2011-06-24 杭州）演示基本信息面板 + 运限速览 + 专题指路 —— 你**绝不可**把这份演示盘当作用户的命盘解读；部分输入则按「缺一问一」向用户补问（`--report` / `--json` / `--palaces` / `--topic` 等输出意图在场时不落演示，照常报错补问）。
+1. **排盘取数** —— `astrology`（四命令合一）默认输出**概览**：基本信息面板（含公历生日 / 命宫 / 身宫 / 紫微落 / 三方四正）+ 口径提示（出生地 / 晚子时）+ 运限速览 + 专题指路。深入全靠**功能参数**：`--pattern` 格局、`--mutagen` 四化（配 `--monthly` 流月）、`--yearly [年]` 流年、`--decadal [虚岁]` 十年大运、`--ages [虚岁]` 小限、`--focus <宫>` 宫盘四项深化、`--palaces` 十二宫逐宫详表、`--topic <key>` 主题论断、`--report` 全盘主题报告（Markdown，13 板块一次出全）—— **专题参数可叠加**（`--info` / `--palaces` / `--topic` / `--report` 是**独占分支**：给出即接管输出，与其余功能参数同给会报错指路；给了专题参数的输出只出口径提示 + 专题详版，基本信息面板 / 运限速览 / 专题指路均不带），全盘解读通常 `--pattern --mutagen --decadal` 一次拿齐。只给农历用 `--lunar`，只知时辰名用 `--branch`。批量排盘可用 `--config <my.json>`（配置是基底，命令行同名参数覆盖；`--template` 生成模板）。完全零输入（出生信息一项不给）时命令不报错，而是以内置虚构示例（2011-06-24 杭州）演示基本信息面板 + 运限速览 + 专题指路 —— 你**绝不可**把这份演示盘当作用户的命盘解读；部分输入则按「缺一问一」向用户补问（`--report` / `--json` / `--palaces` / `--topic` 等输出意图在场时不落演示，照常报错补问）。
 2. **按需深入知识源** —— 需要展开论证时，**能用 CLI 命令查的优先用命令**（古籍原文用 `knowledge --search`、星曜释义用 `knowledge --source stars`、天纪判语溯源用 `knowledge --source tianji`；主题论断用 `astrology <出生信息> --topic <key>` 现场推算——命令输出即已校验形态）；命令查不到或需读源码语义时，再读 `scripts/` 下的权威文件（`patterns/` 格局库与四化、`corpus/` 古籍、`synastry/` 合盘断语），不要凭记忆编造。各知识源与各自的用途见 [references/workflow.md](references/workflow.md)；引证古籍原文则调本 CLI 的 `knowledge` 命令。
 3. **解读** —— 命宫定基调 → 格局定性 → 四化定着力点 → 大限看阶段 → 结论落到具体建议，**不跳步**。
 
@@ -86,7 +86,7 @@ node scripts/purple-star.ts astrology --date 1999-11-03 --time 15:20 --city 成�
 
 交付给用户的解读文本，章节、顺序、命名固定为五节——**命宫总论 · 格局定性 · 四化着力点 · 当前大限 · 综论与建议**（前置一行基本信息与一段总评）。模板全文与聚焦 / 主题 / 流年 / 合盘四种形态规则、**每种形态必带的边界声明**、全盘报告形态（`--report` 的 Markdown 交付物，原样转发不改写）、十二宫主管领域白话对照，见 [references/output-contract.md](references/output-contract.md)。
 
-⚠️ **边界声明不得省略**：health 主题不给医学诊断、wealth 主题不给具体投资标的、合盘星级须自标「裁量结论」——哪条形态带哪句话，见 output-contract.md 的「边界声明」表。**首次组织全盘解读、或拿不准粒度时**，先扫一眼 [references/example-reading.md](references/example-reading.md)（一份填好的真实样例，数据全部可回溯到 CLI 输出）。
+**边界声明不得省略**：health 主题不给医学诊断、wealth 主题不给具体投资标的、合盘星级须自标「裁量结论」——哪条形态带哪句话，见 output-contract.md 的「边界声明」表。**首次组织全盘解读、或拿不准粒度时**，先扫一眼 [references/example-reading.md](references/example-reading.md)（一份填好的真实样例，数据全部可回溯到 CLI 输出）。
 
 三条最要紧的硬约束：
 
@@ -98,10 +98,10 @@ node scripts/purple-star.ts astrology --date 1999-11-03 --time 15:20 --city 成�
 
 本项目的**排盘与运限四化以文墨天机为准**（星曜亮度走文墨 SB 表覆写、运限四化含大限宫干层）；**论断框架仍严格按倪海厦《天纪》三合派**（命宫为本、三方为用，见下方倪师核心立场）。以下飞星派工具在本项目中**继续禁用**，你**不得**使用，也不要从代码里把它们捡回来：
 
-- ❌ **宫干自化** —— 某宫宫干引发的四化中被化星恰在本宫；`algorithm.ts` 不填充 `Palace.selfMutagen`（注释明确："倪师不主张飞星派宫干自化论"）
-- ❌ **来因宫** —— 飞星派追溯法，不使用
+- **宫干自化** —— 某宫宫干引发的四化中被化星恰在本宫；`algorithm.ts` 不填充 `Palace.selfMutagen`（注释明确："倪师不主张飞星派宫干自化论"）
+- **来因宫** —— 飞星派追溯法，不使用
 
-⚠️ **陷阱**：`scripts/mutagen.ts` 提供六层四化（`getMutagenByStem` / `getYearStemIndex` / `getYearlyMutagen` / `getMonthlyMutagen` / `getDaXianMutagen` / `getDailyMutagen` / `getHourlyMutagen`）。飞星派的 `detectSelfMutagen` / `findIncomingPalaces`（宫干自化与来因宫）等函数已于 2026-09-27 从该模块**删除**——不是改名、不是移到别处，全仓零调用点。
+**陷阱**：`scripts/mutagen.ts` 提供六层四化（`getMutagenByStem` / `getYearStemIndex` / `getYearlyMutagen` / `getMonthlyMutagen` / `getDaXianMutagen` / `getDailyMutagen` / `getHourlyMutagen`）。飞星派的 `detectSelfMutagen` / `findIncomingPalaces`（宫干自化与来因宫）等函数已于 2026-09-27 从该模块**删除**——不是改名、不是移到别处，全仓零调用点。
 
 但 `types.ts` 里的 `Palace.selfMutagen` 字段与 `SelfMutagenMark` / `DecadalMutagen` 两个类型**仍在**，那是**刻意留下的绊线**：`selftest` 与回归层各有一组断言盯着它们不被重新填回，字段删了就没东西可盯。**存在不等于该用**——用它们解读就是背叛本项目的体系立场。
 
@@ -120,8 +120,8 @@ node scripts/purple-star.ts astrology --date 1999-11-03 --time 15:20 --city 成�
 ### 知识库来源
 
 - **上游 SEO 版论断库不可用、也不作解读依据**：上游站点的静态 SEO 库（`lib/seo/knowledge.ts` 及其依赖的 SEO 版 `STAR_DB`）只存在于线上站点源码——`reference/ziwei-doushu/` 只读快照里那份是**空占位**（`STAR_DB = {}`，论断内容不在上游开源范围），**无论在哪里看到都不可用**。本仓自带的是另一份**分析数据库**（`scripts/analysis/`：推算 + `data.ts` 论断文案与类型映射表，拷自 `reference/ziwei-samples-toolkit/`）：十四主星 × 12 宫语境内容库 + `getTopicAnalysis` **动态推算**（主宫主星/空宫借对宫、三方四正、本命四化会照、大限/流年/流月视角），经 `astrology --topic` 使用。解读的知识源是工作流第 2 步列出的六个。
-- **分析数据库的输出分级**：⚠️ 其输出末尾带知识来源分级提示——库中「倪师说」引号句部分为传统口诀的**风格化转述**，不一定是《天纪》逐字原话（verified / traditional / methodology / suspect 四级），引用下断语须注明口径。
-- ⚠️ **本技能不是官方出品，勿冒充倪师本人或其授权机构**：它是对公开流传的倪海厦《天纪》三合派**内容与排盘工具**的技术整理实现——排盘口径参考文墨天机，《天纪》为讲座内容而非本人著作出版。涉及「倪师说」「倪海厦说」字样时，一律按上一条的分级口径注明是风格化转述还是可溯原话，**不得生成《天纪》里不存在的引语**。对外交付（`--report` 或解读成文）时保留本条说明与各节的来源分级标注。
+- **分析数据库的输出分级**：其输出末尾带知识来源分级提示——库中「倪师说」引号句部分为传统口诀的**风格化转述**，不一定是《天纪》逐字原话（verified / traditional / methodology / suspect 四级），引用下断语须注明口径。
+- **本技能不是官方出品，勿冒充倪师本人或其授权机构**：它是对公开流传的倪海厦《天纪》三合派**内容与排盘工具**的技术整理实现——排盘口径参考文墨天机，《天纪》为讲座内容而非本人著作出版。涉及「倪师说」「倪海厦说」字样时，一律按上一条的分级口径注明是风格化转述还是可溯原话，**不得生成《天纪》里不存在的引语**。对外交付（`--report` 或解读成文）时保留本条说明与各节的来源分级标注。
 
 ### 亮度与星曜口径
 
@@ -141,12 +141,12 @@ node scripts/purple-star.ts astrology --date 1999-11-03 --time 15:20 --city 成�
 
 ## 命令速查
 
-| 命令                                  | 用途                                                                                                                                                                                                                                                              |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `astrology`                           | **主力命令**（四命令合一）。概览默认含基本信息；`--palaces` 十二宫详表；`--topic` 主题论断；`--report` 全盘报告（Markdown）；专题参数可叠加（独占分支除外）                                                                                                       |
+| 命令                                  | 用途                                                                                                                                                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `astrology`                           | **主力命令**（四命令合一）。概览默认含基本信息；`--palaces` 十二宫详表；`--topic` 主题论断；`--report` 全盘报告（Markdown）；专题参数可叠加（独占分支除外）                                                                                      |
 | `knowledge`                           | **统一知识检索**（`--source` 三域）：books 古籍（默认，`--search`/`--limit`）/ stars 星曜释义 / tianji 天纪判语（秒级回放溯源，`--book` 限册）。命令原名 classics，旧命令 stars 已并入；oracle 断语手册已下线（主题论断走 `--topic` 运行时推算） |
-| `synastry --charts <a.json>,<b.json>` | 合盘（双宫联参；读两份 `astrology --json` 产物，甲先乙后）。方法论与评分标准不在命令输出里，按 [references/synastry-guide.md](references/synastry-guide.md) 按需读取                                                                                              |
-| `selftest`                            | 回归自检（排盘 / 古籍 / 合盘三段，末行自报项数）。改动或升级 `iztro` 后跑一次                                                                                                                                                                                     |
+| `synastry --charts <a.json>,<b.json>` | 合盘（双宫联参；读两份 `astrology --json` 产物，甲先乙后）。方法论与评分标准不在命令输出里，按 [references/synastry-guide.md](references/synastry-guide.md) 按需读取                                                                             |
+| `selftest`                            | 回归自检（排盘 / 古籍 / 合盘三段，末行自报项数）。改动或升级 `iztro` 后跑一次                                                                                                                                                                    |
 
 高频参数：出生信息 `--date` / `--lunar` / `--time` / `--branch` / `--gender`（**必填**）/ `--city`，或零参数快捷形态 `2011-06-24 07:45 男 杭州`（按形态归类；示例数据为虚构）；专题深入 `--pattern` / `--mutagen` / `--yearly [年]` / `--decadal [虚岁]` / `--ages [虚岁]` / `--focus <宫名>` 可叠加（`--info` / `--palaces` / `--topic` / `--report` 是独占分支；拼音别名仍被识别，全表见 options.md）；四化细化 `--monthly <农历月>` / `--daily <农历日>` / `--hourly <时支>`（逐级依赖：日挂月、时挂日，均须配 `--mutagen`）；输出 `--json`；输出落盘 `--out <路径>`（覆盖写，正文不再占 stdout —— 需要把报告 / JSON 存成文件时用它，代替 shell 重定向）；**排盘结果默认按出生信息哈希缓存在系统临时目录**（`os.tmpdir()` 下的应用专属子目录，skill 包内零写入；同一农历年内复用，换专题参数重跑只付「读文件 + 渲染」；跨春节自动重排，系统清理临时目录后冷排一次），`--no-cache` 强制现排。
 

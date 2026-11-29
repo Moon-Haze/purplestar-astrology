@@ -34,7 +34,7 @@ export interface BaselineStar {
 	name: string;
 	/** iztro 口径的星曜类型：`major` 主星 / `soft` 吉星 / `tough` 煞星 / `minor` 杂曜 */
 	type: string;
-	/** 样本（iztro 口径）三档亮度；样本里只有主星恒带此键，吉星、煞星、杂曜整键缺失。⚠️ 2026-10 口径切换后不参与对拍 */
+	/** 样本（iztro 口径）三档亮度；样本里只有主星恒带此键，吉星、煞星、杂曜整键缺失。2026-10 口径切换后不参与对拍 */
 	brightness?: string;
 	/** 样本（iztro 口径）生年四化；主星与四化辅星带此键（无四化时为 `""`），其余星整键缺失 */
 	mutagen?: string;
@@ -119,10 +119,10 @@ export interface ChartDiff {
 // 基准样本的 iztro 词汇翻译成项目词汇才比得起来，本身对宫名没有立场。
 // 另起一份转录只会制造第二个真相源 —— 认表错误的任务交给下面这条注释指向的预言机。
 //
-// ⚠️ 用顶层 await 而非静态 import：ESM 的静态 import 在 loader.ts 注册解析钩子
+// 用顶层 await 而非静态 import：ESM 的静态 import 在 loader.ts 注册解析钩子
 //    **之前**就完成了链接，那时 `@/constants`（.ts）还解析不了。
 //
-// ⚠️⚠️ 共用同一张表意味着：**表若被写错（比如把「仆役」映射成「官禄宫」），
+// 共用同一张表意味着：**表若被写错（比如把「仆役」映射成「官禄宫」），
 // 本文件与内核会一起错，层 1 照旧全绿**。这与 test/README.md 记录的 02 号历史
 // 事故是同一个形状（比对器与内核同源同错）。堵这个盲区的是层 3 的两条**不读本表**
 // 的预言机：invariants.test.ts 的「iztro 直连词法」与「十二宫偏移位置」。
@@ -131,7 +131,7 @@ const { IZTRO_TO_PROJECT_PALACE, BRANCHES } = await loadData();
 /**
  * 把**基准样本**的宫名翻成项目口径。
  *
- * ⚠️ 只对 baseline 一侧调用，**绝不碰 actual** —— 这是本函数唯一要紧的事。
+ * 只对 baseline 一侧调用，**绝不碰 actual** —— 这是本函数唯一要紧的事。
  *    若两侧都归一化，「内核忘记映射」（有人回退 algorithm.ts 的 projectPalaceName）
  *    会让 expected 与 actual 一起退回 iztro 名，差异被吞、回归静默通过。
  *    单向归一化下同一个回归会报 `expected=夫妻宫, actual=夫妻`，又准又可读。
@@ -154,7 +154,7 @@ export { BRANCHES };
 
 // ── 已知差异白名单 ──
 //
-// ⚠️ **2026-10 起本清单为空，且亮度不再参与对拍**（compareStars 跳过 brightness 字段）。
+// **2026-10 起本清单为空，且亮度不再参与对拍**（compareStars 跳过 brightness 字段）。
 //
 // 历史沿革：基准样本由 iztro **2.5.8** 生成，本项目曾用 2.6.1 并以本白名单放行
 // 「太阳/太阴@酉」两处亮度差异。2026-10 混合口径落地后，本项目的亮度**整体改由文墨
@@ -233,7 +233,7 @@ export const DAXIAN_FIELDS = ["startAge", "endAge", "palaceBranch", "palaceName"
  *     nominalAge = 目标日农历年 − 出生农历年 + 1
  * 这正是 `decadals[].startAge/endAge` 所在的域，故 currentAge 必须用同一口径才能比。
  *
- * ⚠️ 这里**独立换算**，刻意不引用内核的 currentAge。
+ * 这里**独立换算**，刻意不引用内核的 currentAge。
  *    曾因两边公式同形（`getFullYear() - year` 周岁，域却不同），内核算错、比对器跟着错，
  *    于是内核算错、比对器跟着错，测试恒绿 —— 大限错位因此潜伏了很久。
  *    比对器的期望值必须来自另一条计算路径，否则它就只是内核的复读机。
@@ -430,7 +430,7 @@ export function compareChart(
 	// 内核分两处独立完成这件事（algorithm.ts 里由 decadalRange 循环标记、由 decadals 求 index），
 	// 两者理论上可以对不上。
 	//
-	// ⚠️ 效力边界（实测，非推测）：本检查**依赖 expectedAge()**，而它正是历史事故里与内核
+	// 效力边界（实测，非推测）：本检查**依赖 expectedAge()**，而它正是历史事故里与内核
 	//    一起写错的那条路径。实测把内核与比对器**同时**退回周岁，300 条盘的 currentAge /
 	//    currentDecadalIndex / isCurrentDecadal 三者本检查**全部保持全绿**，唯一变红的是层 3 的
 	//    horoscope() 预言机。即：本检查能抓「只有内核改了」的回归（已用注入 bug 验证过会红），
@@ -497,7 +497,7 @@ function compareStars(
 			push(`palaces[${label}].stars[${name}].type`, bS.type, aS.type);
 		}
 
-		// ⚠️ **brightness 不参与对拍**（2026-10 口径切换）：本项目的亮度已整体改由文墨
+		// **brightness 不参与对拍**（2026-10 口径切换）：本项目的亮度已整体改由文墨
 		// SB 表覆写（XD2 默认），与 iztro 快照的亮度不可比；其正确性由
 		// `test/invariants.test.ts` 的「文墨亮度表」组保障（见 KNOWN_DIVERGENCES 头注）。
 		// branch 参数因此目前无消费者，保留签名以备未来按宫放行差异。

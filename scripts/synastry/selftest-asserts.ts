@@ -13,7 +13,7 @@
  * {@link SelftestDeps} —— call / ctx / ok 与排盘段同一套，不再本地手搓），
  * 逐条结果由主 selftest 汇总。
  *
- * ⚠️ 输入必须是 `--charts` 形态（`--a-chart` 在解析层就是未知参数）；fixture 宫序
+ * 输入必须是 `--charts` 形态（`--a-chart` 在解析层就是未知参数）；fixture 宫序
  *    **仅用于造假盘**，合盘不排盘，不追求排盘学含义。
  *
  * 三类适配点（合并根 CLI / 暂缓守卫 / SKILL.md 一致性换接线）见 docs/code/synastry.md。
@@ -270,7 +270,7 @@ export async function asserts(deps: SelftestDeps): Promise<Assertion[]> {
 			// 没有 `chart` 键，更没有四化落宫与排盘依据。照收会让合盘静默少两节结论。
 			const wrong = join(tmp, "wrong.json");
 			writeFileSync(wrong, JSON.stringify({ birthInfo: {}, palaces: [], soulBranch: 0 }));
-			// ⚠️ 输入必须是 --charts 形态：--a-chart 在解析层就是未知参数，到不了读文件的
+			// 输入必须是 --charts 形态：--a-chart 在解析层就是未知参数，到不了读文件的
 			//    契约校验。
 			const r = deps.call(["synastry", "--charts", `${wrong},${fileB}`]);
 			if (r.code === 0) {

@@ -3,7 +3,7 @@
  */
 // ── 层 5：基准数据源的纯函数 ──
 //
-// ⚠️ 本文件**不得触碰任何数据文件**。`npm test` 必须在「无 db/ 数据集、
+// 本文件**不得触碰任何数据文件**。`npm test` 必须在「无 db/ 数据集、
 //    无 DuckDB 依赖、无 jsonl 语料」的环境下跑通（见 test/README.md）。
 //    所以这里测三样东西，没有一样需要 db/：
 //      1. 错误指引的文本、以及**用不存在的路径**触发的失败分支
@@ -318,7 +318,7 @@ describe("重建映射 rowsToSample（合成行，不碰数据文件）", () => 
 
 	it("不就地改动传入的 palaces 数组", () => {
 		const palaces = twelvePalaces();
-		palaces.reverse(); // ⚠️ 必须先打乱：上面的 decadals 测试已证明 twelvePalaces() 天然有序，
+		palaces.reverse(); // 必须先打乱：上面的 decadals 测试已证明 twelvePalaces() 天然有序，
 		//    有序输入会让 rowsToSample 的 sort 退化成 no-op，断言恒真
 		const before = palaces.map(p => p.branch);
 		rowsToSample(sampleRow(), palaces);
@@ -350,10 +350,10 @@ interface RawEntry {
 /**
  * 出生五元组 —— 库中唯一确定一条样本，也是与 charts.jsonl 对表的键。
  *
- * ⚠️ 比的是**五元组字符串**而非 JSON 片段：`JSON.parse` 出来的对象键序与原文无关，
+ * 比的是**五元组字符串**而非 JSON 片段：`JSON.parse` 出来的对象键序与原文无关，
  *    拿它拼字符串会引入原文根本没写过的键序假设。
  *
- * ⚠️ 兼容两种来源的键名：raw-rows 行的 `hour`（db 列名）与 charts.jsonl 的
+ * 兼容两种来源的键名：raw-rows 行的 `hour`（db 列名）与 charts.jsonl 的
  *    `birthInfo.timeIndex`（基准键）。二者是同一个时辰序号。
  */
 const keyOf = (r: {

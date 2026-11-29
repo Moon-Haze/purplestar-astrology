@@ -1,5 +1,5 @@
 /**
- * ⚠️ 宫名按 `Palace.name` 严格等值（带「宫」字、「仆役」→「交友宫」）；旧名静默落兜底。
+ * 宫名按 `Palace.name` 严格等值（带「宫」字、「仆役」→「交友宫」）；旧名静默落兜底。
  * 见 docs/code/analysis.md。
  * @file 宫位查询：取宫 / 三方四正 / 星曜成文
  * @packageDocumentation

@@ -39,7 +39,7 @@ import { wenmoStarBrightness } from "./wenmo-brightness";
  * @remarks
  * 映射表在 `data/ganzhi.ts` 的 `IZTRO_TO_PROJECT_PALACE`。
  *
- * ⚠️ 未命中时**抛错，不回退到原名** —— 宫名是十二宫一览、`--focus`、三方四正、大限、
+ * 未命中时**抛错，不回退到原名** —— 宫名是十二宫一览、`--focus`、三方四正、大限、
  *    格局判定的公共索引，错一个名字就是错一片下游。理由见 docs/code/chart-kernel.md。
  */
 function projectPalaceName(iztroName: string): string {
@@ -97,7 +97,7 @@ export function getLunarInfo(year: number, month: number, day: number): LunarInf
  * 只归三档，是因为下游只问「够不够亮」（`patterns/helpers.ts` 的 `isBright` / `isDim`）；
  * 文墨 5 档制的「闲」归 `dim`（比「不」还弱半档）。
  *
- * ⚠️ 缺省值走 `normal` 而非 `dim` —— 拿不到亮度时不做负面假设（见 docs/code/chart-kernel.md）。
+ * 缺省值走 `normal` 而非 `dim` —— 拿不到亮度时不做负面假设（见 docs/code/chart-kernel.md）。
  */
 function mapBrightness(b?: string): "bright" | "normal" | "dim" {
 	if (!b) {
@@ -120,7 +120,7 @@ function mapBrightness(b?: string): "bright" | "normal" | "dim" {
  * 与 {@link SOFT_STARS} 同为 {@link mapStarType} 的**硬编码优先名单**：名字在表内就先定类型，
  * 不再看 iztro 的 `type` 字段。
  *
- * ⚠️ 改这张表会改变 `Star.type`，进而改变 `patterns/` 的格局命中 —— 别顺手加星
+ * 改这张表会改变 `Star.type`，进而改变 `patterns/` 的格局命中 —— 别顺手加星
  *    （`npm test` 的语料回归盯着这条链路，见 docs/code/chart-kernel.md）。
  */
 const TOUGH_STARS = new Set([
@@ -144,7 +144,7 @@ const TOUGH_STARS = new Set([
  * 与 {@link TOUGH_STARS} 同为 {@link mapStarType} 的**硬编码优先名单**。两表**不重叠**，
  * 顺序上煞星先判（将来加同名星则 `tough` 赢）。
  *
- * ⚠️ 同 {@link TOUGH_STARS}：改表即改格局命中，`npm test` 会盯着（见 docs/code/chart-kernel.md）。
+ * 同 {@link TOUGH_STARS}：改表即改格局命中，`npm test` 会盯着（见 docs/code/chart-kernel.md）。
  */
 const SOFT_STARS = new Set([
 	"文昌",
@@ -220,7 +220,7 @@ function mapStarType(starName: string, iztroType: string): Star["type"] {
  * 取**首字五行**查 {@link ELEMENT_TO_JU}（水二 / 木三 / 金四 / 土五 / 火六），免疫写法变更
  * （「水二局」/「水2局」同结果）。
  *
- * ⚠️ 兜底返回 3（木三局）而**不抛错** —— 与 {@link projectPalaceName} 相反：局数不参与安星，
+ * 兜底返回 3（木三局）而**不抛错** —— 与 {@link projectPalaceName} 相反：局数不参与安星，
  *    猜错的代价低于中断排盘；宫名则是下游一切索引的键，错不起（见 docs/code/chart-kernel.md）。
  */
 export function parseWuxingJu(name: string): number {
@@ -234,7 +234,7 @@ export function parseWuxingJu(name: string): number {
 /**
  * 生成紫微斗数命盘。
  *
- * @param birthInfo - 出生信息。⚠️ `timeIndex` 是**时辰序号 0–12**（0=子 … 11=亥，12=晚子时），
+ * @param birthInfo - 出生信息。`timeIndex` 是**时辰序号 0–12**（0=子 … 11=亥，12=晚子时），
  *   **不是** 0–23 的钟表时；钟表时到时辰序号的换算（含真太阳时校正）在 `cli/birth/birth-info.ts` 完成
  * @returns 完整命盘。`palaces` 按**地支数组序**排列（寅起），比对时按 `branch` 建索引
  * @throws 当 iztro 返回未知宫名时（见 {@link projectPalaceName}）
@@ -329,7 +329,7 @@ export function generateChart(birthInfo: BirthInfo): ZiweiChart {
 	// ── 当前年龄 & 大限 ──
 	// currentAge 是**虚岁**（以农历年正月初一为界，与 decadals[].startAge 同域），
 	// 对应 iztro 的 `ageDivide: 'normal'`：nominalAge = 目标日农历年 − 出生农历年 + 1。
-	// ⚠️ 不可写成 `new Date().getFullYear() - year`（那是周岁）：域不同会连带
+	// 不可写成 `new Date().getFullYear() - year`（那是周岁）：域不同会连带
 	//    currentDecadalIndex 错位，最坏把**上一个大限**当成当前大限整宫详批
 	//    （论证见 docs/code/chart-kernel.md）。
 	const now = new Date();

@@ -1,7 +1,7 @@
 /**
  * 一、总论（总-分结构）—— topic 报告的开篇。
  *
- * ⚠️ 主宫无主星时整节退化成一句兜底提示（`emptyFallback`）。
+ * 主宫无主星时整节退化成一句兜底提示（`emptyFallback`）。
  *
  * 取材规则住 `../overview-material`（单点），本文件只做【】版式装配；
  * 「动态优先、静态兜底」的三段结构见 docs/code/analysis.md。

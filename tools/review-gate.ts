@@ -18,7 +18,7 @@
 //   2. 机检 —— 只报「事实」，每条附文件行号，可直接跳转；
 //   3. 工作单 —— 本次相关判断题列成待填清单，交评审者。
 //
-// ⚠️ **刻意不做的事**（都是本项目踩过的坑）：
+// **刻意不做的事**（都是本项目踩过的坑）：
 //   1. **不重复实现引文分级判据**。`scripts/cli/selftest/guard.ts` 才是权威（正则 +
 //      `grades.ts` 双向对拍）。这里只**指出新增行里哪些长得像倪师引句**，判「有没有登记」
 //      交 selftest —— 复制判据就是第二真相源，下次必然漂移。
@@ -142,7 +142,7 @@ interface ChangedFile {
 /**
  * 变更文件清单：`base` 为空看工作区（含未提交与已暂存），否则看相对 `base` 的差异。
  *
- * ⚠️ **必须并上未跟踪文件**（`git diff` 看不见）。新建文件风险最高 —— 无既有行为
+ * **必须并上未跟踪文件**（`git diff` 看不见）。新建文件风险最高 —— 无既有行为
  * 可比对、也无测试覆盖；漏了它们评审就是假的。实测：加了未跟踪文件后「变更 1 个文件」
  * 而实际有 2 个。
  *
@@ -190,7 +190,7 @@ interface AddedLine {
  * 取**新增行**（逐行，带新文件行号）。`-U0` 让每个 hunk 只含真正变化的行，
  * 配合 hunk 头 `@@ -a,b +c,d @@` 还原行号。
  *
- * ⚠️ `base` 必须原样传给 git —— 漏传会让本函数比工作区与 index，`--base` 模式下恒返回空，
+ * `base` 必须原样传给 git —— 漏传会让本函数比工作区与 index，`--base` 模式下恒返回空，
  * 「新增了倪师引句」这类检查**静默全绿**。这是工具最典型的假绿来源，故调用方只能经
  * `collect(base)` 一条路拿数据，不单独调用本函数。
  *
@@ -316,7 +316,7 @@ function classify(base: string | null, files: ChangedFile[], adds: AddedLine[]):
 		kinds.add("文档");
 	}
 
-	// ⚠️ **「轻」档的唯一豁免是「没碰代码」**。任何 scripts/ · test/ · tools/ 的改动
+	// **「轻」档的唯一豁免是「没碰代码」**。任何 scripts/ · test/ · tools/ 的改动
 	// 都必须跑全量回归 —— 尤其 test/：你在改的就是「验证一切的那个东西」，
 	// 跳过它等于让守卫自己给自己免检。
 	// 这条是实测补的：改 test/cli.test.ts 曾被判「轻」而跳过 npm test，
@@ -342,7 +342,7 @@ function classify(base: string | null, files: ChangedFile[], adds: AddedLine[]):
 /**
  * 「可能进入文案数据」的代码行 —— 引文分级与计数写死两项只在这里查。
  *
- * ⚠️ 为何收窄：`selftest` 的知识分级守卫本就**排除注释行**（`/^\s*(\/\/|\/\*|\*)/`），
+ * 为何收窄：`selftest` 的知识分级守卫本就**排除注释行**（`/^\s*(\/\/|\/\*|\*)/`），
  * `.md` 里提「倪师引句」只是**在讲规则**而非用引句。不排除的话，本工具会对每条讲解引文
  * 纪律的注释和文档刷无意义告警 —— 告警失准，真正该看的就被淹没（与 `grades.ts` 头注释
  * 「guard 的两条纪律」同一动机）。判据归 selftest，本函数只负责**把位置圈对**。
@@ -594,7 +594,7 @@ function snapshot(tag: string, scenarios: readonly Scenario[]): Map<string, stri
 /**
  * 读快照并**校验它真的存在且非空**。
  *
- * ⚠️ 为堵「验证手段失准」：快照缺失/为空时 `cmp` 只返回「不同」，于是**工具失灵**被读成
+ * 为堵「验证手段失准」：快照缺失/为空时 `cmp` 只返回「不同」，于是**工具失灵**被读成
  * **代码变了**。宁可直接失败，也不能给出相反结论。
  *
  * @param p - 快照文件路径
@@ -912,15 +912,15 @@ async function main(): Promise<void> {
 		const bd = await runByteDiff();
 		if (bd.toolFault.length) {
 			// 验证手段失准 → 直接失败，绝不报成「代码变了」
-			console.log(`  ❌ 验证手段失准，本次结果不可用：`);
+			console.log(`  验证手段失准，本次结果不可用：`);
 			for (const t of bd.toolFault) {
 				console.log(`      ${t}`);
 			}
 		} else if (bd.same.length) {
-			console.log(`  ✅ ${bd.same.length} 个场景逐字节一致：${bd.same.join("、")}`);
+			console.log(`  ${bd.same.length} 个场景逐字节一致：${bd.same.join("、")}`);
 		}
 		if (bd.diff.length) {
-			console.log(`  ❌ ${bd.diff.length} 个场景有差异：${bd.diff.join("、")}`);
+			console.log(`  ${bd.diff.length} 个场景有差异：${bd.diff.join("、")}`);
 			console.log(`      重构类变更不允许输出变化；行为新增则本项不适用。`);
 		}
 		if (!bd.same.length && !bd.diff.length && !bd.toolFault.length) {
@@ -933,8 +933,8 @@ async function main(): Promise<void> {
 	console.log(`\n${RULE}`);
 	const verdict =
 		blockers || failed
-			? `❌ ${blockers} 阻断项 / ${failed} 闸门未过 —— 不可合入`
-			: `✅ 无阻断项${noRun ? "（闸门未执行）" : "，闸门全绿"} —— 可进入人工评审`;
+			? `${blockers} 阻断项 / ${failed} 闸门未过 —— 不可合入`
+			: `无阻断项${noRun ? "（闸门未执行）" : "，闸门全绿"} —— 可进入人工评审`;
 	console.log(verdict);
 	console.log(RULE);
 

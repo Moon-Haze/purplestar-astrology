@@ -1,5 +1,5 @@
 /**
- * ⚠️ 收尾节，无条件出：按盘推算（{@link buildTopicSuggestions}），未命中给收束句并标注；
+ * 收尾节，无条件出：按盘推算（{@link buildTopicSuggestions}），未命中给收束句并标注；
  *    固定「继续深度追问」引导语保落点，勿加「有内容才出」条件。
  *    口径 docs/code/analysis.md。
  *    产出条目流见 `../items`。

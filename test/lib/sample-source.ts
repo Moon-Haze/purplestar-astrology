@@ -9,7 +9,7 @@
 // test/tools/build-fixtures.ts、test/tools/verify-source.ts）都从这里取样本，
 // 它们自己不写 SQL、不碰连接。
 //
-// ⚠️ 本模块**不进 `npm test` 的断言** —— `npm test` 必须继续在「无 db/ 数据集、
+// 本模块**不进 `npm test` 的断言** —— `npm test` 必须继续在「无 db/ 数据集、
 //    无 DuckDB 依赖、无 jsonl 语料」的环境下跑通（见 test/README.md）。
 //    test/sample-source.test.ts 只用**合成行**与**不存在的路径**测纯函数，不碰数据文件。
 //
@@ -21,7 +21,7 @@
 // 为什么是 parquet 而非单个 .duckdb：
 //   · samples + palaces 两张表约 17 MiB。差额集中在星曜那 6 个 varchar[] 列：
 //     DuckDB 逐元素存储，Parquet 对嵌套列做字典编码把星名压成索引
-//     （⚠️ 别把这当成整份数据集的压缩率 —— topics 也是纯文本、压不动，见 .gitignore）
+//     （别把这当成整份数据集的压缩率 —— topics 也是纯文本、压不动，见 .gitignore）
 //   · 每个文件都在 GitHub 单文件上限（100 MiB）内，可直接入库分发，不再依赖
 //     「本地重建」这一前提
 //   · 内存库 + 视图没有文件锁，编辑器里的 DuckDB 扩展再也占不住数据（旧库形态下这是
@@ -91,7 +91,7 @@ export function missingDepHint(err: unknown): string {
 /**
  * 数据集目录不可用（表文件缺失）时的指引。
  *
- * ⚠️ 语义与旧版（单文件 `.duckdb` 时代）**相反**：这份数据集现在**随仓库分发**
+ * 语义与旧版（单文件 `.duckdb` 时代）**相反**：这份数据集现在**随仓库分发**
  *    （samples 0.8 MiB、palaces 12.0 MiB，都在 GitHub 单文件上限内），所以「缺失」
  *    意味着克隆不完整或目录被清理，而不是「本来就没有」。但它仍不是唯一副本 ——
  *    `reference/` 下的 jsonl 语料是同一份数据的原始形态。
@@ -133,7 +133,7 @@ function tablePath(dbDir: string, table: string): string {
 /**
  * SQL 字符串字面量。
  *
- * ⚠️ 必须是**字面量**而非占位符：`read_parquet()` 的路径参数在绑定阶段就要求常量，
+ * 必须是**字面量**而非占位符：`read_parquet()` 的路径参数在绑定阶段就要求常量，
  *    传 `?` 会被 DuckDB 拒绝。所以路径只能自己拼进 SQL，引号也必须自己转义。
  *
  * @param value - 待转义的字符串（通常是文件路径）
@@ -164,7 +164,7 @@ export async function openSource(dbDir: string = DB_DIR): Promise<DuckDBConnecti
 
 	/** 惰性建立的连接单例（进程退出时自然释放）。 */
 	const pending = (async (): Promise<DuckDBConnection> => {
-		// ⚠️ 动态 import 而非顶层静态 import：它是 devDependency，可能没装。
+		// 动态 import 而非顶层静态 import：它是 devDependency，可能没装。
 		//    静态 import 会让整个模块加载失败，连错误指引都打不出来。
 		let DuckDBInstance: typeof import("@duckdb/node-api").DuckDBInstance;
 		try {
@@ -306,7 +306,7 @@ export interface PalaceRow {
 }
 
 // 四化表从内核取，不在此另抄一份 —— 它是四化的唯一定义处。
-// ⚠️ 与 compare.ts 取 IZTRO_TO_PROJECT_PALACE 同理，必须动态获取（见文件头注释）。
+// 与 compare.ts 取 IZTRO_TO_PROJECT_PALACE 同理，必须动态获取（见文件头注释）。
 const { SI_HUA_TABLE } = await loadData();
 const SIHUA_STARS: ReadonlySet<string> = new Set(Object.values(SI_HUA_TABLE).flat());
 
@@ -349,7 +349,7 @@ function mutagenOf(p: PalaceRow, name: string): string {
 /**
  * 一个宫 → `BaselinePalace`。
  *
- * ⚠️ **键序即 JSON 输出顺序**，必须与 jsonl 逐字一致：`branch, stem, name, stars,
+ * **键序即 JSON 输出顺序**，必须与 jsonl 逐字一致：`branch, stem, name, stars,
  *    decadalRange, isSoulPalace, isBodyPalace, isCurrentDecadal`。调换字面量里的书写顺序
  *    会让 charts.jsonl 产生 diff（比对器察觉不到，只有字节级互验能抓住）。
  *
@@ -400,7 +400,7 @@ function palaceOf(p: PalaceRow): BaselinePalace {
 /**
  * 12 个宫的 `[daxian_start, daxian_end]` 即 12 个大限，**按 `startAge` 升序**排列。
  *
- * ⚠️ 比对器对 `decadals` 是**按下标**逐项比的（`aD[i]` vs `bD[i]`），顺序错了直接报红 ——
+ * 比对器对 `decadals` 是**按下标**逐项比的（`aD[i]` vs `bD[i]`），顺序错了直接报红 ——
  *    这与 `palaces` 按 `branch` 建索引不同。库中行序是丑起，不能直接用。
  *
  * @param palaces - 该样本的 12 行宫位
@@ -421,7 +421,7 @@ function decadalsOf(palaces: PalaceRow[]): BaselineDecadal[] {
  * 关系表行 → `BaselineSample`。**纯函数**：不碰数据库、不碰文件系统，故可被 `npm test`
  * 用合成行覆盖（`test/sample-source.test.ts`）。
  *
- * ⚠️ 各层的**键插入顺序**必须与 jsonl 完全一致 —— `JSON.stringify` 按插入顺序输出，
+ * 各层的**键插入顺序**必须与 jsonl 完全一致 —— `JSON.stringify` 按插入顺序输出，
  *    而 `verify-source.ts` 是逐字节比对。顺序见本文件顶部与 spec 的「事实基线」。
  *
  * @param sample - `samples` 表的一行
@@ -439,7 +439,7 @@ export function rowsToSample(sample: SampleRow, palaces: PalaceRow[]): BaselineS
 		longitude: sample.longitude,
 	};
 
-	// ⚠️ 类型不能光写 `BaselineChart` —— 它接口里**没有** `birthInfo` / `currentAge` /
+	// 类型不能光写 `BaselineChart` —— 它接口里**没有** `birthInfo` / `currentAge` /
 	//    `currentDecadalIndex` 三个字段，但 jsonl 的每一行都有它们（是 JSON.parse 带进来的
 	//    多余字段，build-fixtures 写盘时原样保留）。不填它们，重写出的 charts.jsonl 会凭空少字段。
 	//    Global Constraints 禁止改 compare.ts 的契约，所以在这里显式扩展类型。
@@ -476,7 +476,7 @@ export function rowsToSample(sample: SampleRow, palaces: PalaceRow[]): BaselineS
 /**
  * 一条 JOIN 结果行 = `samples` 的列 + `palaces` 的列。
  *
- * ⚠️ `sample_id` 在 JS 侧是 **BigInt**（DuckDB 的 bigint 列经 `yieldRowObjectJs` 不转 number）。
+ * `sample_id` 在 JS 侧是 **BigInt**（DuckDB 的 bigint 列经 `yieldRowObjectJs` 不转 number）。
  *    `BigInt(1) !== 1` 恒为 `true`，所以**分组前必须 `Number()` 归一**，否则每组都退化成
  *    「一行一个样本」—— 而且不会报错，只会静默产出 12 倍数量的畸形样本。
  */
@@ -485,10 +485,10 @@ type JoinedRow = SampleRow & PalaceRow & { sample_id: bigint };
 /**
  * 本模块用到的全部列。`s.sample_id` 供流式遍历分组用（单条取时多余，但共用一条 SQL 更好维护）。
  *
- * ⚠️ 刻意**不** `SELECT *`：库里有 8 个本模块不用的 `sihua_*_star` / `sihua_*_palace` 列，
+ * 刻意**不** `SELECT *`：库里有 8 个本模块不用的 `sihua_*_star` / `sihua_*_palace` 列，
  *    还有 `topics` 那套论断文本。只取要用的，810 万行的流式读取才不会被无用列拖慢。
  *
- * ⚠️ 列名带 `s.` / `p.` 前缀，**必须配 `FROM samples s JOIN palaces p USING (sample_id)`** 使用。
+ * 列名带 `s.` / `p.` 前缀，**必须配 `FROM samples s JOIN palaces p USING (sample_id)`** 使用。
  *
  * 导出给 `test/tools/export-raw-rows.ts`（一次性导出真实行做基准）：它是「哪些列参与映射」
  * 的唯一定义处，工具自己再抄一份列表，就又是一处会静默漂移的副本 —— 抄漏一列，导出的
@@ -516,7 +516,7 @@ const KEY_COLUMNS = "s.year = ? AND s.month = ? AND s.day = ? AND s.hour = ? AND
 /**
  * 出生五元组主键（样本唯一标识）。
  *
- * ⚠️ `hour`（db 列名）与 `timeIndex`（`BirthInfo` 键）是同一个
+ * `hour`（db 列名）与 `timeIndex`（`BirthInfo` 键）是同一个
  *    时辰序号 —— 两侧调用方各给其一，展示时取到哪个用哪个。基类型仍取 `SampleRow` 的
  *    `gender: string`（见原注释），`BirthInfo` 的联合类型与之兼容。
  */
@@ -557,10 +557,10 @@ export function assertTwelveRows(rows: PalaceRow[], key: SampleKey): void {
 /**
  * 按出生信息精确取一条样本；不存在返回 `null`。
  *
- * ⚠️ `birthInfo.timeIndex` 是**时辰序号** 0–11（12=晚子时，语料中不存在）。
+ * `birthInfo.timeIndex` 是**时辰序号** 0–11（12=晚子时，语料中不存在）。
  *    `build-fixtures.ts` 的槽位公式恒产出 0–11。
  *
- * ⚠️ 返回 `null` 而非抛错是有意的：`build-fixtures.ts` 在闰月边界上真会遇到取不到的槽位，
+ * 返回 `null` 而非抛错是有意的：`build-fixtures.ts` 在闰月边界上真会遇到取不到的槽位，
  *    它的既有行为是打印「样本缺失」后 `continue`。抛错会让整个重建中断。
  *
  * @param birthInfo - 出生信息（`timeIndex` 是 0–11 的时辰序号）
@@ -600,7 +600,7 @@ export async function fetchSample(birthInfo: BirthInfo): Promise<BaselineSample 
  *          **这个返回值是刻意保留的** —— `full-corpus.ts` 的 `--limit` 逻辑靠它区分
  *          「扫完了」与「够了，停」。不要图省事改成 `void`。
  *
- * ⚠️ **不把 810 万行一次读进内存**：`conn.stream()` 按 2048 行一批吐出（实测无 WHERE 的
+ * **不把 810 万行一次读进内存**：`conn.stream()` 按 2048 行一批吐出（实测无 WHERE 的
  *    全量 JOIN + ORDER BY 查询首批 432 ms 到达、`WHERE year=1924 AND month=1` 首批 31 ms，
  *    DuckDB 的 ORDER_BY 是增量的），本函数只在内存里攒**当前这一个样本**的 12 行。
  */
@@ -646,7 +646,7 @@ export async function forEachSample(
 
 	for await (const batch of result.yieldRowObjectJs()) {
 		for (const raw of batch) {
-			// ⚠️ 必须 Number()：sample_id 是 bigint 列，JS 侧是 BigInt，
+			// 必须 Number()：sample_id 是 bigint 列，JS 侧是 BigInt，
 			//    而 `BigInt(1) !== 1` 恒为 true —— 直接比会让每个样本都被当成新样本。
 			// 类型断言（驱动返回值边界，本文件两处之二；另一处在 fetchSample）：`yieldRowObjectJs()`
 			// 声明返回 `Record<string, JS>[]`，`JS` 是 @duckdb/node-api 的宽联合，不 `as unknown as`

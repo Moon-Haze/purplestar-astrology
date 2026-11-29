@@ -22,7 +22,7 @@
 //
 // 退出码：0 = 白名单之外零差异；1 = 有差异，或数据集/依赖缺失。可直接用于 CI。
 //
-// ⚠️ 与 npm test 用**同一个比对器与同一份白名单**（test/lib/compare.ts）。
+// 与 npm test 用**同一个比对器与同一份白名单**（test/lib/compare.ts）。
 //    这里不用白名单过滤掉差异，而是用 keepWhitelisted 保留后再分类统计 ——
 //    这样报告里能同时看到「放行了多少处已知差异」和「有没有出现新差异」。
 import { resolve } from "node:path";

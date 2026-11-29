@@ -751,7 +751,7 @@ export async function verifyReferentialIntegrity(conn: DuckDBConnection): Promis
 // 第 3 层 · 文本逐字节对账（spec §9.1）：按分片分块，块内两侧都归约为
 // (sample_id, topic, md5(文本)) 后**一次比对抓两个方向**。md5 对整段文本计算，
 // 故行序错乱同样会抓到。
-// ⚠️ 三条实测纪律（FULL OUTER JOIN 代 EXCEPT 防 OOM / 源侧单次扫描 + 对齐 unnest /
+// 三条实测纪律（FULL OUTER JOIN 代 EXCEPT 防 OOM / 源侧单次扫描 + 对齐 unnest /
 // 分块按库内实际月份推导）：详见 docs/code/db-tools.md
 /**
  * 主题文本对账：按分块把库内文本与源侧逐字比对。

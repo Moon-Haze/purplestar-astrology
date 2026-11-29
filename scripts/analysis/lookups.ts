@@ -131,7 +131,7 @@ export function getMinorStarNote(starName: string, palaceName: string): string {
  * @param chart - 盘
  * @returns 命中格局与判词 */
 export function detectGeJu(chart: ZiweiChart): { name: string; description: string }[] {
-	// ⚠️ 本函数只是**投影**：判定与判词全归 `patterns/`（82 个格局各有独立预言机盯着），
+	// 本函数只是**投影**：判定与判词全归 `patterns/`（82 个格局各有独立预言机盯着），
 	//    这里把填了长判词的命中挑出来展示；**新增格局只要在识别器里填 `topicDescription`，
 	//    这边自动就能展示**。展示顺序按 level 降序（同级保持识别器注册序）。
 	return detectPatterns(chart)

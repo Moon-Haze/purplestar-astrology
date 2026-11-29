@@ -63,7 +63,7 @@ export function suggestOption(name: string): string | null {
 	return best;
 }
 
-/** 查名。@param key - 名 @param command - 命令 @remarks 防静默：非 {@link OPTION_NAMES}→最近名；前缀落不收命令→默认经度盘；前缀后须声明。⚠️ 不查「这个参数属于这个命令」（第二真相）。 @returns 主名 @throws 非 `prefixedCommands` 前缀→指路；非 {@link OPTION_NAMES} 非别名→最近提示 */
+/** 查名。@param key - 名 @param command - 命令 @remarks 防静默：非 {@link OPTION_NAMES}→最近名；前缀落不收命令→默认经度盘；前缀后须声明。不查「这个参数属于这个命令」（第二真相）。 @returns 主名 @throws 非 `prefixedCommands` 前缀→指路；非 {@link OPTION_NAMES} 非别名→最近提示 */
 function checkOptionName(key: string, command: string | undefined): string {
 	const prefix = SIDE_PREFIXES.find(p => key.startsWith(p));
 	if (prefix) {
@@ -175,7 +175,7 @@ export function parseArgs(argv: string[], command?: string): CliArgs {
 		}
 		const next = tokens[i + 1];
 		// 紧随 token 是真 option（`--xxx`）/ terminator / 结尾 → 可选值形态存 true。
-		// ⚠️ `-3` 这类假 option（底座把负数切成 name "3" 的 option token）**不算**——
+		// `-3` 这类假 option（底座把负数切成 name "3" 的 option token）**不算**——
 		//    贪婪取值恰恰要吃它（`--limit -3` 的 -3 是值）。
 		if (
 			!next ||
@@ -206,7 +206,7 @@ export function parseArgs(argv: string[], command?: string): CliArgs {
 	return args;
 }
 
-/** 归类。@param tokens - 参 @returns date/time/gender/city @throws 同类重复→连写 @remarks 农历仅 `--lunar`；⚠️ 免与 `birth-info.ts` 成环（{@link parseArgs}/{@link CliArgs}）。 */
+/** 归类。@param tokens - 参 @returns date/time/gender/city @throws 同类重复→连写 @remarks 农历仅 `--lunar`；免与 `birth-info.ts` 成环（{@link parseArgs}/{@link CliArgs}）。 */
 export function classifyPositionals(tokens: readonly string[]): Partial<CliArgs> {
 	const out: Partial<CliArgs> = {};
 	/** 重复→连写 */

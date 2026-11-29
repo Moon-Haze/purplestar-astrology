@@ -288,7 +288,7 @@ const records: TestEventRecord[] = aggFiles.flatMap(f =>
 // 分层依据 = 测试文件（与 test/README.md 的层定义一一对应）。
 // 项数与层耗时取每个文件的 test:summary（官方口径，多文件并行下依然可靠）；
 // 事件流的 classname / nesting / parentId 在并行下会丢字段，一律不用。
-// ⚠️ `suites` 是该文件**全部顶层 describe 的名字**，用于把套件级的聚合耗时从「最慢 5 项」
+// `suites` 是该文件**全部顶层 describe 的名字**，用于把套件级的聚合耗时从「最慢 5 项」
 // 里排除掉（一个套件的 duration 是它所有子项之和，不排除就会霸榜）。写漏一个不会报错 ——
 // 症状只是最慢榜里混进一行套件名，而 describe 名只存在于运行时输出里，**没有断言盯得住
 // 这处脱钩**。故改 describe 标题时，顺手改这里；`repo.test.ts` 有一条断言只盯得住 file 字段。

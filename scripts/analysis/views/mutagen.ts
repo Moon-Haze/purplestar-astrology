@@ -1,5 +1,5 @@
 /**
- * ⚠️ 只展示：`mutagenInSanFang` 由 `context.ts` `makeContext()` 算好，勿节内另算
+ * 只展示：`mutagenInSanFang` 由 `context.ts` `makeContext()` 算好，勿节内另算
  * （「三点五」去重同一份）。
  *    无命中中性判语；口径 docs/code/analysis.md；条目流见 `../items`（一源双投影）。
  * @file 三、本命四化会照：三方四正内落的本命四化

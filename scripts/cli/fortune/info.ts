@@ -88,7 +88,7 @@ export interface InfoClockOpts {
  *
  * 四柱由 `lunar-typescript` 现算：节气口径 = `getEightChar()`（立春分年、节气分月）；
  * 非节气口径 = 正月初一分年 + 农历月柱。
- * ⚠️ 四柱仅为出生时刻记录，本技能不做八字论命 —— SKILL.md 红线拦八字解读，不拦出生数据展示。
+ * 四柱仅为出生时刻记录，本技能不做八字论命 —— SKILL.md 红线拦八字解读，不拦出生数据展示。
  */
 export function infoSection(chart: ZiweiChart, opts: InfoClockOpts): string[] {
 	const li = chart.lunarInfo;

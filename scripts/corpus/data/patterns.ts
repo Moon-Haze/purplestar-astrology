@@ -10,7 +10,7 @@
  * 判词表（{@link PATTERN_VERDICTS}）住在本文末尾，表键口径见该分区上方的注释。
  * 判词里 `{星}` / `{宫}` 这类占位符，由 `helpers.ts` 的 `fillVerdict` 在调用点填。
  *
- * ⚠️ 本文件里的 `{@link}` 只指向**本文档内**的符号 —— 跨文件 TSDoc 解析不到，
+ * 本文件里的 `{@link}` 只指向**本文档内**的符号 —— 跨文件 TSDoc 解析不到，
  * 提到 `helpers.ts` 的函数（`hasShaInPalace` 等）时直呼其名，不加链接。
  *
  * @file 格局层的**数据**：常量、名字裁决表与判词表（自 `patterns/data.ts` 迁入语料域）

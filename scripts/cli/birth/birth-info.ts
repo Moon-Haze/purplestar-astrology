@@ -1,7 +1,7 @@
 /**
  * 出生信息解析层 —— CLI 参数 → 排盘内核要的 BirthInfo。输入 `CliArgs`、输出
  * `BirthInfoResult`，复杂处全在「真太阳时」与「农历换算」，与渲染、分发无关。
- * ⚠️ 本文件由引导层在 `registerHooks` **之后**动态加载，故可静态 import 内核。
+ * 本文件由引导层在 `registerHooks` **之后**动态加载，故可静态 import 内核。
  * 口径论证（真太阳时 / 晚子时两盘 / 夏令时 / 城市容错 / 护栏）见 docs/code/cli-birth.md。
  * @file 出生信息解析层 —— CLI 参数 → BirthInfo
  */
@@ -45,7 +45,7 @@ const signed = (n: number) => `${n >= 0 ? "+" : ""}${n}`;
  * @param day - 公历日
  * @returns 当日均时差（分钟），可正可负
  * @remarks 工程近似式 `9.87·sin2B − 7.53·cosB − 1.5·sinB`，幅度 −14.6 ~ +16.5 分。
- * ⚠️ **与经度无关**：`--lng 120` 时也不为 0 —— 开了 `--eot` 后照样参与校正（见 docs/code/cli-birth.md）。
+ * **与经度无关**：`--lng 120` 时也不为 0 —— 开了 `--eot` 后照样参与校正（见 docs/code/cli-birth.md）。
  */
 export function equationOfTime(year: number, month: number, day: number): number {
 	const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
@@ -66,7 +66,7 @@ export function equationOfTime(year: number, month: number, day: number): number
  * **只含经度项** `(经度 − 120) × 4`，传 `opts.eot` 再加均时差；两口径差别非小数点级
  * （北京全年约 5% 出生时间因此换时辰，时辰换则整盘变），故默认传统，严格口径显式开
  * `--eot`，**不静默切换**。判定（`dayOffset`/`isLateZi`/`branch`）一律用**未取整**量，
- * 先取整再判会边界翻车。⚠️ 均时差依赖日期，缺了静默算 `NaN` —— 宁可失败不错时辰。
+ * 先取整再判会边界翻车。均时差依赖日期，缺了静默算 `NaN` —— 宁可失败不错时辰。
  */
 export function calcTrueSolar(
 	clockHour: number,
@@ -268,7 +268,7 @@ export function findLongitude(cityName: string): LongitudeHit | null {
  * @remarks 日期（二选一）：`--date YYYY-MM-DD` 公历 / `--lunar YYYY-MM-DD` 农历（配 `--leap`）。
  * 时辰（二选一）：`--time HH:MM`（配 `--lng`/`--city`/`--province` 走 {@link calcTrueSolar}）/
  * `--branch 0-12`（12=晚子时）；`--late-zi`、`--eot` 均配 `--time`。出生地 `--lng` 优先，
- * 其次 `--city`/`--province`，都无则东经 120°。⚠️ 真太阳时跨午夜时用 {@link shiftDate}
+ * 其次 `--city`/`--province`，都无则东经 120°。真太阳时跨午夜时用 {@link shiftDate}
  * 就地调整 `year`/`month`/`day` 并记进 `note` —— 日期单点流入 `info`，改此处，下游
  * （农历、排盘、合盘、流年）自动跟随。护栏立场见 docs/code/cli-birth.md。
  */
@@ -358,7 +358,7 @@ export function buildBirthInfo(args: CliArgs): BirthInfoResult {
 		month = sm;
 		day = sd;
 	}
-	// ⚠️ 日期二选一（--date/--lunar，spec §1.2）：--date 完全覆盖。
+	// 日期二选一（--date/--lunar，spec §1.2）：--date 完全覆盖。
 	if (!year || !month || !day) {
 		throw new Error("缺少出生日期：需 --date YYYY-MM-DD 或 --lunar YYYY-MM-DD");
 	}

@@ -327,7 +327,7 @@ function toV3Row(row: Record<string, unknown>): V3Row {
 		longitude: 120,
 	});
 	// ms 交叉校验：数据集主星应出现在排盘命宫主星（空宫时在借星中）。
-	// ⚠️ v4 的 ms 对**空宫盘为 null**（合法值域）——跳过校验、单独计数观察。
+	// v4 的 ms 对**空宫盘为 null**（合法值域）——跳过校验、单独计数观察。
 	const ms = row.ms as string | null;
 	if (ms !== null) {
 		msChecked++;

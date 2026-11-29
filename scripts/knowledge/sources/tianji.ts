@@ -21,7 +21,7 @@ import type { TianjiBook } from "@/corpus/data/tianji";
 /** 天纪域尾注：来源声明与口径提示。 */
 const TIANJI_FOOTER = [
 	"─".repeat(56),
-	"⚠️ 知识来源：nihai-tianji-corpus（倪海厦《天纪》结构化语料库，CC BY-NC-SA 4.0）——倪师原话短引文，",
+	"知识来源：nihai-tianji-corpus（倪海厦《天纪》结构化语料库，CC BY-NC-SA 4.0）——倪师原话短引文，",
 	"   可回放验证；引用下断语时注明出处与口径，商业用途受 NC 条款约束。",
 ];
 

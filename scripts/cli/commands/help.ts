@@ -5,7 +5,7 @@
  * SEE ALSO），`<命令> --help` 减 COMMANDS 节；OPTIONS 按命令 → 参数归属表（`ownedOptions`
  * 投影）过滤成该命令实际读取的子集。
  *
- * ⚠️ **归属表是 help 视图**，不做硬校验（作用域仍 skill 级）。
+ * **归属表是 help 视图**，不做硬校验（作用域仍 skill 级）。
  *    两处数据源、节序与 NOTES 按命令裁剪的取舍见 docs/code/cli-commands.md。
  */
 

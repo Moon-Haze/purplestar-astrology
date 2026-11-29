@@ -4,7 +4,7 @@
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-// ⚠️ 引导层**唯一**被允许的非 `node:` 静态 import：该文件自身只依赖 `node:` 内置，且调用点
+// 引导层**唯一**被允许的非 `node:` 静态 import：该文件自身只依赖 `node:` 内置，且调用点
 //    用的是带 `.ts` 扩展名的说明符，靠 Node 原生类型擦除即可加载，**不需要解析钩子**。
 //    铁律的实质不是「禁止静态 import」，而是「禁止在钩子注册前触发 `.ts` 解析」——
 //    `cli/selftest/index.ts` 有一条断言盯着 boot-hooks.ts 的 import 全是 `node:` 前缀。
@@ -21,7 +21,7 @@ import {
 // 会被提升到模块求值之前，若用普通 import 引内核或 scripts/cli/*，钩子还没注册、对方的
 // .ts 就已经要加载了。类型节点擦除后什么都不剩，故安全。
 //
-// ⚠️ 因此：**本文件里除 `node:` 内置模块与 ./boot-hooks.ts 外，不允许出现任何普通静态 import**
+// 因此：**本文件里除 `node:` 内置模块与 ./boot-hooks.ts 外，不允许出现任何普通静态 import**
 //    —— `scripts/cli/` 下的自家子模块也不行。凡是要用的值，一律走下面的 load<T>()。
 //    这是本文件最容易被改坏的一处，论证全文见 docs/code/boot-layer.md。
 

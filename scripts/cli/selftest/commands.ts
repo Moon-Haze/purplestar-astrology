@@ -471,7 +471,7 @@ export function runCommandSplit({
 				}
 			}
 			// cities 删除后的数据表仍在（--city 容错解析在用）
-			// ⚠️ 读**真实定义处**：数据表现随其唯一消费者住进 `cli/birth/`（2026-10-13，
+			// 读**真实定义处**：数据表现随其唯一消费者住进 `cli/birth/`（2026-10-13，
 			// 原 `cli/data/` 单文件目录撤并）。断言若继续读旧路径，会 ENOENT 假红，
 			// 且掩盖真正的丢失（PROVINCES 没了该报的是内容不符，不是读不到）。
 			const cities = readFileSync(resolve(ctx.root, "cli", "birth", "cities.ts"), "utf8");

@@ -47,7 +47,7 @@
       闸门四项全绿、手写区与生成物零误报，4.4 曾以 `npm run review -- --no-run` 证明新 GENERATED 生效。
       当时按用户确认「照常推进 + 显式标注」以「1 项未完成」归档。
       复核（2026-11-22）：工作树已清理至 9 个改动，重跑 `npm run review` exit 0，输出
-      「✅ 无阻断项，闸门全绿 —— 可进入人工评审」；typecheck 0、selftest 12+14 全过、
+      「无阻断项，闸门全绿 —— 可进入人工评审」；typecheck 0、selftest 12+14 全过、
       npm test 内核层 120+5（基线 112+5，⚠ 增长为提示非阻断）、manual:check 逐字一致。
       原阻断自然解除，未提交 / stash / 回退任何改动，任务达成。
 - [x] 4.4 反向注入：临时手改 `docs/manual/combo-frequency.md` 一个字节 → review-gate

@@ -2,7 +2,7 @@
  * @file node:test 事件流的结构化聚合 reporter。
  */
 // ── npm test 的聚合 reporter ──
-// ⚠️ 由 test/lib/run.ts 以 `--test-reporter` 绝对路径挂载；只依赖单事件自带的可靠字段，
+// 由 test/lib/run.ts 以 `--test-reporter` 绝对路径挂载；只依赖单事件自带的可靠字段，
 // 不依赖「测试树形状」。原理与挂载细节见 docs/code/test-infra.md。
 import { Transform } from "node:stream";
 

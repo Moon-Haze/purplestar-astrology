@@ -5,7 +5,7 @@
  * 正格识别器。签名一律 `(ctx: DetectContext) => Pattern[]`：命中 `[one]`、未命中 `[]`，
  * 并进总表只发生在 `./index`；判词一律从 `PATTERN_VERDICTS` 取、经 `fillVerdict` 填占位符。
  *
- * ⚠️ 下方导出的数组**次序即 `detectPatterns` 的输出次序**（共同契约见 docs/code/patterns.md）。
+ * 下方导出的数组**次序即 `detectPatterns` 的输出次序**（共同契约见 docs/code/patterns.md）。
  *
  * @file 上格识别器 —— 古书条件最严、成格最难得的一组
  *
@@ -94,7 +94,7 @@ function detectZiFu({ chart }: DetectContext): Pattern[] {
 
 	// 判定域：同宫的那一宫必须是命宫或迁移宫。
 	//
-	// ⚠️ 口径由「任一同宫皆可」收窄，取 topic 侧（analysis.ts 的 detectGeJu）口径 ——
+	// 口径由「任一同宫皆可」收窄，取 topic 侧（analysis.ts 的 detectGeJu）口径 ——
 	// 它只认 `hasStar('命宫'|'迁移', …)`。旧口径下紫府同宫在任何宫都成格（只把未坐命的降为 75），
 	// 与 topic 侧实测 44/300 盘判定相反（如紫府坐财帛：这边报格、那边不报）。
 	// 代价：紫微天府同宫于它宫时不再产出「紫府同宫」，那类盘在这两处都不再有此格局。
@@ -247,7 +247,7 @@ function detectHuoTanLingTan({ chart }: DetectContext): Pattern[] {
 		return [];
 	}
 
-	// 判定域：火/铃与贪狼**同宫**。⚠️ 口径收窄的理由、与命宫解锚的代价、
+	// 判定域：火/铃与贪狼**同宫**。口径收窄的理由、与命宫解锚的代价、
 	// 火铃同宫只出一条的并列语义：详见 docs/code/patterns.md
 	const hasFire = hasStar(tan, "火星");
 	const hasLing = hasStar(tan, "铃星");
@@ -398,7 +398,7 @@ function detectJiYueTongLiang({ chart, ming }: DetectContext): Pattern[] {
 	// 「四星齐」与「恰好三星」同属一个格局名（机月同梁三星会并入机月同梁）：
 	// 判定域放宽到 `>= 3`，缺星时把「不全格」记进 breaking 并把 level 降为 60。
 	//
-	// ⚠️ 域是**三方四正**（含迁移宫），不是「命宫三方」—— topic 侧的 detectGeJu 用的是三方
+	// 域是**三方四正**（含迁移宫），不是「命宫三方」—— topic 侧的 detectGeJu 用的是三方
 	// （`[m, m+4, m+8]`），但那会丢掉全部三星盘：实测四星落在命宫三方的个数恒为 **0/1/2/4**
 	// （永不为 3），故 topic 侧的 ≥3 与「三方四正四星齐」在 300 条基准上是**同一组 26 盘**。
 	// 也就说那 55 张三星盘本来就是 analyze 独有的降级覆盖，topic 从不报它们、无矛盾可消；

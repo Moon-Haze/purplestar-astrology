@@ -1,7 +1,7 @@
 /**
  * 拆自 purple-star.ts，只依赖 `@/` 内核（例外 `import type { CaliberBasis }` 运行时擦除）。
  * 晚子时对照盘取数在 `./late-zi`，作参数递入 `lateZiSection`；零排盘、零 IO。
- * ⚠️ 引导层在 `registerHooks` 后动态加载，可静态 import；勿让 purple-star.ts 反向静态引。
+ * 引导层在 `registerHooks` 后动态加载，可静态 import；勿让 purple-star.ts 反向静态引。
  * 详见 docs/code/cli-chart.md。
  * @file 命盘渲染层
  */
@@ -52,7 +52,7 @@ export function birthplaceSection(basis: Pick<CaliberBasis, "lngNote" | "lngAmbi
 	}
 	if (basis.lngAmbiguous) {
 		out.push(
-			`  ⚠️ 存在同名候选：${basis.lngAmbiguous.join("、")} —— 已取最短名，如有误请直接用 --lng 指定经度`
+			`  存在同名候选：${basis.lngAmbiguous.join("、")} —— 已取最短名，如有误请直接用 --lng 指定经度`
 		);
 	}
 	if (out.length) {
@@ -232,7 +232,7 @@ function mingMajorBrief(c: ZiweiChart): string {
  * @returns 命中时追加行，末尾空行分隔
  * @remarks 23:00–23:59 出生子时跨两日，两口径**两张不同的盘**，本函数并列两盘紫微位与命宫
  *   主星；对照盘**参数非本函数排的**（经 `./late-zi` 取数），零排盘、零 IO。
- *   ⚠️ 锚「校正后」非「你给的钟表时间」：开 `--eot` 或西部城市，落 23:00–23:59 的常是
+ *   锚「校正后」非「你给的钟表时间」：开 `--eot` 或西部城市，落 23:00–23:59 的常是
  *   校正后真太阳时（喀什 02:30 → 前一日 23:37）。见 docs/code/cli-chart.md。
  */
 export function lateZiSection(
@@ -256,7 +256,7 @@ export function lateZiSection(
 		out.push("");
 		return out;
 	}
-	out.push("【⚠️ 晚子时口径提醒】");
+	out.push("【晚子时口径提醒】");
 	out.push(
 		"  校正后的真太阳时落在 23:00–23:59。子时横跨两日，两种口径排出的是**两张不同的盘**。"
 	);

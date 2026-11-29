@@ -1,6 +1,6 @@
 /**
  * 五点六、魁钺贵人倾向细分 —— 仅 overview / personality / career / wealth 出。
- * ⚠️ 天魁、天钺按**实际所落宫**取 `KUI_YUE_GUIREN_MAP` 该宫断语，与主题主宫无关；
+ * 天魁、天钺按**实际所落宫**取 `KUI_YUE_GUIREN_MAP` 该宫断语，与主题主宫无关；
  *    四主题共用内容，出与不出只由主题清单定；两星皆无或宫无断语则整节不出。
  * 完整口径见 docs/code/analysis.md。产出结构化条目流（一源双投影，见 `../items`）：
  * slot = `kui-yue`，aux（星名）/ palace（所在宫）。

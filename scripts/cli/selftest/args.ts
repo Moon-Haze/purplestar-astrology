@@ -29,7 +29,7 @@ import { SAMPLE_ARGV } from "./sample";
 export function runParseEngine({ ok }: Pick<SelftestDeps, "ok">): void {
 	ok("解析引擎：util.parseArgs tokens 底座——贪婪取值 / 等号式 / -- 分隔", () => {
 		// 解析引擎（spec §2.8）：底座 Node 内置 util.parseArgs tokens。
-		// ⚠️ 贪婪取值**版本敏感**（Node ≥ 22.15 贪婪；18.x 把负数当短选项），
+		// 贪婪取值**版本敏感**（Node ≥ 22.15 贪婪；18.x 把负数当短选项），
 		//    本断言钉死——Node 行为回退立即红。
 		const a = parseArgs(["--limit", "-3"], "knowledge");
 		eq(a.limit, "-3", "--limit -3 的值 ");
@@ -109,7 +109,7 @@ export function runArgSurface({ ok }: Pick<SelftestDeps, "ok">): void {
 		// （knowledge）与 `--chart`（synastry 的 --a-chart/--b-chart 裸名）都进作用域，
 		// 探针只剩**出生方前缀**一维：`a-`/`b-` 仅 synastry 认，叠 astrology 报错
 		// （前缀已退役，实际落「未知参数」——报错非空即守「不静默收下」）。
-		// ⚠️ 少了它，摘掉 args.ts 未知参数校验后 `astrology --a-chart x` 会静默通过
+		// 少了它，摘掉 args.ts 未知参数校验后 `astrology --a-chart x` 会静默通过
 		// 而无任何断言变红。
 		const outOfScope: Array<[string, string]> = [
 			// 命盘前缀（真实存在、归 synastry）：挑「存在但错位」的旗标，

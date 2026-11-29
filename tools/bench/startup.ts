@@ -39,7 +39,7 @@ import type { BirthInfo } from "@/types"; // 仅参与 typecheck，运行时被�
 // HERE = <仓库根>/tools/bench，上溯两级即仓库根（口径同 tools/db/*.ts）
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = resolve(HERE, "../..");
-// ⚠️ 字面路径，tools/ 不在 npm test 覆盖内 —— 漏改不会变红，只在实跑时报模块找不到。
+// 字面路径，tools/ 不在 npm test 覆盖内 —— 漏改不会变红，只在实跑时报模块找不到。
 //    probe 里的 `@/…` 动态 import 不在此列：走 LOADER 装的钩子，跟着 loader 的 ROOT 走。
 const CLI = resolve(SKILL_ROOT, "scripts/purple-star.ts");
 const LOADER = resolve(SKILL_ROOT, "test/lib/loader.ts");
@@ -148,7 +148,7 @@ function benchE2E(runs: number): E2ERow[] {
  * 顺序**必须**依赖先于依赖者：`cli/commands` 静态 import 了分析数据库等，
  * 放最后才能让它的边际值只反映自身与**尚未列入前面组**的那几份依赖。
  *
- * ⚠️ `+ classics` 与 `+ synastry-knowledge` 两组已删：那两个模块
+ * `+ classics` 与 `+ synastry-knowledge` 两组已删：那两个模块
  *    随同名命令搬去 `purplestar-classics` / `purplestar-synastry` 后，源的内核根里**没有
  *    这两个文件**，留着会让探针以 ERR_MODULE_NOT_FOUND 退出（tools/ 不在 npm test 覆盖内，
  *    这类失效只会在实跑时暴露）。它们当年记的是「仅某条命令需要」的懒加载余地，
@@ -219,7 +219,7 @@ interface ProbeResult {
  * 探针源码。在**真实 node** 下运行；先加载 loader（注册 registerHooks），
  * 之后所有 `@/...` 动态 import 才能解析。
  *
- * ⚠️ 探针内不得出现静态 `@/` import —— 那会在 hook 注册前求值而崩溃，
+ * 探针内不得出现静态 `@/` import —— 那会在 hook 注册前求值而崩溃，
  * 与 CLI 引导层是同一条约束。
  *
  * @returns 探针脚本源码（在目标进程里现写现跑，故为字符串）

@@ -5,7 +5,7 @@
  * 签名一律 `(ctx: DetectContext) => Pattern[]`：命中 `[one]`、未命中 `[]`，并进总表只发生在
  * `./index`；判词一律从 `PATTERN_VERDICTS` 取、经 `fillVerdict` 填占位符。
  *
- * ⚠️ 下方导出的数组**次序即 `detectPatterns` 的输出次序**（共同契约见 docs/code/patterns.md）。
+ * 下方导出的数组**次序即 `detectPatterns` 的输出次序**（共同契约见 docs/code/patterns.md）。
  *
  * @file 助力格识别器 —— 吉星夹拱、双禄三奇一类「锦上添花」的格局
  *

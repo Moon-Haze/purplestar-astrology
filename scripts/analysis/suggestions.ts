@@ -1,7 +1,7 @@
 /**
  * @file 本盘信号确定性生成建议（dynamic-topic-suggestions）
  * 主星亮度/三方四化/大限关系；{@link AnalysisContext}→句+依据。
- * `views/suggestions.ts`/`--report` 仅装配。⚠️同盘同参一致；缺信号降 `TOPIC_SUGGESTION_FALLBACK`
+ * `views/suggestions.ts`/`--report` 仅装配。同盘同参一致；缺信号降 `TOPIC_SUGGESTION_FALLBACK`
  * 标「无命中信号」(spec「综合建议按盘推算」)，不虚构。
  * @packageDocumentation
  */
@@ -83,7 +83,7 @@ export function buildTopicSuggestions(ctx: AnalysisContext): SuggestionLine[] {
 			out.push({ text: fill(t.text, slots), basis: "主星亮度" });
 		}
 		if (t.kind === "lu" || t.kind === "ji") {
-			// ⚠️ `m.mutagen`=四化字，`kind`=lu/ji，须经 `SIHUA_CHAR_TO_KEY`；
+			// `m.mutagen`=四化字，`kind`=lu/ji，须经 `SIHUA_CHAR_TO_KEY`；
 			// 直比恒假，「本命四化」不命中，此处修复。
 			const hit = ctx.mutagenInSanFang.find(m => SIHUA_CHAR_TO_KEY[m.mutagen] === t.kind);
 			if (hit) {

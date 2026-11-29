@@ -1,6 +1,6 @@
 /**
  * 格局识别：`ZiweiChart` 判格局。
- * ⚠️ 每识别器最多 1 条（12960 盘实证）；判词取 `PATTERN_VERDICTS`，禁 `description`/`source`；只看结构化字段。
+ * 每识别器最多 1 条（12960 盘实证）；判词取 `PATTERN_VERDICTS`，禁 `description`/`source`；只看结构化字段。
  * 「回归与效力边界」见 docs/code/patterns.md。
  * @file 格局识别
  * @packageDocumentation
@@ -36,7 +36,7 @@ const DETECTORS: ReadonlyArray<Detector> = [
 /**
  * @param chart - 命盘（`ZiweiChart`）
  * @returns 命中格局清单
- * @remarks 依 `DETECTORS` 调用，识别器互不排斥；`name` 可带星名。⚠️ 命宫缺失返空数组；顺序即语义。
+ * @remarks 依 `DETECTORS` 调用，识别器互不排斥；`name` 可带星名。命宫缺失返空数组；顺序即语义。
  * @example detectPatterns(chart)
  */
 export function detectPatterns(chart: ZiweiChart): Pattern[] {

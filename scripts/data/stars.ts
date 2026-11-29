@@ -1,6 +1,6 @@
 /**
  * @file 星曜数据：主星亮度表与十四主星释义（2026-10-11 从 `constants.ts` 拆出，逐字迁移）。
- * ⚠️ 两表均无消费者（详见各表）。口径见 docs/code/data-tables.md。
+ * 两表均无消费者（详见各表）。口径见 docs/code/data-tables.md。
  * @packageDocumentation
  */
 
@@ -9,7 +9,7 @@
  * 值域为 `algorithm.ts` 的 `mapBrightness` 输出域（`"bright"`/`"normal"`/`"dim"`），非 iztro 原字；
  * 庙/旺=`bright`、利/平=`normal`、不利/陷=`dim`。
  * 仅覆盖 6 颗（紫微、天机、太阳、武曲、天同、廉贞），另 8 颗不在表内。
- * ⚠️ 无消费者：运行时 `Star.brightness` 全取 iztro 亮度字经 `mapBrightness` 归并，**未走本表**；
+ * 无消费者：运行时 `Star.brightness` 全取 iztro 亮度字经 `mapBrightness` 归并，**未走本表**；
  * 仅数据留存，改它不影响输出。
  */
 export const STAR_BRIGHTNESS: Record<string, Record<number, string>> = {
@@ -103,7 +103,7 @@ export const STAR_BRIGHTNESS: Record<string, Record<number, string>> = {
  * 十四主星释义（倪海厦体系）：星名 → `{ keywords, nature, element }`。
  * 消费者：`cli/commands/index.ts` 的「主星释义」查询与关键词展示；`cli/selftest/index.ts` 断言
  * （恰 14 条，键集合与 iztro 十四主星一致）。
- * ⚠️ 不参与安星与格局判定，只影响文案。增删会让 `selftest` 的「星曜释义条数」断言变红。
+ * 不参与安星与格局判定，只影响文案。增删会让 `selftest` 的「星曜释义条数」断言变红。
  * 线上 14 主星 × 主题论断库（`STAR_DB`）不在本 skill 内，勿混。
  */
 export const STAR_DESCRIPTIONS: Record<

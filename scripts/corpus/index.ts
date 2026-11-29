@@ -9,7 +9,7 @@ import { guSuiFu } from "./data/gusuifu";
 import { ziWeiQuanJi } from "./data/quanji";
 import { ziWeiQuanShu } from "./data/quanshu";
 
-/** 古籍。⚠️ 序即 {@link searchClassics} 命中序。 */
+/** 古籍。序即 {@link searchClassics} 命中序。 */
 export const ALL_BOOKS: Book[] = [guSuiFu, ziWeiQuanJi, ziWeiQuanShu];
 
 /** 段落总数。@remarks 加载时算，`selftest` 哨兵「数据源可用」。 */

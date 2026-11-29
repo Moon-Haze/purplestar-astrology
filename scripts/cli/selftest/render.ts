@@ -86,7 +86,7 @@ export function runKnowledgeSource({ ok, ctx }: Pick<SelftestDeps, "ok" | "ctx">
 		return "mingpan / daxian / liunian / liuyue";
 	});
 	ok("引导层豁免有界：boot-hooks.ts 只依赖 node: 内置", () => {
-		// boot-hooks 豁免为何成立 + 「写全扩展名」哑雷（⚠️ 本断言守的就是后一种）：
+		// boot-hooks 豁免为何成立 + 「写全扩展名」哑雷（本断言守的就是后一种）：
 		// 详见 docs/code/cli-selftest.md
 		const src = readFileSync(resolve(ctx.root, "boot-hooks.ts"), "utf8");
 		const specs = [...src.matchAll(/^\s*import\s[^;]*?from\s+["']([^"']+)["']/gm)].map(

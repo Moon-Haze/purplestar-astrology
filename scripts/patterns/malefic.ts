@@ -5,7 +5,7 @@
  * 签名一律 `(ctx: DetectContext) => Pattern[]`：命中 `[one]`、未命中 `[]`，并进总表只发生在
  * `./index`；判词一律从 `PATTERN_VERDICTS` 取、经 `fillVerdict` 填占位符。
  *
- * ⚠️ 下方导出的数组**次序即 `detectPatterns` 的输出次序**（见 docs/code/patterns.md）。
+ * 下方导出的数组**次序即 `detectPatterns` 的输出次序**（见 docs/code/patterns.md）。
  *
  * @file 恶格识别器 —— 煞忌交侵、主刑伤波折的一组，成格条件与上格同严
  *

@@ -168,7 +168,7 @@ export function buildAnalyzeJson(input: {
 				};
 			})(),
 			lateZi: { candidate: basis.lateZiCandidate, applied: basis.isLateZi },
-			// basis：让 JSON 自描述「这张盘是怎么来的」，下游据此复述真太阳时与晚子时提示。键名不叫 trueSolar（notes 含农历换算与出生地解析）。⚠️ 显式四键冻结契约（chart-view.ts 只声明四键）：整包序列化多出 longitude/lngNote/clockTime 等键，类型拦不住运行时，键集在此声明，论证见 docs/code/cli-commands.md。
+			// basis：让 JSON 自描述「这张盘是怎么来的」，下游据此复述真太阳时与晚子时提示。键名不叫 trueSolar（notes 含农历换算与出生地解析）。显式四键冻结契约（chart-view.ts 只声明四键）：整包序列化多出 longitude/lngNote/clockTime 等键，类型拦不住运行时，键集在此声明，论证见 docs/code/cli-commands.md。
 			basis: {
 				note: basis.note,
 				notes: basis.notes,
@@ -447,7 +447,7 @@ export function cmdAstrology(args: CliArgs) {
 			"",
 			text,
 			"",
-			"⚠️ 知识来源分级：以上论断出自分析数据库 —— 其中「倪师说」引号句部分为传统口诀的",
+			"知识来源分级：以上论断出自分析数据库 —— 其中「倪师说」引号句部分为传统口诀的",
 			`   风格化转述，不一定是《天纪》逐字原话（${KNOWLEDGE_GRADE_ORDER.join(" / ")} 四级），`,
 			"   引用下断语时请注明口径。",
 		].join("\n");

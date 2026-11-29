@@ -138,7 +138,7 @@ export function runFortuneData({ ok }: Pick<SelftestDeps, "ok">): void {
 		if (!p) {
 			throw new Error("isSoulPalace 不存在");
 		}
-		// ⚠️ 探针拆串（"lu"+"cky"）：防止后续批量改名 sed 把断言探针连同实现一起替换，
+		// 探针拆串（"lu"+"cky"）：防止后续批量改名 sed 把断言探针连同实现一起替换，
 		//    那会让这条断言变成恒真（Task 3 实测踩过）。
 		const oldLucky = "lu" + "cky";
 		const oldSha = "s" + "ha";
@@ -390,7 +390,7 @@ const CALIBER_SAMPLE: BirthInfo = { year: 1986, month: 7, day: 15, timeIndex: 5,
 /**
  * 会照行在节文案里的形态（`本命X化Y`）—— 大限 / 流年两节逐字同形。
  *
- * ⚠️ 星名限定为 1–3 个汉字：放任 `.+?` 会从「本命四化星固定不动…本命化禄」这类
+ * 星名限定为 1–3 个汉字：放任 `.+?` 会从「本命四化星固定不动…本命化禄」这类
  *    解说句里跨句捞出假命中（本组第一版就栽在这里）。
  */
 const CITE_RE = /本命([\u4e00-\u9fa5]{1,3})化(禄|权|科|忌)/g;

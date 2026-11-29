@@ -16,7 +16,7 @@
 // （即 `rowsToSample(first, rows)`）。
 // 不拆 {sample, palaces}：拆就得列名，成 `SampleRow` / `PalaceRow` 第三副本；原样存零副本，
 // 只读要用的列，多余列（含 `sample_id`）无影响。
-// ⚠️ `sample_id` 是 BigInt，`JSON.stringify` 遇即抛；统一 `Number()` 归一（不影响断言）。
+// `sample_id` 是 BigInt，`JSON.stringify` 遇即抛；统一 `Number()` 归一（不影响断言）。
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,7 +47,7 @@ interface RawEntry {
 
 /**
  * 从 charts.jsonl 按特征挑样本，找不到即抛错，不静默少导。
- * ⚠️ 每条特征各占一样本（挑走的不参与后续），无去重则前几条落同一样本 ——
+ * 每条特征各占一样本（挑走的不参与后续），无去重则前几条落同一样本 ——
  * 实测「首条 / 天钺 / 真四化」都指向 1924-1-1，四条缩水成两条。
  * @param parsed - charts.jsonl 全部行
  * @returns 按特征挑出的样本，各占一条

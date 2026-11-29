@@ -1,6 +1,6 @@
 /**
  * 单向依赖：计算层 → 数据层 → 契约层；不得反向 import 计算层。
- * ⚠️ 共享判据「被多个模块消费」：单一消费者表不收
+ * 共享判据「被多个模块消费」：单一消费者表不收
  *    （`cli/birth/cities.ts` 曾单开 `cli/data/`，2026-10-13 撤并回消费方）。
  * 优先 import 具体域文件；域名见 docs/code/data-tables.md。
  * @file `scripts/data/` 数据层门面

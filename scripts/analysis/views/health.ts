@@ -1,10 +1,10 @@
 /**
  * 五点五、疾厄宫 —— 通盘最差宫 + 煞忌警示（仅 health 出）。
- * ⚠️ 倪师真法三层（语料 05-illness「核心方法论(重大修正)」，带回放）：① 星曜断病
+ * 倪师真法三层（语料 05-illness「核心方法论(重大修正)」，带回放）：① 星曜断病
  * 「参考可以，真批没有用」（「七杀在疾厄不是痔疮，这都没有
  *    用」）——不进现役；② 真批先看**通盘**找最差宫（「两个宫都差，肝肾一起病」）；
  * ③ 脏腑按《内经》歌诀查**地支**，非星曜五行。
- * ⚠️ 引语两档：歌诀 `ZI_WU_ORGAN_VERSE` **逐字**有守卫；其余为**轻清洗转述**（可溯
+ * 引语两档：歌诀 `ZI_WU_ORGAN_VERSE` **逐字**有守卫；其余为**轻清洗转述**（可溯
  * 非逐字，不在 grades 对拍面，本注释声明）。旧「星曜辅助」（`ZIWU_LIUZHU` 主星
  * 五行映射）退役后**彻底删除**。口径史见 docs/code/analysis.md §8.9 与
  * corpus/data/annotations.ts 同条目。产出**结构化条目流**（见 `../items`）：四个 slot
@@ -31,7 +31,7 @@ const SLOT_FEMALE = "extra:女命妇科保养";
  * 通盘最差宫判定（评审 Q2：按语料示例**归纳**，非原话规则）——化忌落宫与煞星聚合者
  * 最凶（示例：「这个在子时是不是化忌，最凶的在什么胆，七杀在这边七杀 是个杀星」）。
  * 化忌权重高于单煞；同分并列取前二（「两个宫都差」双宫形态）。无化忌无煞返回空数组，
- * 主轴降级「未见显著凶宫」。⚠️ 取舍：例句「杀星」含七杀（主星），实现只数六煞
+ * 主轴降级「未见显著凶宫」。取舍：例句「杀星」含七杀（主星），实现只数六煞
  * （SHA_NAMES），**主星杀星不计**；六煞与四煞（SHA_HARD）并存。
  * @param chart - 命盘（逐宫：化忌 +2、每颗六煞 +1）
  * @returns 最高分宫地支索引，同分并列取前二（盘序在先优先）；全盘无化忌无煞为空数组
@@ -54,7 +54,7 @@ function worstPalaces(chart: ZiweiChart): number[] {
 
 /**
  * 疾厄宫主轴（真法）+ 参考（降级）+ 煞忌警示。
- * ⚠️ 本函数是 `../data` 的 `PALACE_BRANCH_ORGAN` / `ZI_WU_ORGAN_VERSE` **唯一使用点**。
+ * 本函数是 `../data` 的 `PALACE_BRANCH_ORGAN` / `ZI_WU_ORGAN_VERSE` **唯一使用点**。
  * @param ctx - 主题上下文（{@link AnalysisContext}）：读命盘、主题键、主宫与三方四正；非 `health` 返回空数组
  * @returns 条目流：最差宫主轴（无凶宫降级）→ 疾厄参考 → 煞忌警示 → 女命妇科保养；非 health 为空数组
  */
@@ -113,14 +113,14 @@ function renderHealthItems(ctx: AnalysisContext): AnalysisItem[] {
 			items.push(blankItem(SLOT_MAIN));
 		}
 
-		// 煞星警示（四煞取单点 SHA_HARD，与格局同源）。⚠️ 引文与 grades 对拍盲区：
+		// 煞星警示（四煞取单点 SHA_HARD，与格局同源）。引文与 grades 对拍盲区：
 		// 对拍只扫 analysis/data.ts（selftest/guard.ts），渲染面引语不在对拍面——
 		// 本行引语准确性靠本注释与语料锚点人工维持。
 		const shaInPalace = mainPalace.stars.filter(s => SHA_HARD.includes(s.name));
 		if (shaInPalace.length > 0) {
 			items.push(
 				contentItem(
-					`⚠️ **煞星入疾厄**：${shaInPalace.map(s => s.name).join("、")}——倪师《天纪 07》擎羊陀罗病灾论：「流年逢到这两颗星，身体病灾就来了」。需提前体检，流年化忌入此宫时尤防手术意外。`,
+					`**煞星入疾厄**：${shaInPalace.map(s => s.name).join("、")}——倪师《天纪 07》擎羊陀罗病灾论：「流年逢到这两颗星，身体病灾就来了」。需提前体检，流年化忌入此宫时尤防手术意外。`,
 					SLOT_WARN,
 					{ aux: shaInPalace.map(s => s.name).join("、") }
 				)
@@ -135,7 +135,7 @@ function renderHealthItems(ctx: AnalysisContext): AnalysisItem[] {
 		if (jiInSanFang && refOrgan) {
 			items.push(
 				contentItem(
-					`⚠️ 三方四正有化忌——疾厄宫参考脏腑（**${refOrgan.organ}**）在化忌年份最需重点体检；旺时（${refOrgan.peakTime.split("、")[0]}）应让该脏腑充分休息。`,
+					`三方四正有化忌——疾厄宫参考脏腑（**${refOrgan.organ}**）在化忌年份最需重点体检；旺时（${refOrgan.peakTime.split("、")[0]}）应让该脏腑充分休息。`,
 					SLOT_WARN,
 					{ mutagen: "忌" }
 				)

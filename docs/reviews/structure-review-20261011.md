@@ -37,7 +37,7 @@
 
 ---
 
-## 候选 1 · 消解 `args ↔ option-scope` 模块图双向引用 　【Strong · 小】✅ 已实施（2026-10-11）
+## 候选 1 · 消解 `args ↔ option-scope` 模块图双向引用 　【Strong · 小】已实施（2026-10-11）
 
 > 落地结果：`OptionScope` 接口迁入 `option-scope.ts`（与 `OPTION_SCOPE` 值同居），
 > 该文件现为零依赖叶子；实测 import 图：`option-scope → （无）`、`args → option-scope + args-table`，双向引用消失。
@@ -64,7 +64,7 @@
 
 ---
 
-## 候选 2 · `args.ts` 声明数据与解析逻辑分离 　【Medium】✅ 已实施（2026-10-11）
+## 候选 2 · `args.ts` 声明数据与解析逻辑分离 　【Medium】已实施（2026-10-11）
 
 > 落地结果：新建 `args-table.ts`（284 行，零依赖：`OptionSpec` / `OptionGroup` /
 > `OPTION_GROUPS` / `OPTION_ALIASES` / `ALL_OPTION_NAMES` / `camelKey`）；

@@ -211,7 +211,7 @@ export function runDocConsistency({ ok, ctx }: Pick<SelftestDeps, "ok" | "ctx">)
 				throw new Error("test/README.md 缺升级 iztro 的 pin 改写警告");
 			}
 		},
-		// ⚠️ README.md / AGENTS.md / test/README.md 是**仓库级**文档，不进分发包
+		// README.md / AGENTS.md / test/README.md 是**仓库级**文档，不进分发包
 		// （包只含 SKILL.md / package.json / references/ / scripts/ 四项），
 		// 故在包形态下显式跳过 —— 判据与理由见 kit.skipUnlessRepo。
 		{ skip: skipUnlessRepo(ctx, "仓库级文档（README/AGENTS/test-README）不入分发包") }

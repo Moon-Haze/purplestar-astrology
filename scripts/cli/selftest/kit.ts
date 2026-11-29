@@ -121,7 +121,7 @@ export function createHarness(): {
  * @param why - 跳过原因
  * @returns 不该跑时返跳过原因
  * @remarks 判据「包根有没有 `AGENTS.md`」：探针指现存文件防降级；
- * `test/repo.test.ts` 盯。⚠️ 别加多余 skip。
+ * `test/repo.test.ts` 盯。别加多余 skip。
  */
 export function skipUnlessRepo(ctx: { root: string }, why: string): string | undefined {
 	const repoOnly = resolve(ctx.root, "..", "AGENTS.md");

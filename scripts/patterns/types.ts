@@ -13,7 +13,7 @@ import type { ZiweiChart, Palace } from "../types";
 // ────────────────── 类型 ──────────────────
 /**
  * 成立条件分层。
- * @remarks ⚠️ 三数组是回填已判定项的结果记录，非判定依据：识别器先判完再把命中项写给
+ * @remarks 三数组是回填已判定项的结果记录，非判定依据：识别器先判完再把命中项写给
  * 文案层，故「某条件不在 `required` 里」不等于「该条件不成立」（见 docs/code/patterns.md）。
  * `required` 全成立才推入格局；`bonus`/`breaking` 只影响 {@link Pattern.level}（有 breaking 降级）。
  */
@@ -66,10 +66,10 @@ export interface Pattern {
  * 这样既让注册表能是一张同签名函数数组（见 {@link Detector}），又保住
  * 「这个识别器依不依赖命宫」在签名处一眼可见。
  *
- * ⚠️ `ming` 由 `detectPatterns` 保证非空：无命宫时它已提前 `return`，
+ * `ming` 由 `detectPatterns` 保证非空：无命宫时它已提前 `return`，
  * 识别器无须再判空。
  *
- * ⚠️ 本接口原先在 `patterns.ts` 内是 module-private，拆出后必须 export 才能被识别器引用。
+ * 本接口原先在 `patterns.ts` 内是 module-private，拆出后必须 export 才能被识别器引用。
  */
 export interface DetectContext {
 	/** 待判的整张命盘 */
@@ -108,10 +108,10 @@ export type Detector = (ctx: DetectContext) => Pattern[];
  *   只有个位数（如 `紫府同宫` / `紫府同宫格` 实为一个词差一个「格」字，古籍里
  *   两种写法都在用）。这类改按书写约定统一，`note` 写明理由。
  *
- * ⚠️ **表里的数字是当时实测，语料一改就作废。** `test/invariants.test.ts` 有一条
+ * **表里的数字是当时实测，语料一改就作废。** `test/invariants.test.ts` 有一条
  * 预言机从古籍库重算并与此表比对 —— 它变红时该**重新裁决**，不是把数字改大。
  *
- * ⚠️ 计数口径是**原文子串**，不区分语境、也不扣包含重叠：故 `紫府同宫` 的 2 次里
+ * 计数口径是**原文子串**，不区分语境、也不扣包含重叠：故 `紫府同宫` 的 2 次里
  * 有 1 次其实是写在「紫府同宫格」里的。本表只用来比大小，不用来断言语义。
  */
 export interface GejuNameAlias {

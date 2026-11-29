@@ -9,7 +9,7 @@
  * 只导入紫微斗数相关的五册（01-stars / 02-palaces / 03-patterns / 04-sihua /
  * 05-illness）；易经 / 堪舆 / 铁板等册不属本 skill 知识面，不导入。
  *
- * ⚠️ 来源与许可：语料出自 nihai-tianji-corpus（倪海厦《天纪》结构化语料库），
+ * 来源与许可：语料出自 nihai-tianji-corpus（倪海厦《天纪》结构化语料库），
  * CC BY-NC-SA 4.0——引用须署名、非商业、相同方式共享；生成的数据文件头部带
  * 来源声明，勿删。
  *
@@ -87,11 +87,11 @@ const lines: string[] = [
 	" * 倪海厦《天纪》紫微斗数判语（生成快照）—— 由 tools/corpus 下的导入工具从",
 	" * nihai-tianji-corpus（倪海厦《天纪》结构化语料库）导入。",
 	" *",
-	" * ⚠️ 来源与许可：语料 **CC BY-NC-SA 4.0**（署名—非商业—相同方式共享）；",
+	" * 来源与许可：语料 **CC BY-NC-SA 4.0**（署名—非商业—相同方式共享）；",
 	" * 本文件只收录紫微斗数相关五册（主星 / 十二宫 / 格局 / 四化 / 疾厄）。",
 	" * 每条带 [part §section @时:分:秒] 溯源，回放 URL 见 `replayUrl`。",
 	" *",
-	" * ⚠️ 生成文件 —— 重导命令：npx tsx tools/corpus/import-tianji.ts，**不要手改**。",
+	" * 生成文件 —— 重导命令：npx tsx tools/corpus/import-tianji.ts，**不要手改**。",
 	" */",
 	"",
 	"// 来源许可（CC BY-NC-SA 4.0）与溯源字段口径同时收录于 docs/code/corpus.md。",

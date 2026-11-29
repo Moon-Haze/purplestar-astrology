@@ -240,8 +240,8 @@ CLI 必须在**求值之前**注册解析钩子，而 ESM 的静态 `import` 会
 
 本项目的排盘与运限四化以文墨天机为准（亮度走文墨 SB 表覆写、运限四化含大限宫干层），论断框架仍严格按倪海厦《天纪》三合派。以下飞星派工具**继续禁用**，不得使用：
 
-- ❌ **宫干自化** —— `algorithm.ts` 不填充 `Palace.selfMutagen`
-- ❌ **来因宫**
+- **宫干自化** —— `algorithm.ts` 不填充 `Palace.selfMutagen`
+- **来因宫**
 
  `mutagen.ts` 导出六层四化（生年 / 大限宫干 `getDaXianMutagen` / 流年 / 流月 / 流日 `getDailyMutagen` / 流时 `getHourlyMutagen`）；宫干自化与来因宫函数已删除，全仓零调用点。`types.ts` 的**绊线字段刻意保留**（`Palace.selfMutagen` 与 `SelfMutagenMark` / `DecadalMutagen` 类型；`Decadal` 结构不加字段，大限宫干四化走纯函数层）——断言要盯的正是「有没有被填回」。**要删这些字段，先读 `docs/code/chart-kernel.md` 的「绊线字段」一节。**
 

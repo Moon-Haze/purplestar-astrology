@@ -158,7 +158,7 @@ describe("astrology --report 全盘报告", () => {
 		assert.equal((t.match(/> \*\*定调/g) ?? []).length, 13, "13 个定调引用块");
 		assert.equal((t.match(/^### 命盘依据$/gm) ?? []).length, 13, "13 个命盘依据小节");
 		assert.equal((t.match(/^### 综合建议$/gm) ?? []).length, 13, "13 个综合建议小节");
-		assert.ok(t.includes("⚠️ **知识来源分级**"), "尾注应披露来源分级");
+		assert.ok(t.includes("**知识来源分级**"), "尾注应披露来源分级");
 	});
 
 	it("经典出处引文出自本仓古籍库（含《骨髓赋》等书名）", async () => {

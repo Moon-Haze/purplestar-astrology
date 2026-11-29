@@ -12,8 +12,8 @@ export const CREATE_DB_PRAGMAS = ["PRAGMA force_compression='zstd'"];
 
 // 主题名唯一源：scripts/analysis/data.ts 的 TOPIC_KEYS，供视图/构建/校验共用，列序不漂移。
 //
-// ⚠️ TOPIC_KEYS 别名视图主题，拼 SQL 取列须用 STORAGE_TOPIC_KEYS，混用报 `column not found`（Phase 4）。
-// ⚠️ 相对路径而非 `@/`：tools/ 由 tsx 直执行不走解析钩子；随内核位置（scripts/）改，漏改测试不红、实跑报找不到模块。
+// TOPIC_KEYS 别名视图主题，拼 SQL 取列须用 STORAGE_TOPIC_KEYS，混用报 `column not found`（Phase 4）。
+// 相对路径而非 `@/`：tools/ 由 tsx 直执行不走解析钩子；随内核位置（scripts/）改，漏改测试不红、实跑报找不到模块。
 import { STORAGE_TOPIC_KEYS, TOPIC_KEYS, type TopicKey } from "../../scripts/analysis/data";
 export { STORAGE_TOPIC_KEYS, TOPIC_KEYS, type TopicKey };
 
@@ -101,7 +101,7 @@ export function dictPathFor(dbPath: string): string {
 }
 
 // 库内 topics 视图：13 列文本由行号数组拼回，列序同原 Parquet 版，SQL 无需改。
-// ⚠️ unnest 展开与两处 LEFT JOIN 缺一不可（实测：数组变字面量、NULL 行消失），详见 docs/code/db-tools.md
+// unnest 展开与两处 LEFT JOIN 缺一不可（实测：数组变字面量、NULL 行消失），详见 docs/code/db-tools.md
 /**
  * inline `topics` 视图 SQL：行字典→原文行。
  * @returns VIEW 语句
@@ -155,7 +155,7 @@ export async function openReadOnly(p: string): Promise<DuckDBConnection> {
 export type DbLayout = "inline" | "parquet";
 
 // ── 输出位置唯一定义处 ──
-// build/verify/query 共用；固定文件名与 `..` 段拒收（⚠️ 校验须内联各函数体，抽公共函数断不了污点流），详见 docs/code/db-tools.md
+// build/verify/query 共用；固定文件名与 `..` 段拒收（校验须内联各函数体，抽公共函数断不了污点流），详见 docs/code/db-tools.md
 /**
  * 目录内库文件路径；`--out` 含 `..` 段即报错。
  * @param outDir - 输出目录
@@ -363,7 +363,7 @@ export async function detectLayout(conn: DuckDBConnection): Promise<DbLayout | "
 
 // ── 读侧：查询目标解析与 dataset 形态的打开 ──
 // 形态判定（spec §6.1）：有 dataset/ 就走 dataset，库只在没有 dataset/ 时才用。
-// ⚠️ 顺序不能反（dataset 形态下视图/宏按次现建，库内定义烧死构建期路径、且无宏）：
+// 顺序不能反（dataset 形态下视图/宏按次现建，库内定义烧死构建期路径、且无宏）：
 // 详见 docs/code/db-tools.md
 /** 查询目标的三种形态：库文件、dataset 目录，或两者都不存在。 */
 export type QueryTarget =

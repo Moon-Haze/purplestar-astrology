@@ -168,7 +168,7 @@ export function readAnalyzeJson(file: string, side: string): AnalyzeJson {
 		throw new Error(
 			`${side}方命盘文件不是合法 JSON：${file}\n` +
 				`  ${(err as Error).message}\n` +
-				`  ⚠️ 生成时请确认重定向拿到的是 JSON 本身 —— 排盘失败时写进文件的是错误信息。`,
+				`  生成时请确认重定向拿到的是 JSON 本身 —— 排盘失败时写进文件的是错误信息。`,
 			{ cause: err }
 		);
 	}
