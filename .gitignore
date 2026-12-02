@@ -15,15 +15,8 @@ node_modules/
 #    eza 别名，会把目录显示成空的（2026-09-25 曾据此误判「语料已丢失」）。
 reference/
 
-# ── 样本数据集（按用途分流，2026-10-09 起）────────────────
-# 仅 topics-*.parquet 出库：已下线数据路线（二进制全量重传、运行时零依赖，磁盘保留、可经 tools/db/build-duckdb.ts 重建）。
-db/dataset/topics-*.parquet
-
-# ── 不入版本控制的数据 ────────────────────────────────────
-# duckdb（641.5 MiB 超限）是构建中间物，随时可弃；.staging/ 半截产物误入 git add -A 会写进历史。
-db/dataset.staging/
-db/ziwei.duckdb*
-db/tar-shards/
+# ── 样本数据集────────────────
+db/
 
 # 518k 分片语料（tools/db/generate-shards.ts 生成，约 5.5GB；build:db 的默认 --src）
 samples-out/
@@ -54,11 +47,13 @@ books/**
 # 运行产物，非 skill 分发件，也不应进版本控制。
 NOTES.md
 workflows/
-.zcode/config.json
+.zcode/
 .memory/
 .dsh/
 apk/
+app/
 .wmtj-re/
+.wenmo-oracle/
 logs/
 tmp/
 androguard.db
