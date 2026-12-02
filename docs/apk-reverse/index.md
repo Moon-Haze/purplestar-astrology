@@ -100,6 +100,9 @@
 | `pattern-spec.md` | **格局判定语言无关规格**：讲清格局层只做匹配、不参与算星，以及文墨把格局定位为「初筛」 | 规格整理阶段 | TS 复现格局层的输入/判定/输出关系依据 |
 | `pattern-audit-2026-11-27.md` | **格局交叉校对报告**：APK 明文池格局条文 vs `scripts/patterns/`，逐条比对一致与差异 | 校对阶段（2026-11-27） | 查两边格局条文的对应关系，避免重复校对 |
 | `wmtj-unresolved.md` | **未解项现状表**：原「未破解部分挖掘计划」的更新版，5 项中 4 项已解决，按现状重排 | 现状盘点阶段 | 想知道「还剩什么没做」先读此文；与仓库根 `task.md` 互补（本文讲逆向残项） |
+| `pc-engine-reimplementation.md` | **PC 2.0.15 明文源码复刻记录**：68 张表（`scripts/data/wenmo-pc-tables.json`）+ 2,169 行 TS 排盘与六层运限引擎（`scripts/wenmo-pan/`）+ 12 项静态表三方对拍 + 216 例内核对拍（2026-12-02 已补齐 1,000 例真机引擎 1:1 对拍） | TS 复刻阶段（2026-12-01） | 查复刻进度、4 处已知口径差异、闸门实测结果与双内核接线待办 |
+| `oracle-injection-and-mlk.md` | **动态预言机实测、SWF 字节码注入与 `.mlk` 格式破译**：FFDec P-code 注入工作流（`WmtOraclePatcher.java`）、ZWS 容器格式、Wine/模拟器签名墙/UI 三路定性、移动版 `.mlk` 格式与密钥（`56965747`）、AIR SDK `adl.exe` 探索历程 | 动态预言机阶段（2026-12-01） | 查 SWF P-code 注入、ZWS 容器与 `.mlk` 编码规范；最终闭环方案见 `oracle-validation-1000-2026-12-02.md` |
+| `oracle-validation-1000-2026-12-02.md` | **原版预言机闭环与 1,000 例实盘对拍**：AIR 51.5.1 `adl64.exe` + `proton-cachyos-native` + `amxmlc`/`Loader.loadBytes` 反射方案、2.8 秒 1,000 例（70,000 星）1:1 对拍 100% 通过、文墨子时地劫 `SB[28][0]` 越界 bug 发现、项目内运行环境 `.wenmo-oracle/` 与 `tools/wenmo-oracle/` | 实盘验证闭环（2026-12-02） | 想在项目内一键复现 1,000 例文墨原版引擎对拍，或查子时地劫原版 bug 与反射调用参数，先读此文 |
 | `task.md`（仓库根） | **复现待办台账**：六档分类记录「还要做什么」，第一档三项已全部完成并附证据                                                                                                           | 任务台账（2026-11-29）           | 每次完成一项改状态 + 加证据路径，不删除历史条目                                                                                                  |
 
 ---
@@ -140,6 +143,8 @@
 | 我要用 TS 复现整个排盘流程，从哪份规格起手 | 维度 c 语言无关规格 | `algorithm-spec.md`（主流水线）；格局层见 `pattern-spec.md` |
 | 文墨格局与本仓 `scripts/patterns/` 对得上吗 | 维度 c 格局校对 | `pattern-audit-2026-11-27.md` |
 | 逆向还剩哪些残项没解决 | 维度 c 未解项现状 | `wmtj-unresolved.md`（与仓库根 `task.md` 的 TS 复现台账互补） |
+| PC 明文源码复刻成 TS 引擎了吗 / 对拍验证到什么程度 | 维度 c 复刻与实盘对拍记录 | `pc-engine-reimplementation.md`；1,000 例真机引擎 1:1 对拍见 `oracle-validation-1000-2026-12-02.md` |
+| 怎么给文墨 SWF 注入 P-code / 破译 `.mlk` / 在项目内一键跑真机预言机 | 维度 c 动态预言机文档 | `oracle-injection-and-mlk.md`（P-code / ZWS / `.mlk`）；一键复现见 `oracle-validation-1000-2026-12-02.md` 与 `tools/wenmo-oracle/` |
 
 ---
 

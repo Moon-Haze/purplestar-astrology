@@ -14,6 +14,7 @@
 | 分析文档 | `docs/apk-reverse/report.md` | 本文所在的一组文档，仓库根相对路径 |
 | 原始 APK | `apk/WMTJ-Pro64-2.5.26.apk` | 仓库根相对路径 |
 | 本机 Android SDK | `/home/swix/Android/Sdk` | 绝对路径，仅环境事实类文档（路线 B 系列）保留，属**外部依赖**不是仓库产物 |
+| 预言机外部工作区 | `~/wmtj-work/` | 2026-11-30 起动态预言机与 SWF 注入产物目录（`pc-src/`、`adl-app/`、`WmtOraclePatcher.java`、`zws-pack.py`、`benchmark-*.mlk` 等），位于仓库外、不入 git |
 
 **约定**：
 
@@ -77,19 +78,21 @@
 
 ---
 
-## 五、文档集清单与分组（27 份）
+## 五、文档集清单与分组（目录自报为准）
 
 | 组 | 文档 | 作用 |
 |---|---|---|
-| 入口 | `index.md`、`path-convention.md`（本文） | 导航 + 路径口径 |
+| 入口 | `index.md`、`path-convention.md`（本文）、`conclusions.md` | 导航、路径口径与定论真相源 |
 | 目标与台账 | `ts-reimplementation-gap.md`、仓库根 `task.md` | TS 复现的目标/差距声明与待办台账 |
 | 主报告 | `report.md` | 排盘逻辑全流程主报告 |
-| 材料 | `materials.md`、`playbook.md`、`wmtj-unresolved.md` | 原始材料清单、通用 playbook、早期未解清单 |
+| 规格与校对 | `algorithm-spec.md`、`pattern-spec.md`、`pattern-audit-2026-11-27.md` | 语言无关排盘/格局规格与格局交叉校对 |
+| 材料 | `materials.md`、`playbook.md`、`wmtj-unresolved.md` | 原始材料清单、通用 playbook、未解项现状 |
 | 静态分析 | `js-calendar-engine.md`、`jwstr-embedded-data.md`、`native-analysis.md` | JS 引擎、JWSTR 解包、native 层 |
-| 深挖 | `js-engine-deep-dive.md`、`as3-config-binding.md`、`native-residual.md`、`data-residual.md`、`data-completion-2026-11-29.md` | 四路深挖成果 |
+| 深挖 | `js-engine-deep-dive.md`、`as3-config-binding.md`、`native-residual.md`、`data-residual.md`、`data-completion-2026-11-29.md` | 四路深挖成果与数据落仓 |
 | 第一档逆向 | `laiyin-selfmutagen.md`、`late-zi-four-modes.md`、`leap-month-three-modes.md` | 来因宫/宫干自化、晚子时四档、闰月三法的开关→代码链（2026-11-29 三项） |
 | 三残项 | `feixing-chain.md`、`shensha-methods.md`、`calibration-precision.md` | 体系分支、神煞族、校准表 |
 | 动态验证 | `dynamic-env.md`、`dynamic-env-verification.md`、`dynamic-verification-done.md`、`route-b-emulator-verification.md`、`arm64-emulator-frida-setup.md` | 环境实测、路线 A/B 方案 |
+| 复刻与预言机 | `pc-engine-reimplementation.md`、`oracle-injection-and-mlk.md` | PC 2.0.15 明文源码复刻 TS 引擎与 216 例内核对拍；SWF P-code 注入、`.mlk` 破译与 `adl.exe` 预言机方案 |
 
 ---
 

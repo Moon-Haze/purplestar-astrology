@@ -26,6 +26,11 @@
 | 8 | 晚子时 | 四档 = 两个正交开关 `3317K`（早子时，默认 `"2"`）× `3385K`（晚子时八字，默认 `"1"`）；换日落点 `5266K`，APK 默认「视为次日」 | 旧笔记把四档当作四个并列配置项 | `late-zi-four-modes.md`；仓库根 `task.md` 第一档 1.1 |
 | 9 | 闰月三法 | 三法走事件参数直传（非全局配置），1=本月 / 2=下月 / 3=月中分界（默认）；核心改写只有 `2348K` 一句：闰月且模式≠1 → 目标农历月 +1 | 旧笔记找 `pp_cfg_runyue_*` 全局配置，零命中 | `leap-month-three-modes.md`；仓库根 `task.md` 第一档 1.2 |
 | 10 | native 层 | `libCore.so` 是 Adobe AIR 运行时本体，全 APK 仅 5 个 ELF，DEX 是 AIR 壳，native 无紫微业务代码；排盘在 AS3 + WebView JS | 早先推测历法运算在 native 层 | `native-analysis.md`；`native-residual.md`；`report.md` 2.1 |
+| 11 | PC 与移动版 `.mlk` 密钥 | **PC 与移动版共用同一把 DES 密钥 `56965747` 与同一套嵌套格式** `lzma_alone(hex(DES-ECB(b64(count)+"\\ "+b64(lzma_alone(cases_json)))))`，LZMA 字典 `0x100000`、头部 bytes 5:13 必须写显式解压长度 | `pc-engine-reimplementation.md` 初稿曾判「手机版另一把密钥、36056 候选全负」——当时只试了 `benchmark.mlk` 的 PC 变体参数（字典 `0x800000` + 未知长度标记），未拉真机样本对照 | `oracle-injection-and-mlk.md` 第四章（真机导出样本双向解包与重打包 roundtrip） |
+| 12 | 动态预言机路线定性（2026-12-01） | Wine 跑 PC 版死路（`文墨天机.exe` 打开 `App.swf` 后 `NtReadFile` 恒 0，业务从未运行）；模拟器重签名 APK 被 Harman AIR 33 双层校验自杀（`libCore.so` 0xfb2419 + `classes2.dex` 0x1aefff）；原版 App 的 `.mlk` 导入在 Android 13/14 上自身失效（自导出回导也失败）；可行通路是 AIR SDK `adl.exe`（不校验签名）跑双注入 SWF | 早先「AIR 运行时能静默装进 Wine，卡在 GLX」只是安装器现象，未触及业务加载层 | `oracle-injection-and-mlk.md` 第一/三/五章 |
+| 13 | SWF 字节码注入工作流 | 绕开 FFDec AS3 源码级重编译（混淆类型解析失败），改走 P-code 层：`ffdec -decompress` 解 ZWS → `ASM3Parser.parse` + `MissingSymbolHandler` 全 true → `setCode` + `setCodeBytes(getBytes())` + `DoABC2Tag.setModified(true)`（缺 `setModified(true)` 则 `saveTo` 原样拷贝旧字节）→ 单参 `saveTo`（三参会输出 Harman 加密 `GFX` 头）。移动版 `ZWS` 之外的 `CWS` 直接 zlib 压缩即可 | 早期 `OracleInject.java`（ScriptPack 编译路线） | `oracle-injection-and-mlk.md` 第二章 |
+| 14 | 移动版 2.5.26 关键方法名 | 排盘入口 `WenMoTianJiK5233K(false, sex, 0, birth, jd, 8, -1)`（7 参签名与 PC `081228E58E2E...K` 完全一致）；导出 `zwpan.WenMoTianJiK2591K(true,true):String`（对应 PC `081412CC425C...K`）；`zwpan` 工厂 `WenMoTianJiK5142K()`（纯 new 无初始化依赖）；排盘经 StageWebView JS 桥**异步**回调，同步 oracle 不可行 | 无（首次定位） | `oracle-injection-and-mlk.md` 第五章（P-code 导出交叉验证） |
+| 15 | PC 2.0.15 vs 本仓内核口径差异 | 216 例（16 基准 + 200 合成）逐字段对拍：核心字段（命宫/身宫/五行局/紫微/命主/身主/宫干/宫名/14 主星亮度四化/大限/小限）全部一致；仅 4 处已知口径差（辛年魁钺、截空旬空命名、闰月十五后子年斗君、ID 46 月德与 62 大耗亮度互换），均以 PC 2.0.15 源码为准 | `pc-engine-reimplementation.md` 初稿只做了 12 项静态表对拍，未跑整盘 | `pc-engine-reimplementation.md` 第三章（216 例对拍与 5 组边界断言） |
 
 ## 仍存疑（不下定论）
 
