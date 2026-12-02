@@ -30,6 +30,7 @@ const SKIP_DIRS = new Set([
 	"dist",
 	"db",
 	".wmtj-re",
+	".wenmo-oracle",
 	".dsh",
 	".script_test",
 ]);

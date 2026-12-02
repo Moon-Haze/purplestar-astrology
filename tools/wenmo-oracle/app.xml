@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<application xmlns="http://ns.adobe.com/air/application/51.5">
+  <id>ZiWeiDesktop</id>
+  <versionLabel>2.0.15</versionLabel>
+  <versionNumber>2.0.15</versionNumber>
+  <filename>OracleHarness</filename>
+  <initialWindow>
+    <content>OracleHarness.swf</content>
+    <visible>false</visible>
+  </initialWindow>
+</application>

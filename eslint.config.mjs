@@ -24,6 +24,7 @@ export default [
 			"dist/**",
 			"**/*.min.*",
 			".history/**",
+			".wenmo-oracle/**",
 			"office-sleep-poster_assets/**",
 		],
 	},
