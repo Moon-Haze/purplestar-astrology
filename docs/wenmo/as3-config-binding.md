@@ -111,7 +111,7 @@
 
 ### 4.1 怀疑从哪来
 
-`wmtj-unresolved.md` 第一条记着「StrPoolData 还有 175941 字节未解密」，怀疑是 21 字节改写 ＋ zlib 解出 302KB 明文之后，**还留了第二段独立的密文没动**。这次专门核实这件事。
+早期未解项清单第一条记着「StrPoolData 还有 175941 字节未解密」，怀疑是 21 字节改写 ＋ zlib 解出 302KB 明文之后，**还留了第二段独立的密文没动**。这次专门核实这件事。
 
 ### 4.2 核实过程与结论
 
@@ -121,7 +121,7 @@
 2. **验证明文完整**：`.wmtj-re/pool_plaintext.txt` 与 `.wmtj-re/pool_decrypted.bin` 都是 302096 字节，`cmp` 逐字节相同，sha256 都是 `f6f6d4352fcb358b730c78790c00ce819f1aeb6a31a9bc09ea5cd31a5c130deb`。再把 `pool-linked.json` 的 `slot_map`（10329 条）按 offset 排序核对：覆盖长度合计正好 302096、零空隙、末端对齐 302096、逐段明文与记录值零不符（observed）。**明文没有未切分的残留段。**
 3. **验证没有第二份密文**：三份 `StrPoolData.bin`（`.wmtj-re/out/`、`.wmtj-re/bin-out/`、`.wmtj-re/bin-out/ffdec-bin/`）md5 全是 `7f673dbf6f540f1f8df6433e74e0f9f5`，是同一份的拷贝。App.swf 里的 DefineBinaryData 只有三类：这个字符串池、HTML 模板 bin、以及 JWSTR_* 的 LZMA 流（后者已在 `.wmtj-re/jwstr/` 解开，见 `js-calendar-engine.md`）（observed）。
 
-**确定结论**：**不存在另一段未解密的密文；`pool_plaintext.txt` 是完整的。** 「剩余 175941 字节未解密」是过时说法——它描述的是解密前的输入大小，不是解密后的残留。该说法目前还留在 `docs/apk-reverse/materials.md:33` 和 `docs/apk-reverse/playbook.md:217`，本次按任务范围不改那两个文件，仅在此更正（observed）。
+**确定结论**：**不存在另一段未解密的密文；`pool_plaintext.txt` 是完整的。** 「剩余 175941 字节未解密」是过时说法——它描述的是解密前的输入大小，不是解密后的残留。该说法曾留在 materials.md 与 playbook.md 两份过程文档（已随 2026-12-03 清理删除），以本段更正为准（observed）。
 
 ---
 

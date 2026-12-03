@@ -52,7 +52,7 @@
 
 ## 六、文墨复刻内核：提高的是"排盘可信度"，不是"论断水平"
 
-从电脑版明文源码复刻的排盘内核已经落仓：`scripts/wenmo-pan/` 约 2169 行，加 `scripts/data/wenmo-pc-tables.json` 的 62 张表，12 项表对拍全绿。但它还没接 CLI、没进基准测试、没做双内核切换（见 [pc-engine-reimplementation.md](../apk-reverse/pc-engine-reimplementation.md)）。
+从电脑版明文源码复刻的排盘内核已经落仓：`scripts/wenmo-pan/` 约 2169 行，加 `scripts/data/wenmo-pc-tables.json` 的 62 张表，12 项表对拍全绿。但它还没接 CLI、没进基准测试、没做双内核切换（见 [pc-engine-reimplementation.md](../wenmo/pc-engine-reimplementation.md)）。
 
 按已定的双内核并存决策，下一步最稳的不是急着切换，而是让两个内核对同一批生辰出盘、逐字段比对，差异就是口径分歧清单。
 
@@ -70,4 +70,4 @@
 - 行为规范：`SKILL.md`、`references/workflow.md`、`references/output-contract.md`
 - 论断推算：`scripts/analysis/index.ts`、`scripts/analysis/suggestions.ts`、`scripts/analysis/report.ts`、`scripts/analysis/data.ts`
 - 知识佐证：`scripts/knowledge/sources/tianji.ts`、`scripts/patterns/`、`scripts/corpus/data/`
-- 复刻进展：`docs/apk-reverse/pc-engine-reimplementation.md`、`docs/apk-reverse/ts-reimplementation-gap.md`
+- 复刻进展：`docs/wenmo/pc-engine-reimplementation.md`、`docs/wenmo/ts-reimplementation-gap.md`

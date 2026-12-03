@@ -9,7 +9,7 @@
 >
 > - `jwstr-embedded-data.md` —— `JWSTR_*` base64 解压出的全部数据：城市经纬度表（含 4 字符坐标编码算法）、时区表、UI HTML/许可协议/隐私政策、StageWebView 桥接、XLSX 论断库。
 > - `js-calendar-engine.md` —— 2.2 节 JS 历法引擎的逐层展开：时间地基、四柱、节气朔望、置闰、`getParam` 接口，附符号偏移表与本仓口径对拍。
-> - `native-analysis.md` —— native 层的深入 triage（A–H 八节）：坐实 libCore.so 是 AIR 运行时、全 APK 仅 5 个 ELF、native 无业务代码，回答「要不要反编译 native」。
+> - native 层深入 triage（原 `native-analysis.md`，已随 2026-12-03 过程文档清理退役）——结论保留：libCore.so 是 AIR 运行时、全 APK 仅 5 个 ELF、native 无业务代码（详见 1.1 节与 conclusions.md 第 10 条）。
 
 ---
 
@@ -306,7 +306,7 @@ APK 的 `classes.dex` / `classes2.dex` 共约 9700 个类，全部是 Adobe AIR 
 
 > 本章若干条是历次纠错后叠加的结果，定论统一查 `conclusions.md`；下文保留推理与证据出处，旧说法只在说明「为什么被推翻」时引用。
 
-1. **动态验证要分两层看**：历法内核**已动态验证**——2026-11-29 用 Node `vm` 直跑 APK 的 205KB JS 引擎（零设备），四柱对拍、真太阳时、EoT、晚子时均实测，见 `dynamic-verification-done.md`；**安星流程整包动态调试仍未做**，会话隔离了第 3 阶段环境。2026-11-29 本会话已实测第 3 阶段环境：`/dev/kvm` 不存在、`$HOME` 只读、adb 无设备、无 `/dev/bus/usb`、Frida CLI 未安装（仅 Python 模块 17.28.1）——旧表述「Frida spawn 崩溃」无法复现，阻塞结论不变、原因不同，详见 `dynamic-env-verification.md`。
+1. **动态验证要分两层看**：历法内核**已动态验证**——2026-11-29 用 Node `vm` 直跑 APK 的 205KB JS 引擎（零设备），四柱对拍、真太阳时、EoT、晚子时均实测（原 `dynamic-verification-done.md` 已随 2026-12-03 清理退役，事实保留在本条与 conclusions.md 第 5 条）；**安星流程整包动态调试仍未做**，会话隔离了第 3 阶段环境。2026-11-29 本会话已实测第 3 阶段环境：`/dev/kvm` 不存在、`$HOME` 只读、adb 无设备、无 `/dev/bus/usb`、Frida CLI 未安装（仅 Python 模块 17.28.1）——旧表述「Frida spawn 崩溃」无法复现，阻塞结论不变、原因不同。
 2. **JS 历法引擎主体与关键算法均已还原**：libCore.so 是 AIR 运行时（见 2.1 取证）；真正的历法内核是内嵌 WebView 的 205KB JS 引擎（见 2.2），`JD`/`obb`/`SSQ`/`Lunar` 四大对象分工、`mingLiBaZi` 四柱＋真太阳时（含 EoT）、`yueLiCalc` 逐日农历回比、`SSQ.calcY` 节气朔望生成与无中气置闰、`getJQ` 节气均已逐方法还原（详见 `js-engine-deep-dive.md`）。两点勘误：`Ldn` 是朔望月长度而非「日主」（日柱在 `Lday2`）；`oba.getHuiLi` 是伊斯兰回历换算、其结果不进 `getParam` 返回，与紫微排盘输出无关。校准表逐段精度已由 `calibration-precision.md` 数值核验（朔望 11 段/节气 35 段，覆盖订正为前 722→619 / 前 221→1645；本仓 lunar-typescript 的 SHUO_KB/QI_KB 与 APK 逐元素同源）。回填 do-while 常数 4000000.01/24000006.01 经该文判定是相位网格模 4/模 24 + 冬至锚点 + .01 浮点保险，非校准表派生。**仍存疑**：`oba.getHuiLi` 的真实意图（回历字段不进排盘输出，疑为遗留功能）。
 3. **配置档位绑定已逐档破解**（详见 `as3-config-binding.md`）：长生十二神两处 `§0§` 经 P-code 还原为明文 `"2"`；本节 6.5 原有写反已纠正——`cfg_ax_12cs1=="2"` 才是不分阴阳顺逆、`"1"` 才按阴阳+性别翻；`cfg_ax_12cs2=="2"`→`_AX_SECS_ARR[6]`（起寅）、`"1"`→`[2]`（起申）。魁钺四法完整链（`3361K`→`3726K`→`_AX_KY_ARR1..4`→`2467K` 落天魁 slot20/天钺 slot19）已追通；驿马=`2458K` 随 `3315K` 在年支/月支切换；天乙贵人非独立星，只是古籍对魁钺二星的称呼。神煞族 26 个落宫方法已逐条还原（详见 `shensha-methods.md`：`2397K`–`2446K` 三档调度 + 亮度统一走 `3729K`），并纠正本节表 6 三处星名错配（`2429K`=年解非劫煞、`2407K`=破碎非阴煞、`2421K`=天官/天福无天刑）。**仍存疑**：神煞各流派档位的数值绑定、预置写入通道等细枝。
 4. **字符串池占位符已跨文件绑定**：FFDec 给每个 `.as` 独立编号造成 `§N§` 占位符，现已用 P-code 的 QName（`Namespace`/`ProtectedNamespace`）查 `pool-linked.json` 的 `slot_map` 还原成明文档位值。所谓「剩余 175941 字节未解密」是误读——那段正是 302096 字节明文的 zlib 压缩体，`pool_plaintext.txt` 完整、`slot_map` 10329 条覆盖零空隙。

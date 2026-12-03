@@ -7,7 +7,7 @@
 
 ## 一、怎么挖出来的（过程）
 
-排除了 native 层之后（结论见 [native-analysis.md](native-analysis.md)），下一步是回答「那历法到底在哪」。
+排除了 native 层之后（结论见 conclusions.md 第 10 条），下一步是回答「那历法到底在哪」。
 
 线索来自 `WenMoTianJiK9377K.as`：它定义了 `JWSTR_CHS/JWSTR_CHT` 两个超长 base64 字面量。用 `decode_jwstr.py` 解出后，得到一份 `<title>WMTJ</title>` 的 HTML（205974 B），里面只有一个 `<script>` 块，205124 字符——这就是历法引擎本体。同一批里还有：
 

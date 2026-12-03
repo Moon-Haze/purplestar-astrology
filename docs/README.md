@@ -13,7 +13,7 @@
 | `manual/`      | 断语手册导出产物（topics/ + 组合频率 + 格局对拍）                                                                   | `tools/db/export-manual.ts` 导出                           |
 | `plans/`       | 设计/实施计划（含 2026-10-09 批次归档的 plans/specs）                                                               | 手写                                                       |
 | `reviews/`     | 评审与审计报告（架构 / 结构 / 代码评审 / skill 审计）                                                               | 手写                                                       |
-| `apk-reverse/` | APK 逆向知识库（WMTJ 案例：索引 / 报告 / 专题取证 / 动态验证 / 未破解计划 / TS 复刻，互相引用；篇数以目录自报为准） | 手写（一次性调查快照；工作副本 `.wmtj-re/` 不入 git）      |
+| `wenmo/`       | 文墨天机排盘规格、安星/配置/历法细节与 PC 复刻/预言机对拍知识库（见 [wenmo/README.md](wenmo/README.md)） | 手写（工作副本 `.wmtj-re/` 与预言机运行目录 `.wenmo-oracle/` 不入 git） |
 
 文件名里的日期是报告的时点标识（内容快照，不随实现演进追改）；
 活文档（`user-guide/` / `manual/` / `code/`）中，`manual/` 由工具导出再生，

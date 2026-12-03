@@ -3,7 +3,7 @@
 > 本文记录「从 SWF 里把打包数据挖出来」这一过程的结果，覆盖四类资源：城市经纬度表、世界时区表、内置 HTML 页面、XLSX 论断库。
 > 历法引擎本体（也是从同一批资源里解出来的）单独写在 [js-calendar-engine.md](js-calendar-engine.md)，排盘主流程见 [report.md](report.md)。
 > 所有结论来自静态解包 + AS3 源码对照，**未经运行时验证**。
-> 行号口径：本文引用的 AS3 源码行号以 `.wmtj-re/as-src2/scripts/`（7221 行副本）为准；另一副本 as-deobf 为 7146 行，方法号相同但行号漂移，引用前须 `grep -n` 复核（详见 [path-convention.md](path-convention.md)）。
+> 行号口径：本文引用的 AS3 源码行号以 `.wmtj-re/as-src2/scripts/`（7221 行副本）为准；另一副本 as-deobf 为 7146 行，方法号相同但行号漂移，引用前须 `grep -n` 复核（原 path-convention.md 口径文档已随 2026-12-03 清理退役）。
 
 ---
 
@@ -159,4 +159,4 @@
 
 上一版在此列出的四项，三项已由 [data-residual.md](data-residual.md) 收尾：夏令时规则的逐字段解码、XLSX 三表逐格展开（含行 ↔ 共享字符串映射）、`9387K_11` 定性为页头模板。逐格全文留在 `.wmtj-re/jwstr/xlsx-9375K-0-unpacked.txt`。
 
-仍未闭合的只剩一项：以上均为静态解包结论，没有在真实设备上验证 WebView 实际加载了哪一份（简/繁）资源。整包动态验证的方案与操作步骤见 [route-b-emulator-verification.md](route-b-emulator-verification.md) 和 [arm64-emulator-frida-setup.md](arm64-emulator-frida-setup.md)。
+仍未闭合的只剩一项：以上均为静态解包结论，没有在真实设备上验证 WebView 实际加载了哪一份（简/繁）资源。原整包动态验证方案（模拟器 + Frida 路线）的过程文档已随 2026-12-03 清理退役；PC 版排盘链路已由 [oracle-validation-1000-2026-12-02.md](oracle-validation-1000-2026-12-02.md) 以原版引擎 1:1 对拍闭环。

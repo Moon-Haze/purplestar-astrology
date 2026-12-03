@@ -4,7 +4,7 @@
 >
 > 证据标注：`observed`＝工具直接读到代码/明文；`inferred`＝据 observed 推断、未运行时验证；`unknown`＝判不了。行号以 `.wmtj-re/as-deobf/` 这份为准（`9367K.as` 共 7146 行；另一份 `as-src2/` 是 7221 行，同一方法号行号会漂移，引用前须 `grep -n` 复核）。所有路径相对仓库根。
 >
-> 占位符破解法见 `docs/apk-reverse/as3-config-binding.md`：FFDec 把常量写成 `§N§`，须到 `.wmtj-re/pcode2/scripts/**/*.pcode` 找跨文件统一的 `QName(Namespace(...),"...")`，再查 `.wmtj-re/pool-linked.json` 的 `slot_map` 得明文。
+> 占位符破解法见 `docs/wenmo/as3-config-binding.md`：FFDec 把常量写成 `§N§`，须到 `.wmtj-re/pcode2/scripts/**/*.pcode` 找跨文件统一的 `QName(Namespace(...),"...")`，再查 `.wmtj-re/pool-linked.json` 的 `slot_map` 得明文。
 
 ---
 
@@ -12,7 +12,7 @@
 
 这一点必须开头讲，否则整篇文档的「飞星」二字会误导人。
 
-**任务与既有报告都称 `2723K==2` 是飞星体系**（`docs/apk-reverse/report.md:110`、`:160`、`:233`、`:306`）。但我这次追下来，三处彼此独立的硬证据都指向 `2723K==2` 其实是**三合盘**：
+**任务与既有报告都称 `2723K==2` 是飞星体系**（`docs/wenmo/report.md:110`、`:160`、`:233`、`:306`）。但我这次追下来，三处彼此独立的硬证据都指向 `2723K==2` 其实是**三合盘**：
 
 1. 体系段位控件 `6018K` 的初始化写 `index = 2723K <= 0 ? 2 : 2723K - 1`（`.wmtj-re/as-deobf/scripts/WenMoTianJiK9283K/WenMoTianJiK95AAK.as:2947`）；切换时又用 `2723K = index + 1` 反写回去（同文件 `:10676`/`:10704`）。即 `2723K = index+1`。
 2. 这个段位的 XML 数据源 `_XML_PAN_STYLE_CHS`，我用 P-code 定位其初始化（`.wmtj-re/pcode2/scripts/WenMoTianJiK9373K/WenMoTianJiK9K78K.pcode:4418-4422` 的 `getlex QName(ExplicitNamespace("96"),"56")`），查 `slot_map` 得明文 `<data><飞星/><三合/><四化/></data>`（observed）。于是 index 0/1/2 = 飞星/三合/四化，代入上式就是 `2723K` 1/2/3 = 飞星/三合/四化。
